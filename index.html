@@ -1304,7 +1304,15 @@
     <!-- ==================== OPTIONAL FIREBASE CLOUD SYNC (NON-BLOCKING) ==================== -->
     <script type="module">
         try {
-            const firebaseConfig = null; // Isi config Firebase jika ingin sinkronisasi cloud lintas HP
+            const firebaseConfig ={
+  apiKey: "AIzaSyBoLgEeHvOoq6FRpwiGEWdvrDSCND2t1es",
+  authDomain: "planner-shadam-mega.firebaseapp.com",
+  projectId: "planner-shadam-mega",
+  storageBucket: "planner-shadam-mega.firebasestorage.app",
+  messagingSenderId: "384042496758",
+  appId: "1:384042496758:web:6ae471fc944c0dace2f2d7",
+  measurementId: "G-KQZZB2NRHX"
+            }; // Isi config Firebase jika ingin sinkronisasi cloud lintas HP
             if (!firebaseConfig) throw new Error('local-only');
             const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
             const { getFirestore, doc, onSnapshot, setDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
