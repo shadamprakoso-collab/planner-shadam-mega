@@ -480,11 +480,11 @@
             <div class="space-y-3">
                 <label class="block text-xs font-semibold" style="color: var(--muted);">
                     Dana Terkumpul (Rp)
-                    <input id="input-dana-collected" type="number" inputmode="numeric" placeholder="0" class="w-full mt-1 rounded-xl px-3 py-2.5 text-sm font-bold bg-white border tabular-nums focus:outline-none" style="border-color: var(--border); color: var(--text);">
+                    <input id="input-dana-collected" type="text" inputmode="numeric" placeholder="0" onblur="this.value = window.formatRpDigits(this.value)" class="w-full mt-1 rounded-xl px-3 py-2.5 text-sm font-bold bg-white border tabular-nums focus:outline-none" style="border-color: var(--border); color: var(--text);">
                 </label>
                 <label class="block text-xs font-semibold" style="color: var(--muted);">
                     Target Dana (Rp)
-                    <input id="input-dana-target" type="number" inputmode="numeric" placeholder="0" class="w-full mt-1 rounded-xl px-3 py-2.5 text-sm font-bold bg-white border tabular-nums focus:outline-none" style="border-color: var(--border); color: var(--text);">
+                    <input id="input-dana-target" type="text" inputmode="numeric" placeholder="0" onblur="this.value = window.formatRpDigits(this.value)" class="w-full mt-1 rounded-xl px-3 py-2.5 text-sm font-bold bg-white border tabular-nums focus:outline-none" style="border-color: var(--border); color: var(--text);">
                 </label>
             </div>
             <div class="grid grid-cols-2 gap-2">
@@ -671,6 +671,19 @@
                 });
             }
 
+            function parseRp(val) {
+                const digits = String(val || '').replace(/[^\d]/g, '');
+                return Math.max(0, Number(digits) || 0);
+            }
+
+            function formatDigits(n) {
+                return Number(n || 0).toLocaleString('id-ID');
+            }
+
+            window.formatRpDigits = function (val) {
+                return formatDigits(parseRp(val));
+            };
+
             function formatRp(n) {
                 return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
             }
@@ -803,8 +816,8 @@
                 const p = state.dashPlan || 'lamaran';
                 const sav = (state.savings && state.savings[p]) || { collected: 0, target: 0 };
                 document.getElementById('target-modal-title').textContent = 'Atur Target • ' + (p === 'lamaran' ? 'Lamaran' : 'Akad');
-                document.getElementById('input-dana-collected').value = Number(sav.collected || 0);
-                document.getElementById('input-dana-target').value = Number(sav.target || 0);
+                document.getElementById('input-dana-collected').value = formatDigits(sav.collected || 0);
+                document.getElementById('input-dana-target').value = formatDigits(sav.target || 0);
                 const m = document.getElementById('target-modal');
                 m.classList.remove('hidden');
                 m.classList.add('flex');
@@ -821,8 +834,8 @@
                 if (!state.savings) {
                     state.savings = { lamaran: { collected: 0, target: 0 }, akad: { collected: 0, target: 0 } };
                 }
-                const col = Math.max(0, Number(document.getElementById('input-dana-collected').value) || 0);
-                const tgt = Math.max(0, Number(document.getElementById('input-dana-target').value) || 0);
+                const col = parseRp(document.getElementById('input-dana-collected').value);
+                const tgt = parseRp(document.getElementById('input-dana-target').value);
                 state.savings[p] = { collected: col, target: tgt };
                 commitChange();
                 window.closeTargetModal();
@@ -1011,11 +1024,11 @@
                                 '<button type="button" onclick="window.deleteItem(\'' + planKey + '\',' + cIdx + ',' + iIdx + ')" class="text-rose-500 hover:bg-rose-50 rounded-lg px-1.5 py-0.5 text-xs" aria-label="Hapus item">✕</button>' +
                             '</div>' +
                             '<div class="grid grid-cols-2 gap-1.5">' +
-                                '<label class="text-[10px]" style="color: var(--muted);">Budget' +
-                                    '<input type="number" inputmode="numeric" value="' + (it.budget || 0) + '" onchange="window.editItemNum(\'' + planKey + '\',' + cIdx + ',' + iIdx + ',\'budget\',this.value)" class="w-full mt-0.5 rounded-lg px-2 py-1.5 text-xs font-semibold bg-white border tabular-nums focus:outline-none" style="border-color: var(--border); color: var(--text);">' +
+                                '<label class="text-[10px]" style="color: var(--muted);">Budget (Rp)' +
+                                    '<input type="text" inputmode="numeric" value="' + formatDigits(it.budget || 0) + '" onblur="this.value = window.formatRpDigits(this.value)" onchange="window.editItemNumFormatted(\'' + planKey + '\',' + cIdx + ',' + iIdx + ',\'budget\',this.value)" class="w-full mt-0.5 rounded-lg px-2 py-1.5 text-xs font-semibold bg-white border tabular-nums focus:outline-none" style="border-color: var(--border); color: var(--text);">' +
                                 '</label>' +
-                                '<label class="text-[10px]" style="color: var(--muted);">Actual' +
-                                    '<input type="number" inputmode="numeric" value="' + (it.actual || 0) + '" onchange="window.editItemNum(\'' + planKey + '\',' + cIdx + ',' + iIdx + ',\'actual\',this.value)" class="w-full mt-0.5 rounded-lg px-2 py-1.5 text-xs font-semibold bg-white border tabular-nums focus:outline-none" style="border-color: var(--border); color: var(--text);">' +
+                                '<label class="text-[10px]" style="color: var(--muted);">Actual (Rp)' +
+                                    '<input type="text" inputmode="numeric" value="' + formatDigits(it.actual || 0) + '" onblur="this.value = window.formatRpDigits(this.value)" onchange="window.editItemNumFormatted(\'' + planKey + '\',' + cIdx + ',' + iIdx + ',\'actual\',this.value)" class="w-full mt-0.5 rounded-lg px-2 py-1.5 text-xs font-semibold bg-white border tabular-nums focus:outline-none" style="border-color: var(--border); color: var(--text);">' +
                                 '</label>' +
                             '</div>' +
                         '</div>';
@@ -1083,8 +1096,8 @@
                 state.plans[p][c].items[i].name = String(val || '').trim() || '-';
                 commitChange();
             };
-            window.editItemNum = function (p, c, i, field, val) {
-                state.plans[p][c].items[i][field] = Math.max(0, Number(val) || 0);
+            window.editItemNumFormatted = function (p, c, i, field, val) {
+                state.plans[p][c].items[i][field] = parseRp(val);
                 commitChange();
             };
             window.addItem = function (p, c) {
