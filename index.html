@@ -4,8 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Lamaran &amp; Akad Planner — Shadam &amp; Mega</title>
-  <link rel="manifest" href="./manifest.json">
-  <link rel="apple-touch-icon" href="./icon.jpg">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/jpeg" href="./icon.jpg">
+    <link rel="apple-touch-icon" href="./icon.jpg">
+    <meta name="theme-color" content="#5c7a67">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
 
     <!-- Google Fonts: Inter & Playfair Display -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -158,12 +162,10 @@
     <!-- ==================== WELCOME SCREEN MINIMALIS ==================== -->
     <section id="welcome-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 overflow-y-auto" style="background: radial-gradient(circle at top, var(--soft) 0%, var(--bg) 70%);">
         <div class="glass-strong relative w-full max-w-sm mx-auto rounded-3xl p-6 text-center shadow-xl flex flex-col items-center animate-fadeUp">
-            <!-- Teks Arab Bismillah -->
             <p class="text-xl font-bold mb-3 leading-relaxed pointer-events-none" dir="rtl" lang="ar" style="color: var(--primary-dark);">
                 بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
             </p>
 
-            <!-- Bingkai Foto Sampul Persistent dengan Tombol Ganti Foto -->
             <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-rose-50/70 border mb-4" style="border-color: var(--border);">
                 <img
                     id="welcome-photo-img"
@@ -181,7 +183,6 @@
                         <span class="text-[10px] font-semibold tracking-wider uppercase opacity-75">SHADAM &amp; MEGA</span>
                     </div>
                 </div>
-                <!-- Tombol Overlay Ganti Foto -->
                 <label class="absolute bottom-2 right-2 z-30 px-2.5 py-1.5 rounded-xl bg-black/55 backdrop-blur-sm text-white text-[10px] font-semibold flex items-center gap-1 cursor-pointer shadow-sm transition active:scale-95 hover:bg-black/70">
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
@@ -256,7 +257,6 @@
                 </div>
             </div>
 
-            <!-- Popover 5 Tema Warna -->
             <div id="theme-popover" class="hidden mt-2.5 pt-2.5 border-t flex flex-wrap gap-1.5" style="border-color: var(--border);">
                 <button type="button" onclick="window.setTheme('sage')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-900">Sage</button>
                 <button type="button" onclick="window.setTheme('maroon')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-red-100 text-red-900">Maroon</button>
@@ -265,7 +265,6 @@
                 <button type="button" onclick="window.setTheme('navy')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-900">Navy</button>
             </div>
 
-            <!-- Bar Musik Backsound Minimalis -->
             <div class="mt-2.5 pt-2.5 border-t flex items-center gap-1.5" style="border-color: var(--border);">
                 <button id="play-btn" type="button" onclick="window.togglePlay()" class="w-8 h-8 rounded-xl btn-primary flex items-center justify-center shrink-0 transition active:scale-95" aria-label="Play atau Pause">
                     <i id="play-icon" class="ph-fill ph-play text-xs"></i>
@@ -289,7 +288,6 @@
 
         <!-- ==================== TAB 1: DASHBOARD ==================== -->
         <main id="tab-dashboard" class="space-y-3.5 animate-fadeUp">
-            <!-- Header Anggaran + Switcher Terpisah Lamaran | Akad -->
             <div class="flex items-center justify-between gap-2 px-0.5">
                 <h2 class="text-2xl font-bold tracking-tight" style="color: var(--text);">Anggaran</h2>
                 <div class="inline-flex p-1 rounded-2xl border shadow-sm" style="background-color: #efeae4; border-color: var(--border);">
@@ -298,7 +296,6 @@
                 </div>
             </div>
 
-            <!-- Kartu Ringkasan Utama (Donut Chart Multi-Warna + Ringkasan) -->
             <div class="glass-strong rounded-3xl p-4 shadow-sm flex items-center gap-4">
                 <div id="dash-donut-wrap" class="w-[92px] h-[92px] shrink-0 flex items-center justify-center"></div>
                 <div class="min-w-0 flex-1">
@@ -317,20 +314,15 @@
                 </div>
             </div>
 
-            <!-- Segmented Pill Toggle Bar (Budgeting | Pengeluaran | Dana Lamaran/Nikah) -->
             <div class="grid grid-cols-3 gap-1 p-1.5 rounded-2xl border" style="background-color: #efeae4; border-color: var(--border);">
                 <button id="dash-sub-budgeting" type="button" onclick="window.setDashSubTab('budgeting')" class="py-2 rounded-xl text-[11px] font-semibold transition truncate" style="color: var(--muted);">Budgeting</button>
                 <button id="dash-sub-pengeluaran" type="button" onclick="window.setDashSubTab('pengeluaran')" class="py-2 rounded-xl text-[11px] font-semibold transition truncate" style="color: var(--muted);">Pengeluaran</button>
                 <button id="dash-sub-dana" type="button" onclick="window.setDashSubTab('dana')" class="py-2 rounded-xl text-[11px] font-semibold transition truncate bg-white shadow-sm" style="color: var(--text);">Dana Lamaran</button>
             </div>
 
-            <!-- Konten Sub-Tab 1: Budgeting -->
             <div id="dash-panel-budgeting" class="hidden space-y-2"></div>
-
-            <!-- Konten Sub-Tab 2: Pengeluaran -->
             <div id="dash-panel-pengeluaran" class="hidden space-y-2"></div>
 
-            <!-- Konten Sub-Tab 3: Hero Dana Terkumpul -->
             <div id="dash-panel-dana" class="space-y-3">
                 <div class="rounded-3xl p-5 text-white shadow-md relative overflow-hidden" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);">
                     <div class="flex items-start justify-between gap-2">
@@ -352,7 +344,6 @@
                 </div>
             </div>
 
-            <!-- Ringkasan Cepat Cerita & Galeri -->
             <div class="grid grid-cols-2 gap-2.5 tabular-nums pt-0.5">
                 <button type="button" onclick="window.setTab('stories')" class="glass rounded-2xl p-3.5 shadow-sm text-left transition active:scale-[0.98]">
                     <p class="text-[11px]" style="color: var(--muted);">Cerita Kita</p>
@@ -364,7 +355,6 @@
                 </button>
             </div>
 
-            <!-- Cadangan Data JSON -->
             <div class="glass rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2">
                 <div>
                     <p class="text-xs font-bold">Cadangan Data (JSON)</p>
@@ -382,13 +372,11 @@
 
         <!-- ==================== TAB 2: PLANNER ==================== -->
         <main id="tab-planner" class="hidden space-y-3 animate-fadeUp">
-            <!-- Switch Plan Lamaran / Akad -->
             <div class="glass rounded-2xl p-1.5 grid grid-cols-2 gap-1.5 shadow-sm">
                 <button id="plan-btn-lamaran" type="button" onclick="window.setPlan('lamaran')" class="py-2.5 rounded-xl text-xs font-bold btn-primary transition">Plan Lamaran</button>
                 <button id="plan-btn-akad" type="button" onclick="window.setPlan('akad')" class="py-2.5 rounded-xl text-xs font-bold transition" style="color: var(--muted);">Plan Akad</button>
             </div>
 
-            <!-- Tabel Progres Harga Real-Time -->
             <div class="glass rounded-2xl p-3 shadow-sm overflow-x-auto">
                 <div class="flex items-center justify-between mb-2">
                     <p class="text-xs font-bold">Tabel Progres Harga</p>
@@ -407,8 +395,17 @@
                 </table>
             </div>
 
-            <!-- Daftar Kategori & Item -->
             <div id="planner-categories" class="space-y-2.5"></div>
+
+            <!-- Form Tambah Bagian Baru -->
+            <div class="glass rounded-2xl p-3.5 shadow-sm space-y-2">
+                <p class="text-xs font-bold">Tambah Bagian / Kategori Baru</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <input id="new-cat-group" type="text" placeholder="Grup (mis. Seserahan)" class="rounded-xl px-3 py-2 text-xs bg-white/90 border focus:outline-none" style="border-color: var(--border);">
+                    <input id="new-cat-name" type="text" placeholder="Nama bagian (mis. Cincin)" class="rounded-xl px-3 py-2 text-xs bg-white/90 border focus:outline-none" style="border-color: var(--border);">
+                </div>
+                <button type="button" onclick="window.addCategory()" class="btn-primary w-full py-2.5 rounded-xl text-xs font-semibold transition active:scale-[0.98]">+ Tambah Bagian</button>
+            </div>
         </main>
 
         <!-- ==================== TAB 3: CERITA KITA ==================== -->
@@ -714,12 +711,10 @@
                 }
             }
 
-            // Callback saat tombol Buka Planner diklik
             window.onPlannerOpened = function () {
                 safeRenderAll();
             };
 
-            // Foto Sampul Welcome Screen Persistent
             function renderWelcomePhoto() {
                 try {
                     const img = document.getElementById('welcome-photo-img');
@@ -760,7 +755,6 @@
                 e.target.value = '';
             };
 
-            // Tema Warna
             window.toggleThemePopover = function () {
                 document.getElementById('theme-popover').classList.toggle('hidden');
             };
@@ -772,7 +766,6 @@
                 showToast('Tema diubah');
             };
 
-            // Navigasi Tab Bawah
             window.setTab = function (tab) {
                 ['dashboard', 'planner', 'stories', 'gallery'].forEach(function (t) {
                     const el = document.getElementById('tab-' + t);
@@ -786,14 +779,12 @@
                 });
             };
 
-            // Planner Switcher
             window.setPlan = function (plan) {
                 state.activePlan = plan;
                 saveLocal();
                 renderPlanner();
             };
 
-            // Dashboard Controls
             const DONUT_COLORS = ['#b56643', '#7c9a6e', '#58788a', '#d8a4b2', '#b9935a', '#8c72a3', '#6b9d8c', '#c97c6b'];
 
             window.setDashPlan = function (plan) {
@@ -870,7 +861,6 @@
                 const subTab = state.dashSubTab || 'dana';
                 const cats = (state.plans && state.plans[planKey]) || [];
 
-                // Switcher Lamaran | Akad
                 const bLam = document.getElementById('dash-plan-lamaran');
                 const bAka = document.getElementById('dash-plan-akad');
                 if (planKey === 'lamaran') {
@@ -905,7 +895,6 @@
                 document.getElementById('dash-sisa-short').textContent = (diff < 0 ? 'Over ' : 'Sisa ') + formatShortRp(Math.abs(diff));
                 document.getElementById('dash-sisa-dot').style.backgroundColor = diff < 0 ? '#e11d48' : '#2f7d57';
 
-                // Segmented Sub-Tab Bar
                 document.getElementById('dash-sub-dana').textContent = planKey === 'lamaran' ? 'Dana Lamaran' : 'Dana Nikah';
                 ['budgeting', 'pengeluaran', 'dana'].forEach(function (t) {
                     const btn = document.getElementById('dash-sub-' + t);
@@ -916,7 +905,6 @@
                     panel.classList.toggle('hidden', !active);
                 });
 
-                // Sub-Tab Budgeting
                 document.getElementById('dash-panel-budgeting').innerHTML = Array.from(segMap.values()).map(function (s, idx) {
                     const p = s.budget > 0 ? Math.min(100, Math.round((s.actual / s.budget) * 100)) : 0;
                     const color = DONUT_COLORS[idx % DONUT_COLORS.length];
@@ -938,7 +926,6 @@
                     '</div>';
                 }).join('') || '<div class="glass rounded-2xl p-6 text-center text-xs" style="color: var(--muted);">Belum ada anggaran.</div>';
 
-                // Sub-Tab Pengeluaran
                 const expenses = [];
                 cats.forEach(function (c) {
                     c.items.forEach(function (it) {
@@ -957,7 +944,6 @@
                     '</div>';
                 }).join('') || '<div class="glass rounded-2xl p-6 text-center text-xs" style="color: var(--muted);">Belum ada pengeluaran tercatat di ' + (planKey === 'lamaran' ? 'Lamaran' : 'Akad') + '.</div>';
 
-                // Sub-Tab Dana Terkumpul
                 if (!state.savings) {
                     state.savings = { lamaran: { collected: 0, target: 13050000 }, akad: { collected: 0, target: 9100000 } };
                 }
@@ -969,7 +955,6 @@
                 document.getElementById('dana-pct-label').textContent = savPct + '% terkumpul';
                 document.getElementById('dana-target-label').textContent = 'Target ' + formatShortRp(sav.target);
 
-                // Shortcut Cerita & Galeri
                 document.getElementById('dash-stories').textContent = (state.stories || []).length + ' catatan';
                 document.getElementById('dash-photos').textContent = (state.photos || []).length + ' foto';
             }
@@ -994,7 +979,7 @@
                 const cats = (state.plans && state.plans[planKey]) || [];
                 const summaryMap = new Map();
                 cats.forEach(function (c) {
-                    const key = planKey === 'lamaran' ? c.group : c.name;
+                    const key = planKey === 'lamaran' ? (c.group || 'Umum') : (c.name || 'Bagian');
                     const cur = summaryMap.get(key) || { budget: 0, actual: 0 };
                     c.items.forEach(function (it) {
                         cur.budget += Number(it.budget || 0);
@@ -1013,7 +998,7 @@
                         '<td class="py-1.5 px-1 text-right">' + formatRp(v.actual) + '</td>' +
                         '<td class="py-1.5 pl-1 text-right font-semibold ' + (sisa < 0 ? 'text-rose-600' : 'text-emerald-700') + '">' +
                         (sisa < 0 ? '-' : '') + formatRp(Math.abs(sisa)) + '</td></tr>';
-                }).join('');
+                }).join('') || '<tr><td colspan="4" class="py-3 text-center" style="color:var(--muted);">Belum ada bagian.</td></tr>';
 
                 document.getElementById('planner-categories').innerHTML = cats.map(function (cat, cIdx) {
                     const cBud = cat.items.reduce(function (s, i) { return s + Number(i.budget || 0); }, 0);
@@ -1037,14 +1022,17 @@
                     }).join('');
 
                     return '<div class="glass rounded-2xl p-3 shadow-sm space-y-2">' +
-                        '<div class="flex items-center justify-between gap-2">' +
-                            '<div>' +
-                                '<span class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--primary);">' + escapeHtml(cat.group) + '</span>' +
-                                '<h4 class="text-xs font-bold">' + escapeHtml(cat.name) + '</h4>' +
+                        '<div class="flex items-start justify-between gap-2">' +
+                            '<div class="min-w-0 flex-1 space-y-0.5">' +
+                                '<input type="text" value="' + escapeHtml(cat.group || '') + '" placeholder="Grup" onchange="window.editCategoryField(\'' + planKey + '\',' + cIdx + ',\'group\',this.value)" class="w-full text-[10px] font-bold uppercase tracking-wider bg-transparent focus:outline-none" style="color: var(--primary);">' +
+                                '<input type="text" value="' + escapeHtml(cat.name || '') + '" placeholder="Nama bagian" onchange="window.editCategoryField(\'' + planKey + '\',' + cIdx + ',\'name\',this.value)" class="w-full text-xs font-bold bg-transparent focus:outline-none">' +
                             '</div>' +
-                            '<div class="text-right text-[10px] tabular-nums">' +
-                                '<div class="font-bold">' + formatRp(cBud) + '</div>' +
-                                '<div style="color: var(--muted);">Actual ' + formatRp(cAct) + '</div>' +
+                            '<div class="flex items-start gap-2 shrink-0">' +
+                                '<div class="text-right text-[10px] tabular-nums">' +
+                                    '<div class="font-bold">' + formatRp(cBud) + '</div>' +
+                                    '<div style="color: var(--muted);">Actual ' + formatRp(cAct) + '</div>' +
+                                '</div>' +
+                                '<button type="button" onclick="window.deleteCategory(\'' + planKey + '\',' + cIdx + ')" class="px-2 py-1 rounded-lg text-[10px] font-semibold text-rose-600 bg-rose-50 border border-rose-200 transition active:scale-95">Hapus</button>' +
                             '</div>' +
                         '</div>' +
                         '<div class="space-y-1.5">' + itemsHtml + '</div>' +
@@ -1052,6 +1040,40 @@
                     '</div>';
                 }).join('');
             }
+
+            window.editCategoryField = function (p, c, field, val) {
+                const cleaned = String(val || '').trim();
+                state.plans[p][c][field] = cleaned || (field === 'group' ? 'Umum' : 'Bagian');
+                commitChange();
+                showToast('Bagian diperbarui');
+            };
+
+            window.deleteCategory = function (p, c) {
+                const cat = state.plans[p][c];
+                if (!cat) return;
+                const label = (cat.group ? cat.group + ' — ' : '') + (cat.name || 'Bagian');
+                if (!window.confirm('Hapus bagian "' + label + '" beserta isinya?')) return;
+                state.plans[p].splice(c, 1);
+                commitChange();
+                showToast('Bagian dihapus');
+            };
+
+            window.addCategory = function () {
+                const p = state.activePlan || 'lamaran';
+                const gInput = document.getElementById('new-cat-group');
+                const nInput = document.getElementById('new-cat-name');
+                const group = (gInput.value || '').trim() || (p === 'akad' ? 'Akad' : 'Umum');
+                const name = (nInput.value || '').trim();
+                if (!name) {
+                    showToast('Isi nama bagiannya dulu');
+                    return;
+                }
+                state.plans[p].push({ group: group, name: name, items: [] });
+                gInput.value = '';
+                nInput.value = '';
+                commitChange();
+                showToast('Bagian ditambahkan');
+            };
 
             window.toggleItem = function (p, c, i) {
                 state.plans[p][c].items[i].done = !state.plans[p][c].items[i].done;
@@ -1075,7 +1097,6 @@
                 commitChange();
             };
 
-            // Cerita Kita
             window.setStoryFilter = function (f) {
                 state.storyFilter = f;
                 renderStories();
@@ -1126,7 +1147,6 @@
                 }).join('') || '<div class="glass rounded-2xl p-6 text-center text-xs" style="color: var(--muted);">Belum ada cerita di filter ini.</div>';
             }
 
-            // Galeri Foto
             window.handlePhotoUpload = function (e) {
                 const files = Array.from(e.target.files || []);
                 files.forEach(function (file) {
@@ -1175,7 +1195,6 @@
                 }).join('') || '<div class="col-span-2 glass rounded-2xl p-8 text-center text-xs" style="color: var(--muted);">Belum ada foto diupload.</div>';
             }
 
-            // Backsound Multi-Upload
             window.handleAudioUpload = function (e) {
                 const files = Array.from(e.target.files || []);
                 files.forEach(function (f) {
@@ -1227,7 +1246,6 @@
                 audioEl.addEventListener('ended', function () { window.nextTrack(); });
             }
 
-            // Ekspor / Impor JSON
             window.exportJSON = function () {
                 const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
                 const url = URL.createObjectURL(blob);
@@ -1261,7 +1279,6 @@
                 e.target.value = '';
             };
 
-            // Modal Reset Data
             window.openResetModal = function () {
                 const m = document.getElementById('reset-modal');
                 m.classList.remove('hidden');
@@ -1306,15 +1323,15 @@
     <!-- ==================== OPTIONAL FIREBASE CLOUD SYNC (NON-BLOCKING) ==================== -->
     <script type="module">
         try {
-            const firebaseConfig ={
-  apiKey: "AIzaSyBoLgEeHvOoq6FRpwiGEWdvrDSCND2t1es",
-  authDomain: "planner-shadam-mega.firebaseapp.com",
-  projectId: "planner-shadam-mega",
-  storageBucket: "planner-shadam-mega.firebasestorage.app",
-  messagingSenderId: "384042496758",
-  appId: "1:384042496758:web:6ae471fc944c0dace2f2d7",
-  measurementId: "G-KQZZB2NRHX"
-            }; // Isi config Firebase jika ingin sinkronisasi cloud lintas HP
+            const firebaseConfig = {
+                apiKey: "AIzaSyBoLgEeHvOoq6FRpwiGEWdvrDSCND2t1es",
+                authDomain: "planner-shadam-mega.firebaseapp.com",
+                projectId: "planner-shadam-mega",
+                storageBucket: "planner-shadam-mega.firebasestorage.app",
+                messagingSenderId: "384042496758",
+                appId: "1:384042496758:web:6ae471fc944c0dace2f2d7",
+                measurementId: "G-KQZZB2NRHX"
+            };
             if (!firebaseConfig) throw new Error('local-only');
             const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
             const { getFirestore, doc, onSnapshot, setDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
