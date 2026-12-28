@@ -544,6 +544,7 @@
             const STORAGE_KEY = 'shadam_mega_planner_clean_v1';
 
             const DEFAULT_DATA = {
+                updatedAt: 0,
                 theme: 'sage',
                 activePlan: 'lamaran',
                 dashPlan: 'lamaran',
@@ -647,6 +648,8 @@
             let audioTracks = [];
             let currentTrackIdx = 0;
             let toastTimer = null;
+            let isApplyingRemote = false;
+            let cloudReady = false;
 
             function saveLocal() {
                 try {
@@ -716,11 +719,15 @@
                 return { budget: budget, actual: actual, done: done, total: total };
             }
 
-            function commitChange() {
+            function commitChange(options) {
+                const opts = options || {};
+                state.updatedAt = Date.now();
                 saveLocal();
                 safeRenderAll();
+                if (isApplyingRemote) return;
+                if (!cloudReady && !opts.forceCloud) return;
                 if (typeof window.__pushCloudState === 'function') {
-                    try { window.__pushCloudState(state); } catch (e) {}
+                    try { window.__pushCloudState(state, Boolean(opts.replaceCloud)); } catch (e) {}
                 }
             }
 
@@ -1260,7 +1267,8 @@
             }
 
             window.exportJSON = function () {
-                const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+                const payload = Object.assign({}, state, { updatedAt: state.updatedAt || Date.now() });
+                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
@@ -1279,8 +1287,8 @@
                         const parsed = JSON.parse(reader.result);
                         if (parsed && parsed.plans) {
                             state = Object.assign(cloneDefault(), parsed);
-                            commitChange();
-                            showToast('Data berhasil dipulihkan');
+                            commitChange({ forceCloud: true, replaceCloud: true });
+                            showToast('Data diimpor & disinkronkan ke cloud');
                         } else {
                             showToast('Format JSON tidak sesuai');
                         }
@@ -1304,19 +1312,35 @@
             };
             window.confirmResetAll = function () {
                 state = cloneDefault();
-                commitChange();
+                commitChange({ forceCloud: true, replaceCloud: true });
                 window.closeResetModal();
                 showToast('Data direset ke template awal');
             };
 
+            window.__markCloudReady = function () {
+                cloudReady = true;
+            };
+
             window.__applyCloudState = function (remoteData) {
                 try {
-                    if (remoteData && remoteData.plans) {
+                    if (!remoteData || !remoteData.plans) return;
+                    const remoteTs = Number(remoteData.updatedAt || 0);
+                    const localTs = Number(state.updatedAt || 0);
+                    // Hindari menimpa perubahan lokal yang lebih baru saat awal/re-sync
+                    if (cloudReady && localTs > 0 && remoteTs > 0 && remoteTs < localTs) return;
+
+                    isApplyingRemote = true;
+                    try {
                         state = Object.assign(cloneDefault(), remoteData);
+                        state.updatedAt = remoteTs || localTs || Date.now();
                         saveLocal();
                         safeRenderAll();
+                    } finally {
+                        isApplyingRemote = false;
                     }
-                } catch (e) {}
+                } catch (e) {
+                    isApplyingRemote = false;
+                }
             };
 
             function safeRenderAll() {
@@ -1352,10 +1376,18 @@
             const db = getFirestore(app);
             const ref = doc(db, 'planners', 'shadam-mega');
 
-            window.__pushCloudState = (data) => setDoc(ref, data, { merge: true }).catch(() => {});
+            window.__pushCloudState = (data, replaceAll = false) => {
+                const payload = Object.assign({}, data, { updatedAt: Number(data.updatedAt || Date.now()) });
+                return setDoc(ref, payload, replaceAll ? {} : { merge: true }).catch(() => {});
+            };
+
             onSnapshot(ref, (snap) => {
+                if (snap.metadata && snap.metadata.hasPendingWrites) return;
                 if (snap.exists() && typeof window.__applyCloudState === 'function') {
                     window.__applyCloudState(snap.data());
+                }
+                if (typeof window.__markCloudReady === 'function') {
+                    window.__markCloudReady();
                 }
             }, () => {});
 
