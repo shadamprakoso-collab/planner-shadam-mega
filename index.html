@@ -2,1369 +2,300 @@
 <html lang="id" data-theme="sage">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Lamaran &amp; Akad Planner — Shadam &amp; Mega</title>
-    <link rel="manifest" href="./manifest.json">
-    <link rel="icon" type="image/jpeg" href="./icon.jpg">
-    <link rel="apple-touch-icon" href="./icon.jpg">
-    <meta name="theme-color" content="#5c7a67">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-
-    <!-- Google Fonts: Inter & Playfair Display -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamaran &amp; Akad Planner</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
-
-    <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        if (typeof window.tailwind !== 'undefined') {
-            window.tailwind.config = {
-                theme: {
-                    extend: {
-                        fontFamily: {
-                            sans: ['Inter', 'sans-serif'],
-                            serif: ['Playfair Display', 'serif']
-                        }
-                    }
-                }
-            };
-        }
-    </script>
-
     <style>
-        /* Variabel 5 Tema Warna Klasik */
-        :root, [data-theme="sage"] {
-            --primary: #5c7a67;
-            --primary-dark: #3f5748;
-            --accent: #c5a059;
-            --bg: #faf8f5;
-            --soft: #eef2ef;
-            --text: #27332b;
-            --muted: #65736a;
-            --border: #dfe6e1;
-        }
-        [data-theme="maroon"] {
-            --primary: #7b2234;
-            --primary-dark: #541623;
-            --accent: #c8a35f;
-            --bg: #fbf7f6;
-            --soft: #f5e9ec;
-            --text: #32181e;
-            --muted: #785c62;
-            --border: #e8d5d9;
-        }
-        [data-theme="blush"] {
-            --primary: #b85c78;
-            --primary-dark: #8c3f57;
-            --accent: #d4a395;
-            --bg: #fdf8f9;
-            --soft: #faedf1;
-            --text: #38222a;
-            --muted: #7e606b;
-            --border: #eedce1;
-        }
-        [data-theme="gold"] {
-            --primary: #a67c37;
-            --primary-dark: #7a5822;
-            --accent: #4a3b2c;
-            --bg: #fcfaf5;
-            --soft: #f6efe0;
-            --text: #362c22;
-            --muted: #786958;
-            --border: #e8dec8;
-        }
-        [data-theme="navy"] {
-            --primary: #1f3b5c;
-            --primary-dark: #14273d;
-            --accent: #c5a059;
-            --bg: #f7f9fc;
-            --soft: #ebf0f6;
-            --text: #1c2b3d;
-            --muted: #5c6f85;
-            --border: #d8e1ec;
-        }
-
+        :root, [data-theme="sage"] { --primary: #5c7a67; --primary-dark: #3f5748; --accent: #c5a059; --bg: #faf8f5; --soft: #eef2ef; --text: #27332b; --muted: #65736a; --border: #dfe6e1; }
+        [data-theme="maroon"] { --primary: #7b2234; --primary-dark: #541623; --accent: #c8a35f; --bg: #fbf7f6; --soft: #f5e9ec; --text: #32181e; --muted: #785c62; --border: #e8d5d9; }
+        [data-theme="blush"] { --primary: #b85c78; --primary-dark: #8c3f57; --accent: #d4a395; --bg: #fdf8f9; --soft: #faedf1; --text: #38222a; --muted: #7e606b; --border: #eedce1; }
+        [data-theme="gold"] { --primary: #a67c37; --primary-dark: #7a5822; --accent: #4a3b2c; --bg: #fcfaf5; --soft: #f6efe0; --text: #362c22; --muted: #786958; --border: #e8dec8; }
+        [data-theme="navy"] { --primary: #1f3b5c; --primary-dark: #14273d; --accent: #c5a059; --bg: #f7f9fc; --soft: #ebf0f6; --text: #1c2b3d; --muted: #5c6f85; --border: #d8e1ec; }
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        html, body { overflow-x: hidden; margin: 0; padding: 0; }
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg);
-            background-image:
-                radial-gradient(at 0% 0%, var(--soft) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, var(--soft) 0px, transparent 50%);
-            background-attachment: fixed;
-            color: var(--text);
-            min-height: 100dvh;
-            transition: background-color 0.25s ease, color 0.25s ease;
-        }
-
-        .glass {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--border);
-        }
-
-        .glass-strong {
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--border);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: #ffffff;
-        }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fadeUp { animation: fadeUp 0.22s ease-out; }
-
-        .welcome-hidden {
-            display: none !important;
-            pointer-events: none !important;
-        }
-
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text); min-height: 100dvh; margin: 0; }
+        .glass { background: rgba(255,255,255,0.88); backdrop-filter: blur(12px); border: 1px solid var(--border); }
+        .glass-strong { background: rgba(255,255,255,0.96); backdrop-filter: blur(16px); border: 1px solid var(--border); }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; }
         .tabular-nums { font-variant-numeric: tabular-nums; }
     </style>
-
-    <!-- Script Pembuka Instan (Terpisah dari Script Utama, Anti-Stuck) -->
-    <script>
-        window.openPlanner = function () {
-            var ws = document.getElementById('welcome-screen');
-            if (ws) {
-                ws.style.display = 'none';
-                ws.classList.add('hidden', 'welcome-hidden');
-            }
-            if (typeof window.onPlannerOpened === 'function') {
-                try { window.onPlannerOpened(); } catch (e) {}
-            }
-        };
-        window.reopenWelcome = function () {
-            var ws = document.getElementById('welcome-screen');
-            if (ws) {
-                ws.style.display = 'flex';
-                ws.classList.remove('hidden', 'welcome-hidden');
-            }
-        };
-    </script>
 </head>
 <body class="antialiased">
-
-    <!-- ==================== WELCOME SCREEN MINIMALIS ==================== -->
-    <section id="welcome-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 overflow-y-auto" style="background: radial-gradient(circle at top, var(--soft) 0%, var(--bg) 70%);">
-        <div class="glass-strong relative w-full max-w-sm mx-auto rounded-3xl p-6 text-center shadow-xl flex flex-col items-center animate-fadeUp">
-            <p class="text-xl font-bold mb-3 leading-relaxed pointer-events-none" dir="rtl" lang="ar" style="color: var(--primary-dark);">
-                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-            </p>
-
-            <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-rose-50/70 border mb-4" style="border-color: var(--border);">
-                <img
-                    id="welcome-photo-img"
-                    src=""
-                    alt="Shadam &amp; Mega"
-                    class="hidden w-full h-full object-cover object-top pointer-events-none"
-                >
-                <div id="welcome-photo-fallback" class="absolute inset-0 flex items-center justify-center pointer-events-none" style="background: linear-gradient(135deg, var(--soft), #ffffff); color: var(--primary);">
-                    <div class="flex flex-col items-center gap-1.5">
-                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center shadow-sm" style="background-color: var(--primary); color: #ffffff;">
-                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                            </svg>
-                        </div>
-                        <span class="text-[10px] font-semibold tracking-wider uppercase opacity-75">SHADAM &amp; MEGA</span>
-                    </div>
+    <!-- Auth / Welcome Card -->
+    <section id="auth-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4" style="background: radial-gradient(circle at top, var(--soft) 0%, var(--bg) 70%);">
+        <div class="glass-strong w-full max-w-sm rounded-3xl p-6 text-center shadow-xl space-y-4">
+            <p class="text-lg font-bold" dir="rtl" lang="ar" style="color: var(--primary-dark);">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+            <div class="w-full aspect-[16/10] rounded-2xl overflow-hidden border flex items-center justify-center" style="border-color: var(--border); background: var(--soft);">
+                <img id="auth-cover-img" src="" alt="Cover" class="hidden w-full h-full object-cover object-top">
+                <div id="auth-cover-fallback" class="flex flex-col items-center gap-1" style="color: var(--primary);">
+                    <i class="ph-fill ph-heart text-3xl"></i>
+                    <span id="auth-couple-badge" class="text-[10px] font-bold tracking-widest uppercase">PASANGAN 1 &amp; 2</span>
                 </div>
-                <label class="absolute bottom-2 right-2 z-30 px-2.5 py-1.5 rounded-xl bg-black/55 backdrop-blur-sm text-white text-[10px] font-semibold flex items-center gap-1 cursor-pointer shadow-sm transition active:scale-95 hover:bg-black/70">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-                        <circle cx="12" cy="13" r="4"/>
-                    </svg>
-                    <span>Ganti Foto</span>
-                    <input type="file" accept="image/*" class="hidden" onchange="window.handleWelcomePhotoUpload && window.handleWelcomePhotoUpload(event)">
-                </label>
             </div>
-
-            <p class="w-full text-[10px] font-bold uppercase tracking-[0.22em] pointer-events-none" style="color: var(--primary);">Lamaran &amp; Akad Planner</p>
-
-            <h1 class="w-full font-serif text-3xl font-bold leading-tight mt-1 pointer-events-none">
-                Shadam <span class="italic font-normal" style="color: var(--accent);">&amp;</span> Mega
-            </h1>
-
-            <p class="w-full text-[11px] leading-relaxed px-1 mt-2 pointer-events-none" style="color: var(--muted);">
-                Dengan memohon rahmat dan ridho Allah SWT, semoga setiap langkah kecil menuju hari bahagia ini dimudahkan dan diberkahi menjadi keluarga yang sakinah, mawaddah, warahmah.
-            </p>
-
-            <button
-                id="open-planner-btn"
-                type="button"
-                onclick="document.getElementById('welcome-screen').style.display='none'; document.getElementById('welcome-screen').classList.add('hidden'); if(window.onPlannerOpened){ try{ window.onPlannerOpened(); }catch(e){} }"
-                class="relative z-30 w-full py-3.5 rounded-2xl btn-primary font-semibold text-sm mt-5 shadow-lg flex items-center justify-center gap-2 transition active:scale-[0.98] cursor-pointer"
-            >
-                <span>Buka Planner</span>
-                <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14"/>
-                    <path d="m12 5 7 7-7 7"/>
-                </svg>
+            <div>
+                <p class="text-[10px] font-bold uppercase tracking-[0.2em]" style="color: var(--primary);">Lamaran &amp; Akad Planner</p>
+                <h1 id="auth-couple-title" class="font-serif text-2xl font-bold mt-1">Mulai Rencana Berdua</h1>
+                <p class="text-xs mt-1" style="color: var(--muted);">Data tiap akun terpisah otomatis dan tersimpan aman.</p>
+            </div>
+            <button id="google-login-btn" type="button" onclick="window.loginWithGoogle()" class="btn-primary w-full py-3.5 rounded-2xl text-sm font-semibold shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                <i class="ph-bold ph-google-logo text-base"></i>
+                <span>Masuk dengan Google</span>
             </button>
-
-            <p id="welcome-sync-status" class="w-full mt-3 text-[11px] pointer-events-none" style="color: var(--muted);">● Lokal • Tersimpan otomatis</p>
+            <p id="auth-status" class="text-[11px]" style="color: var(--muted);">Menunggu login...</p>
         </div>
     </section>
 
-    <!-- ==================== APP SHELL UTAMA ==================== -->
-    <div id="app-shell" class="max-w-md mx-auto min-h-dvh pb-24 px-3.5 pt-3">
-
-        <!-- Header Sticky -->
-        <header class="glass-strong rounded-2xl p-3 mb-3 shadow-sm sticky top-2 z-30">
-            <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <button
-                        type="button"
-                        onclick="window.reopenWelcome()"
-                        title="Buka Welcome Screen"
-                        aria-label="Buka Welcome Screen"
-                        class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition active:scale-95"
-                        style="background-color: var(--soft); color: var(--primary);"
-                    >
-                        <i class="ph-fill ph-heart text-lg"></i>
-                    </button>
-                    <div class="min-w-0">
-                        <h2 class="font-serif font-bold text-sm leading-tight truncate">Lamaran &amp; Akad Planner</h2>
-                        <div class="flex items-center gap-1.5 mt-0.5">
-                            <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
-                            <p id="sync-badge" class="text-[10px] font-medium truncate" style="color: var(--muted);">Lokal • Tersimpan</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" onclick="window.toggleThemePopover()" class="h-8 px-2.5 rounded-xl text-[11px] font-semibold border bg-white/90 flex items-center gap-1.5 transition active:scale-95" style="border-color: var(--border);">
-                        <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--primary);"></span>
-                        <span>Tema</span>
-                    </button>
-                    <button type="button" onclick="window.openResetModal()" class="h-8 w-8 rounded-xl border bg-white/90 text-rose-600 flex items-center justify-center transition active:scale-95" style="border-color: var(--border);" title="Reset Data" aria-label="Reset Data">
-                        <i class="ph ph-arrow-counter-clockwise text-sm"></i>
-                    </button>
-                </div>
+    <!-- Onboarding Card (muncul sekali untuk akun baru) -->
+    <section id="onboarding-screen" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: radial-gradient(circle at top, var(--soft) 0%, var(--bg) 70%);">
+        <div class="glass-strong w-full max-w-sm rounded-3xl p-6 shadow-xl space-y-3.5">
+            <div class="text-center">
+                <p class="text-[10px] font-bold uppercase tracking-[0.2em]" style="color: var(--primary);">Profil Awal Akun</p>
+                <h2 class="font-serif text-xl font-bold mt-0.5">Siapa yang Menikah?</h2>
             </div>
-
-            <div id="theme-popover" class="hidden mt-2.5 pt-2.5 border-t flex flex-wrap gap-1.5" style="border-color: var(--border);">
-                <button type="button" onclick="window.setTheme('sage')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-900">Sage</button>
-                <button type="button" onclick="window.setTheme('maroon')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-red-100 text-red-900">Maroon</button>
-                <button type="button" onclick="window.setTheme('blush')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-pink-100 text-pink-900">Blush</button>
-                <button type="button" onclick="window.setTheme('gold')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900">Gold</button>
-                <button type="button" onclick="window.setTheme('navy')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-900">Navy</button>
-            </div>
-
-            <div class="mt-2.5 pt-2.5 border-t flex items-center gap-1.5" style="border-color: var(--border);">
-                <button id="play-btn" type="button" onclick="window.togglePlay()" class="w-8 h-8 rounded-xl btn-primary flex items-center justify-center shrink-0 transition active:scale-95" aria-label="Play atau Pause">
-                    <i id="play-icon" class="ph-fill ph-play text-xs"></i>
-                </button>
-                <button type="button" onclick="window.prevTrack()" class="w-7 h-7 rounded-lg bg-white/90 border flex items-center justify-center shrink-0" style="border-color: var(--border);" aria-label="Lagu Sebelumnya">
-                    <i class="ph-fill ph-skip-back text-xs"></i>
-                </button>
-                <button type="button" onclick="window.nextTrack()" class="w-7 h-7 rounded-lg bg-white/90 border flex items-center justify-center shrink-0" style="border-color: var(--border);" aria-label="Lagu Berikutnya">
-                    <i class="ph-fill ph-skip-forward text-xs"></i>
-                </button>
-                <select id="playlist-select" onchange="window.selectTrack(this.value)" class="flex-1 min-w-0 text-[11px] font-medium rounded-xl px-2.5 py-1.5 bg-white/90 border focus:outline-none truncate" style="border-color: var(--border);">
-                    <option value="">Backsound</option>
-                </select>
-                <label class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-white/90 border cursor-pointer shrink-0 transition active:scale-95" style="border-color: var(--border);">
-                    + Lagu
-                    <input type="file" accept="audio/*" multiple class="hidden" onchange="window.handleAudioUpload(event)">
+            <div class="grid grid-cols-2 gap-2">
+                <label class="text-[11px] font-semibold" style="color: var(--muted);">Nama 1
+                    <input id="ob-partner-a" type="text" placeholder="Contoh: Raka" class="w-full mt-1 rounded-xl px-3 py-2 text-xs bg-white border" style="border-color: var(--border); color: var(--text);">
                 </label>
-                <audio id="audio-player" preload="metadata"></audio>
+                <label class="text-[11px] font-semibold" style="color: var(--muted);">Nama 2
+                    <input id="ob-partner-b" type="text" placeholder="Contoh: Nadia" class="w-full mt-1 rounded-xl px-3 py-2 text-xs bg-white border" style="border-color: var(--border); color: var(--text);">
+                </label>
+            </div>
+            <label class="block text-[11px] font-semibold" style="color: var(--muted);">Foto Sampul (Opsional)
+                <input id="ob-photo" type="file" accept="image/*" class="w-full mt-1 rounded-xl px-2.5 py-1.5 text-[11px] bg-white border" style="border-color: var(--border);">
+            </label>
+            <button type="button" onclick="window.saveOnboarding()" class="btn-primary w-full py-3 rounded-2xl text-sm font-semibold cursor-pointer">Simpan &amp; Buka Planner</button>
+        </div>
+    </section>
+
+    <!-- App Shell -->
+    <div id="app-shell" class="hidden max-w-md mx-auto min-h-dvh pb-24 px-3.5 pt-3 space-y-3">
+        <header class="glass-strong rounded-2xl p-3 flex items-center justify-between gap-2 sticky top-2 z-30">
+            <div class="min-w-0">
+                <h2 id="header-couple-title" class="font-serif font-bold text-sm truncate">Planner</h2>
+                <p id="sync-badge" class="text-[10px]" style="color: var(--muted);">Akun aktif</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <label class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-white border cursor-pointer" style="border-color: var(--border);">
+                    Ganti Foto
+                    <input type="file" accept="image/*" class="hidden" onchange="window.updateCoverPhoto(event)">
+                </label>
+                <button type="button" onclick="window.logoutAccount()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-rose-600 bg-rose-50 border border-rose-200">Keluar</button>
             </div>
         </header>
 
-        <!-- ==================== TAB 1: DASHBOARD ==================== -->
-        <main id="tab-dashboard" class="space-y-3.5 animate-fadeUp">
-            <div class="flex items-center justify-between gap-2 px-0.5">
-                <h2 class="text-2xl font-bold tracking-tight" style="color: var(--text);">Anggaran</h2>
-                <div class="inline-flex p-1 rounded-2xl border shadow-sm" style="background-color: #efeae4; border-color: var(--border);">
-                    <button id="dash-plan-lamaran" type="button" onclick="window.setDashPlan('lamaran')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-white shadow-sm" style="color: var(--text);">Lamaran</button>
-                    <button id="dash-plan-akad" type="button" onclick="window.setDashPlan('akad')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition" style="color: var(--muted);">Akad</button>
+        <main class="space-y-3">
+            <div class="glass-strong rounded-3xl p-4 space-y-2 tabular-nums">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold">Ringkasan Anggaran (Lamaran)</span>
+                    <span id="summary-pct" class="text-xs font-bold" style="color: var(--primary);">0%</span>
                 </div>
+                <p id="summary-actual" class="text-2xl font-bold">Rp 0</p>
+                <p id="summary-budget" class="text-xs" style="color: var(--muted);">dari estimasi Rp 0</p>
             </div>
 
-            <div class="glass-strong rounded-3xl p-4 shadow-sm flex items-center gap-4">
-                <div id="dash-donut-wrap" class="w-[92px] h-[92px] shrink-0 flex items-center justify-center"></div>
-                <div class="min-w-0 flex-1">
-                    <p id="dash-actual-short" class="text-2xl font-bold leading-tight tracking-tight tabular-nums" style="color: var(--text);">Rp 0</p>
-                    <p id="dash-budget-full" class="text-xs mt-0.5 tabular-nums" style="color: var(--muted);">realisasi dari Rp 0</p>
-                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-[11px] font-medium tabular-nums" style="color: var(--muted);">
-                        <span class="inline-flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full shrink-0" style="background-color: #b56643;"></span>
-                            <span id="dash-est-short">Est. Rp 0</span>
-                        </span>
-                        <span class="inline-flex items-center gap-1.5">
-                            <span id="dash-sisa-dot" class="w-2 h-2 rounded-full shrink-0" style="background-color: #2f7d57;"></span>
-                            <span id="dash-sisa-short">Sisa Rp 0</span>
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-3 gap-1 p-1.5 rounded-2xl border" style="background-color: #efeae4; border-color: var(--border);">
-                <button id="dash-sub-budgeting" type="button" onclick="window.setDashSubTab('budgeting')" class="py-2 rounded-xl text-[11px] font-semibold transition truncate" style="color: var(--muted);">Budgeting</button>
-                <button id="dash-sub-pengeluaran" type="button" onclick="window.setDashSubTab('pengeluaran')" class="py-2 rounded-xl text-[11px] font-semibold transition truncate" style="color: var(--muted);">Pengeluaran</button>
-                <button id="dash-sub-dana" type="button" onclick="window.setDashSubTab('dana')" class="py-2 rounded-xl text-[11px] font-semibold transition truncate bg-white shadow-sm" style="color: var(--text);">Dana Lamaran</button>
-            </div>
-
-            <div id="dash-panel-budgeting" class="hidden space-y-2"></div>
-            <div id="dash-panel-pengeluaran" class="hidden space-y-2"></div>
-
-            <div id="dash-panel-dana" class="space-y-3">
-                <div class="rounded-3xl p-5 text-white shadow-md relative overflow-hidden" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <p id="dana-card-label" class="text-xs opacity-90 font-medium">Dana terkumpul • Lamaran</p>
-                            <p id="dana-collected-full" class="text-2xl font-bold mt-1 tracking-tight tabular-nums">Rp 0</p>
-                        </div>
-                        <button type="button" onclick="window.openTargetModal()" class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/20 hover:bg-white/30 backdrop-blur-sm transition active:scale-95 shrink-0">
-                            Atur target
-                        </button>
-                    </div>
-                    <div class="w-full h-2.5 rounded-full bg-white/25 overflow-hidden mt-5">
-                        <div id="dana-progress-bar" class="h-full rounded-full bg-white transition-all duration-300" style="width: 0%;"></div>
-                    </div>
-                    <div class="flex items-center justify-between text-[11px] font-medium opacity-95 mt-2 tabular-nums">
-                        <span id="dana-pct-label">0% terkumpul</span>
-                        <span id="dana-target-label">Target Rp 0</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5 tabular-nums pt-0.5">
-                <button type="button" onclick="window.setTab('stories')" class="glass rounded-2xl p-3.5 shadow-sm text-left transition active:scale-[0.98]">
-                    <p class="text-[11px]" style="color: var(--muted);">Cerita Kita</p>
-                    <p id="dash-stories" class="text-sm font-bold mt-0.5">0 catatan</p>
-                </button>
-                <button type="button" onclick="window.setTab('gallery')" class="glass rounded-2xl p-3.5 shadow-sm text-left transition active:scale-[0.98]">
-                    <p class="text-[11px]" style="color: var(--muted);">Galeri Foto</p>
-                    <p id="dash-photos" class="text-sm font-bold mt-0.5">0 foto</p>
-                </button>
-            </div>
-
-            <div class="glass rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2">
-                <div>
-                    <p class="text-xs font-bold">Cadangan Data (JSON)</p>
-                    <p class="text-[11px]" style="color: var(--muted);">Opsional, data sudah auto-save.</p>
-                </div>
-                <div class="flex gap-1.5 shrink-0">
-                    <button type="button" onclick="window.exportJSON()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/90 border transition active:scale-95" style="border-color: var(--border);">Ekspor</button>
-                    <label class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/90 border cursor-pointer transition active:scale-95" style="border-color: var(--border);">
-                        Impor
-                        <input type="file" accept="application/json" class="hidden" onchange="window.importJSON(event)">
-                    </label>
-                </div>
-            </div>
-        </main>
-
-        <!-- ==================== TAB 2: PLANNER ==================== -->
-        <main id="tab-planner" class="hidden space-y-3 animate-fadeUp">
-            <div class="glass rounded-2xl p-1.5 grid grid-cols-2 gap-1.5 shadow-sm">
-                <button id="plan-btn-lamaran" type="button" onclick="window.setPlan('lamaran')" class="py-2.5 rounded-xl text-xs font-bold btn-primary transition">Plan Lamaran</button>
-                <button id="plan-btn-akad" type="button" onclick="window.setPlan('akad')" class="py-2.5 rounded-xl text-xs font-bold transition" style="color: var(--muted);">Plan Akad</button>
-            </div>
-
-            <div class="glass rounded-2xl p-3 shadow-sm overflow-x-auto">
-                <div class="flex items-center justify-between mb-2">
-                    <p class="text-xs font-bold">Tabel Progres Harga</p>
-                    <span id="table-plan-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full" style="background-color: var(--soft); color: var(--primary-dark);">Lamaran</span>
-                </div>
-                <table class="w-full text-[11px] border-collapse tabular-nums">
-                    <thead>
-                        <tr class="border-b text-left" style="border-color: var(--border); color: var(--muted);">
-                            <th class="py-1.5 pr-2 font-semibold">Bagian</th>
-                            <th class="py-1.5 px-1 text-right font-semibold">Budget</th>
-                            <th class="py-1.5 px-1 text-right font-semibold">Actual</th>
-                            <th class="py-1.5 pl-1 text-right font-semibold">Sisa</th>
-                        </tr>
-                    </thead>
-                    <tbody id="progress-table-body"></tbody>
-                </table>
-            </div>
-
-            <div id="planner-categories" class="space-y-2.5"></div>
-
-            <!-- Form Tambah Bagian Baru -->
-            <div class="glass rounded-2xl p-3.5 shadow-sm space-y-2">
-                <p class="text-xs font-bold">Tambah Bagian / Kategori Baru</p>
-                <div class="grid grid-cols-2 gap-2">
-                    <input id="new-cat-group" type="text" placeholder="Grup (mis. Seserahan)" class="rounded-xl px-3 py-2 text-xs bg-white/90 border focus:outline-none" style="border-color: var(--border);">
-                    <input id="new-cat-name" type="text" placeholder="Nama bagian (mis. Cincin)" class="rounded-xl px-3 py-2 text-xs bg-white/90 border focus:outline-none" style="border-color: var(--border);">
-                </div>
-                <button type="button" onclick="window.addCategory()" class="btn-primary w-full py-2.5 rounded-xl text-xs font-semibold transition active:scale-[0.98]">+ Tambah Bagian</button>
-            </div>
-        </main>
-
-        <!-- ==================== TAB 3: CERITA KITA ==================== -->
-        <main id="tab-stories" class="hidden space-y-3 animate-fadeUp">
-            <div class="glass rounded-2xl p-3.5 shadow-sm space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                    <p class="text-xs font-bold">Tulis Cerita Baru</p>
-                    <div class="flex gap-1">
-                        <button type="button" data-filter="all" onclick="window.setStoryFilter('all')" class="story-filter-btn px-2.5 py-1 rounded-full text-[10px] font-semibold border transition" style="border-color: var(--border);">Semua</button>
-                        <button type="button" data-filter="Shadam" onclick="window.setStoryFilter('Shadam')" class="story-filter-btn px-2.5 py-1 rounded-full text-[10px] font-semibold border transition" style="border-color: var(--border);">Shadam</button>
-                        <button type="button" data-filter="Mega" onclick="window.setStoryFilter('Mega')" class="story-filter-btn px-2.5 py-1 rounded-full text-[10px] font-semibold border transition" style="border-color: var(--border);">Mega</button>
-                    </div>
-                </div>
+            <div class="glass rounded-2xl p-3.5 space-y-2">
+                <p class="text-xs font-bold">Cerita Kita</p>
+                <div class="flex gap-1.5" id="story-filters"></div>
                 <div class="flex gap-2">
-                    <select id="story-author" class="rounded-xl px-2.5 py-2 text-xs font-semibold bg-white/90 border focus:outline-none" style="border-color: var(--border);">
-                        <option value="Shadam">Shadam</option>
-                        <option value="Mega">Mega</option>
-                    </select>
-                    <input id="story-title" type="text" placeholder="Judul singkat..." class="flex-1 rounded-xl px-3 py-2 text-xs bg-white/90 border focus:outline-none" style="border-color: var(--border);">
+                    <select id="story-author" class="rounded-xl px-2.5 py-2 text-xs font-semibold bg-white border" style="border-color: var(--border);"></select>
+                    <input id="story-title" type="text" placeholder="Judul..." class="flex-1 rounded-xl px-3 py-2 text-xs bg-white border" style="border-color: var(--border);">
                 </div>
-                <textarea id="story-body" rows="3" placeholder="Tulis pesan, harapan, atau doa berdua..." class="w-full rounded-xl px-3 py-2 text-xs bg-white/90 border focus:outline-none resize-none" style="border-color: var(--border);"></textarea>
-                <button type="button" onclick="window.addStory()" class="btn-primary w-full py-2.5 rounded-xl text-xs font-semibold transition active:scale-[0.98]">Simpan Cerita</button>
+                <textarea id="story-body" rows="2" placeholder="Tulis catatan berdua..." class="w-full rounded-xl px-3 py-2 text-xs bg-white border resize-none" style="border-color: var(--border);"></textarea>
+                <button type="button" onclick="window.addStory()" class="btn-primary w-full py-2.5 rounded-xl text-xs font-semibold">Simpan Cerita</button>
+                <div id="stories-list" class="space-y-2 pt-1"></div>
             </div>
-            <div id="stories-list" class="space-y-2.5"></div>
-        </main>
-
-        <!-- ==================== TAB 4: GALERI FOTO ==================== -->
-        <main id="tab-gallery" class="hidden space-y-3 animate-fadeUp">
-            <div class="glass rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2">
-                <div>
-                    <p class="text-xs font-bold">Galeri Foto Kita</p>
-                    <p class="text-[11px]" style="color: var(--muted);">Otomatis dikompresi agar ringan.</p>
-                </div>
-                <label class="btn-primary px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer shrink-0 transition active:scale-95">
-                    + Upload Foto
-                    <input type="file" accept="image/*" multiple class="hidden" onchange="window.handlePhotoUpload(event)">
-                </label>
-            </div>
-            <div id="gallery-grid" class="grid grid-cols-2 gap-2.5"></div>
         </main>
     </div>
 
-    <!-- ==================== MODAL LIGHTBOX GALERI ==================== -->
-    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/85 items-center justify-center p-4" onclick="window.closeLightbox()">
-        <img id="lightbox-img" src="" alt="Foto Galeri" class="max-h-[82dvh] max-w-full rounded-2xl object-contain shadow-xl">
-    </div>
-
-    <!-- ==================== MODAL KONFIRMASI RESET ==================== -->
-    <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-[2px] items-center justify-center p-5">
-        <div class="glass-strong w-full max-w-xs rounded-3xl p-5 text-center space-y-4 shadow-xl animate-fadeUp">
-            <div class="w-11 h-11 rounded-2xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center mx-auto">
-                <i class="ph-bold ph-arrow-counter-clockwise text-xl"></i>
-            </div>
-            <div>
-                <h3 class="font-serif text-lg font-bold">Reset Data?</h3>
-                <p class="text-xs mt-1 leading-relaxed" style="color: var(--muted);">Semua perubahan anggaran, cerita, dan foto akan kembali ke template awal.</p>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="window.closeResetModal()" class="py-2.5 rounded-xl text-xs font-semibold bg-white border" style="border-color: var(--border);">Batal</button>
-                <button type="button" onclick="window.confirmResetAll()" class="py-2.5 rounded-xl text-xs font-semibold bg-rose-600 text-white">Ya, Reset</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== MODAL ATUR TARGET DANA ==================== -->
-    <div id="target-modal" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-[2px] items-center justify-center p-5">
-        <div class="glass-strong w-full max-w-xs rounded-3xl p-5 space-y-4 shadow-xl animate-fadeUp">
-            <div>
-                <h3 id="target-modal-title" class="font-serif text-lg font-bold">Atur Target Dana</h3>
-                <p class="text-[11px] mt-0.5" style="color: var(--muted);">Tersimpan terpisah untuk Lamaran &amp; Akad.</p>
-            </div>
-            <div class="space-y-3">
-                <label class="block text-xs font-semibold" style="color: var(--muted);">
-                    Dana Terkumpul (Rp)
-                    <input id="input-dana-collected" type="text" inputmode="numeric" placeholder="0" onblur="this.value = window.formatRpDigits(this.value)" class="w-full mt-1 rounded-xl px-3 py-2.5 text-sm font-bold bg-white border tabular-nums focus:outline-none" style="border-color: var(--border); color: var(--text);">
-                </label>
-                <label class="block text-xs font-semibold" style="color: var(--muted);">
-                    Target Dana (Rp)
-                    <input id="input-dana-target" type="text" inputmode="numeric" placeholder="0" onblur="this.value = window.formatRpDigits(this.value)" class="w-full mt-1 rounded-xl px-3 py-2.5 text-sm font-bold bg-white border tabular-nums focus:outline-none" style="border-color: var(--border); color: var(--text);">
-                </label>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="window.closeTargetModal()" class="py-2.5 rounded-xl text-xs font-semibold bg-white border" style="border-color: var(--border);">Batal</button>
-                <button type="button" onclick="window.saveTargetModal()" class="py-2.5 rounded-xl text-xs font-semibold btn-primary">Simpan</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== TOAST NOTIFICATION ==================== -->
-    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs font-semibold shadow-lg whitespace-nowrap"></div>
-
-    <!-- ==================== BOTTOM NAVIGATION (INLINE SVG) ==================== -->
-    <nav class="fixed bottom-0 inset-x-0 z-30 glass-strong border-t" style="border-color: var(--border);">
-        <div class="max-w-md mx-auto grid grid-cols-4 py-2 px-1">
-            <button id="nav-dashboard" type="button" onclick="window.setTab('dashboard')" class="flex flex-col items-center gap-0.5 py-1 transition" style="color: var(--primary);">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <rect x="3" y="3" width="8" height="8" rx="2"/>
-                    <rect x="13" y="3" width="8" height="8" rx="2"/>
-                    <rect x="3" y="13" width="8" height="8" rx="2"/>
-                    <rect x="13" y="13" width="8" height="8" rx="2"/>
-                </svg>
-                <span class="text-[10px] font-semibold">Dashboard</span>
-            </button>
-            <button id="nav-planner" type="button" onclick="window.setTab('planner')" class="flex flex-col items-center gap-0.5 py-1 transition" style="color: var(--muted);">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="m3 17 2 2 4-4"/>
-                    <path d="m3 7 2 2 4-4"/>
-                    <path d="M13 6h8"/>
-                    <path d="M13 12h8"/>
-                    <path d="M13 18h8"/>
-                </svg>
-                <span class="text-[10px] font-medium">Planner</span>
-            </button>
-            <button id="nav-stories" type="button" onclick="window.setTab('stories')" class="flex flex-col items-center gap-0.5 py-1 transition" style="color: var(--muted);">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                    <path d="M12 13s-3-1.9-3-4a1.7 1.7 0 0 1 3-1.1A1.7 1.7 0 0 1 15 9c0 2.1-3 4-3 4z"/>
-                </svg>
-                <span class="text-[10px] font-medium">Cerita Kita</span>
-            </button>
-            <button id="nav-gallery" type="button" onclick="window.setTab('gallery')" class="flex flex-col items-center gap-0.5 py-1 transition" style="color: var(--muted);">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="3"/>
-                    <circle cx="8.5" cy="8.5" r="1.5"/>
-                    <path d="m21 15-5-5L5 21"/>
-                </svg>
-                <span class="text-[10px] font-medium">Galeri</span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- ==================== SCRIPT UI UTAMA (NON-MODULE) ==================== -->
-    <script>
-        (function () {
-            const STORAGE_KEY = 'shadam_mega_planner_clean_v1';
-
-            const DEFAULT_DATA = {
-                theme: 'sage',
-                activePlan: 'lamaran',
-                dashPlan: 'lamaran',
-                dashSubTab: 'dana',
-                storyFilter: 'all',
-                welcomePhoto: '',
-                savings: {
-                    lamaran: { collected: 0, target: 13050000 },
-                    akad: { collected: 0, target: 9100000 }
-                },
-                plans: {
-                    lamaran: [
-                        { group: 'Seserahan', name: 'Perlengkapan ibadah', items: [
-                            { name: 'Al-Quran', budget: 50000, actual: 40000, done: false },
-                            { name: 'Sajadah', budget: 60000, actual: 80000, done: false },
-                            { name: 'Mukena', budget: 130000, actual: 0, done: false },
-                            { name: 'Tasbih', budget: 15000, actual: 0, done: false }
-                        ]},
-                        { group: 'Seserahan', name: 'Perhiasan', items: [
-                            { name: 'Cincin', budget: 1200000, actual: 0, done: false },
-                            { name: 'Kalung', budget: 3000000, actual: 0, done: false },
-                            { name: 'Anting', budget: 1500000, actual: 0, done: false }
-                        ]},
-                        { group: 'Seserahan', name: 'Pakaian', items: [
-                            { name: 'Batik', budget: 250000, actual: 0, done: false }
-                        ]},
-                        { group: 'Seserahan', name: 'Peralatan Mandi', items: [
-                            { name: 'Handuk', budget: 30000, actual: 0, done: false },
-                            { name: 'Sabun & Shampoo', budget: 40000, actual: 0, done: false },
-                            { name: 'Sikat & Pasta gigi', budget: 25000, actual: 0, done: false }
-                        ]},
-                        { group: 'Seserahan', name: 'Kosmetik', items: [
-                            { name: 'Lotion', budget: 50000, actual: 0, done: false },
-                            { name: 'Parfume', budget: 80000, actual: 0, done: false },
-                            { name: 'Lulur', budget: 100000, actual: 0, done: false },
-                            { name: 'Bedak', budget: 50000, actual: 0, done: false }
-                        ]},
-                        { group: 'Seserahan', name: 'Sepatu / Sandal', items: [
-                            { name: '-', budget: 150000, actual: 0, done: false }
-                        ]},
-                        { group: 'Seserahan', name: 'Tas / Dompet', items: [
-                            { name: '-', budget: 120000, actual: 0, done: false }
-                        ]},
-                        { group: 'Seserahan', name: 'Uang', items: [
-                            { name: 'Bingkai uang hias', budget: 200000, actual: 0, done: false }
-                        ]},
-                        { group: 'Seserahan', name: 'Makanan', items: [
-                            { name: 'Tradisional', budget: 150000, actual: 0, done: false },
-                            { name: 'Buah2an', budget: 200000, actual: 0, done: false }
-                        ]},
-                        { group: 'Seserahan', name: 'Emas', items: [
-                            { name: '-', budget: 1000000, actual: 0, done: false }
-                        ]},
-                        { group: 'Kelengkapan', name: 'Tempat', items: [
-                            { name: 'Rumah', budget: 0, actual: 0, done: false }
-                        ]},
-                        { group: 'Kelengkapan', name: 'Pakaian', items: [
-                            { name: '2 set batik', budget: 400000, actual: 0, done: false }
-                        ]},
-                        { group: 'Kelengkapan', name: 'Dekorasi', items: [
-                            { name: '-', budget: 250000, actual: 0, done: false }
-                        ]},
-                        { group: 'Kelengkapan', name: 'Makanan', items: [
-                            { name: '-', budget: 4000000, actual: 0, done: false }
-                        ]}
-                    ],
-                    akad: [
-                        { group: 'Akad', name: 'Administrasi & Mahar', items: [
-                            { name: 'Biaya KUA', budget: 600000, actual: 0, done: false },
-                            { name: 'Mahar / Mas Kawin', budget: 2500000, actual: 0, done: false }
-                        ]},
-                        { group: 'Akad', name: 'Busana & MUA', items: [
-                            { name: 'Busana Akad', budget: 3500000, actual: 0, done: false },
-                            { name: 'MUA Akad', budget: 2500000, actual: 0, done: false }
-                        ]}
-                    ]
-                },
-                stories: [
-                    { id: 'st-1', author: 'Shadam', title: 'Bismillah', body: 'Pelan-pelan kita siapin semuanya bareng ya, Mega. Semoga dilancarkan sampai hari H.', time: 'Hari ini' },
-                    { id: 'st-2', author: 'Mega', title: 'Aamiin', body: 'Semangat terus Shadam! Yang penting kita jalanin bareng dengan tenang dan penuh syukur.', time: 'Hari ini' }
-                ],
-                photos: []
-            };
-
-            function cloneDefault() {
-                return JSON.parse(JSON.stringify(DEFAULT_DATA));
-            }
-
-            function loadLocal() {
-                try {
-                    const raw = localStorage.getItem(STORAGE_KEY);
-                    if (!raw) return cloneDefault();
-                    const parsed = JSON.parse(raw);
-                    return Object.assign(cloneDefault(), parsed);
-                } catch (e) {
-                    return cloneDefault();
-                }
-            }
-
-            let state = loadLocal();
-            let audioTracks = [];
-            let currentTrackIdx = 0;
-            let toastTimer = null;
-
-            function saveLocal() {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                } catch (e) {}
-            }
-
-            function showToast(msg) {
-                try {
-                    const el = document.getElementById('toast');
-                    if (!el) return;
-                    el.textContent = msg;
-                    el.classList.remove('hidden');
-                    clearTimeout(toastTimer);
-                    toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 2200);
-                } catch (e) {}
-            }
-
-            function escapeHtml(str) {
-                return String(str || '').replace(/[&<>"']/g, function (m) {
-                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
-                });
-            }
-
-            function parseRp(val) {
-                const digits = String(val || '').replace(/[^\d]/g, '');
-                return Math.max(0, Number(digits) || 0);
-            }
-
-            function formatDigits(n) {
-                return Number(n || 0).toLocaleString('id-ID');
-            }
-
-            window.formatRpDigits = function (val) {
-                return formatDigits(parseRp(val));
-            };
-
-            function formatRp(n) {
-                return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
-            }
-
-            function formatShortRp(n) {
-                const abs = Math.abs(Number(n || 0));
-                const sign = Number(n || 0) < 0 ? '-' : '';
-                if (abs >= 1000000) {
-                    const v = abs / 1000000;
-                    return sign + 'Rp ' + (v % 1 === 0 ? v.toFixed(0) : v.toFixed(1)) + 'jt';
-                }
-                if (abs >= 1000) {
-                    const v = abs / 1000;
-                    return sign + 'Rp ' + (v >= 100 ? v.toFixed(0) : (v % 1 === 0 ? v.toFixed(0) : v.toFixed(1))) + 'rb';
-                }
-                return sign + 'Rp ' + abs.toLocaleString('id-ID');
-            }
-
-            function calcTotals(planKey) {
-                const cats = (state.plans && state.plans[planKey]) || [];
-                let budget = 0, actual = 0, done = 0, total = 0;
-                cats.forEach(function (c) {
-                    (c.items || []).forEach(function (it) {
-                        budget += Number(it.budget || 0);
-                        actual += Number(it.actual || 0);
-                        total += 1;
-                        if (it.done) done += 1;
-                    });
-                });
-                return { budget: budget, actual: actual, done: done, total: total };
-            }
-
-            function commitChange() {
-                saveLocal();
-                safeRenderAll();
-                if (typeof window.__pushCloudState === 'function') {
-                    try { window.__pushCloudState(state); } catch (e) {}
-                }
-            }
-
-            window.onPlannerOpened = function () {
-                safeRenderAll();
-            };
-
-            function renderWelcomePhoto() {
-                try {
-                    const img = document.getElementById('welcome-photo-img');
-                    const fb = document.getElementById('welcome-photo-fallback');
-                    if (!img || !fb) return;
-                    if (state.welcomePhoto) {
-                        img.src = state.welcomePhoto;
-                        img.classList.remove('hidden');
-                        fb.classList.add('hidden');
-                    } else {
-                        img.src = '';
-                        img.classList.add('hidden');
-                        fb.classList.remove('hidden');
-                    }
-                } catch (e) {}
-            }
-
-            window.handleWelcomePhotoUpload = function (e) {
-                const file = e.target.files && e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = function () {
-                    const img = new Image();
-                    img.onload = function () {
-                        const maxW = 900;
-                        const scale = Math.min(1, maxW / img.width);
-                        const canvas = document.createElement('canvas');
-                        canvas.width = Math.round(img.width * scale);
-                        canvas.height = Math.round(img.height * scale);
-                        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-                        state.welcomePhoto = canvas.toDataURL('image/jpeg', 0.78);
-                        commitChange();
-                        showToast('Foto sampul diperbarui');
-                    };
-                    img.src = reader.result;
-                };
-                reader.readAsDataURL(file);
-                e.target.value = '';
-            };
-
-            window.toggleThemePopover = function () {
-                document.getElementById('theme-popover').classList.toggle('hidden');
-            };
-            window.setTheme = function (theme) {
-                state.theme = theme;
-                document.documentElement.setAttribute('data-theme', theme);
-                document.getElementById('theme-popover').classList.add('hidden');
-                commitChange();
-                showToast('Tema diubah');
-            };
-
-            window.setTab = function (tab) {
-                ['dashboard', 'planner', 'stories', 'gallery'].forEach(function (t) {
-                    const el = document.getElementById('tab-' + t);
-                    if (el) el.classList.toggle('hidden', t !== tab);
-                    const nav = document.getElementById('nav-' + t);
-                    if (nav) {
-                        nav.style.color = t === tab ? 'var(--primary)' : 'var(--muted)';
-                        const lbl = nav.querySelector('span');
-                        if (lbl) lbl.className = t === tab ? 'text-[10px] font-semibold' : 'text-[10px] font-medium';
-                    }
-                });
-            };
-
-            window.setPlan = function (plan) {
-                state.activePlan = plan;
-                saveLocal();
-                renderPlanner();
-            };
-
-            const DONUT_COLORS = ['#b56643', '#7c9a6e', '#58788a', '#d8a4b2', '#b9935a', '#8c72a3', '#6b9d8c', '#c97c6b'];
-
-            window.setDashPlan = function (plan) {
-                state.dashPlan = plan;
-                saveLocal();
-                renderDashboard();
-            };
-
-            window.setDashSubTab = function (sub) {
-                state.dashSubTab = sub;
-                saveLocal();
-                renderDashboard();
-            };
-
-            window.openTargetModal = function () {
-                const p = state.dashPlan || 'lamaran';
-                const sav = (state.savings && state.savings[p]) || { collected: 0, target: 0 };
-                document.getElementById('target-modal-title').textContent = 'Atur Target • ' + (p === 'lamaran' ? 'Lamaran' : 'Akad');
-                document.getElementById('input-dana-collected').value = formatDigits(sav.collected || 0);
-                document.getElementById('input-dana-target').value = formatDigits(sav.target || 0);
-                const m = document.getElementById('target-modal');
-                m.classList.remove('hidden');
-                m.classList.add('flex');
-            };
-
-            window.closeTargetModal = function () {
-                const m = document.getElementById('target-modal');
-                m.classList.add('hidden');
-                m.classList.remove('flex');
-            };
-
-            window.saveTargetModal = function () {
-                const p = state.dashPlan || 'lamaran';
-                if (!state.savings) {
-                    state.savings = { lamaran: { collected: 0, target: 0 }, akad: { collected: 0, target: 0 } };
-                }
-                const col = parseRp(document.getElementById('input-dana-collected').value);
-                const tgt = parseRp(document.getElementById('input-dana-target').value);
-                state.savings[p] = { collected: col, target: tgt };
-                commitChange();
-                window.closeTargetModal();
-                showToast('Target dana disimpan');
-            };
-
-            function renderDonutSvg(segments, centerPct) {
-                const size = 92;
-                const stroke = 11;
-                const r = (size - stroke) / 2;
-                const circ = 2 * Math.PI * r;
-                const total = segments.reduce(function (s, seg) { return s + seg.value; }, 0);
-                let circles = '';
-
-                if (total <= 0) {
-                    circles = '<circle cx="46" cy="46" r="' + r + '" fill="none" stroke="#e5dfd7" stroke-width="' + stroke + '"/>';
-                } else {
-                    let offset = 0;
-                    segments.forEach(function (seg, idx) {
-                        if (seg.value <= 0) return;
-                        const len = (seg.value / total) * circ;
-                        const gap = segments.length > 1 ? Math.min(2, len * 0.15) : 0;
-                        circles += '<circle cx="46" cy="46" r="' + r + '" fill="none" stroke="' + DONUT_COLORS[idx % DONUT_COLORS.length] + '" stroke-width="' + stroke + '" stroke-dasharray="' + Math.max(0, len - gap).toFixed(2) + ' ' + circ.toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 46 46)"/>';
-                        offset += len;
-                    });
-                }
-
-                return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' +
-                    circles +
-                    '<text x="46" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#8b5a3c">' + centerPct + '%</text>' +
-                    '</svg>';
-            }
-
-            function renderDashboard() {
-                const planKey = state.dashPlan || 'lamaran';
-                const subTab = state.dashSubTab || 'dana';
-                const cats = (state.plans && state.plans[planKey]) || [];
-
-                const bLam = document.getElementById('dash-plan-lamaran');
-                const bAka = document.getElementById('dash-plan-akad');
-                if (planKey === 'lamaran') {
-                    bLam.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-white shadow-sm';
-                    bLam.style.color = 'var(--text)';
-                    bAka.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold transition';
-                    bAka.style.color = 'var(--muted)';
-                } else {
-                    bAka.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-white shadow-sm';
-                    bAka.style.color = 'var(--text)';
-                    bLam.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold transition';
-                    bLam.style.color = 'var(--muted)';
-                }
-
-                const totals = calcTotals(planKey);
-                const diff = totals.budget - totals.actual;
-                const realPct = totals.budget > 0 ? Math.min(999, Math.round((totals.actual / totals.budget) * 100)) : 0;
-
-                const segMap = new Map();
-                cats.forEach(function (c) {
-                    const key = planKey === 'lamaran' ? c.group + ' — ' + c.name : c.name;
-                    const cBud = c.items.reduce(function (s, i) { return s + Number(i.budget || 0); }, 0);
-                    const cAct = c.items.reduce(function (s, i) { return s + Number(i.actual || 0); }, 0);
-                    segMap.set(key, { label: key, budget: cBud, actual: cAct, value: Math.max(cBud, cAct) });
-                });
-                const segments = Array.from(segMap.values()).filter(function (s) { return s.value > 0; });
-
-                document.getElementById('dash-donut-wrap').innerHTML = renderDonutSvg(segments, realPct);
-                document.getElementById('dash-actual-short').textContent = formatShortRp(totals.actual);
-                document.getElementById('dash-budget-full').textContent = 'realisasi dari ' + formatRp(totals.budget);
-                document.getElementById('dash-est-short').textContent = 'Est. ' + formatShortRp(totals.budget);
-                document.getElementById('dash-sisa-short').textContent = (diff < 0 ? 'Over ' : 'Sisa ') + formatShortRp(Math.abs(diff));
-                document.getElementById('dash-sisa-dot').style.backgroundColor = diff < 0 ? '#e11d48' : '#2f7d57';
-
-                document.getElementById('dash-sub-dana').textContent = planKey === 'lamaran' ? 'Dana Lamaran' : 'Dana Nikah';
-                ['budgeting', 'pengeluaran', 'dana'].forEach(function (t) {
-                    const btn = document.getElementById('dash-sub-' + t);
-                    const panel = document.getElementById('dash-panel-' + t);
-                    const active = t === subTab;
-                    btn.className = 'py-2 rounded-xl text-[11px] font-semibold transition truncate ' + (active ? 'bg-white shadow-sm' : '');
-                    btn.style.color = active ? 'var(--text)' : 'var(--muted)';
-                    panel.classList.toggle('hidden', !active);
-                });
-
-                document.getElementById('dash-panel-budgeting').innerHTML = Array.from(segMap.values()).map(function (s, idx) {
-                    const p = s.budget > 0 ? Math.min(100, Math.round((s.actual / s.budget) * 100)) : 0;
-                    const color = DONUT_COLORS[idx % DONUT_COLORS.length];
-                    return '<div class="glass rounded-2xl p-3 shadow-sm space-y-1.5 tabular-nums">' +
-                        '<div class="flex items-center justify-between gap-2 text-xs">' +
-                            '<span class="font-semibold truncate inline-flex items-center gap-1.5">' +
-                                '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:' + color + ';"></span>' +
-                                escapeHtml(s.label) +
-                            '</span>' +
-                            '<span class="font-bold shrink-0">' + formatShortRp(s.budget) + '</span>' +
-                        '</div>' +
-                        '<div class="w-full h-1.5 rounded-full bg-black/10 overflow-hidden">' +
-                            '<div class="h-full rounded-full" style="width:' + p + '%; background-color:' + color + ';"></div>' +
-                        '</div>' +
-                        '<div class="flex items-center justify-between text-[10px]" style="color: var(--muted);">' +
-                            '<span>Actual ' + formatRp(s.actual) + '</span>' +
-                            '<span>' + p + '%</span>' +
-                        '</div>' +
-                    '</div>';
-                }).join('') || '<div class="glass rounded-2xl p-6 text-center text-xs" style="color: var(--muted);">Belum ada anggaran.</div>';
-
-                const expenses = [];
-                cats.forEach(function (c) {
-                    c.items.forEach(function (it) {
-                        if (Number(it.actual || 0) > 0) {
-                            expenses.push({ cat: c.name, name: it.name, actual: Number(it.actual || 0), budget: Number(it.budget || 0) });
-                        }
-                    });
-                });
-                document.getElementById('dash-panel-pengeluaran').innerHTML = expenses.map(function (ex) {
-                    return '<div class="glass rounded-2xl p-3 shadow-sm flex items-center justify-between gap-2 tabular-nums">' +
-                        '<div class="min-w-0">' +
-                            '<p class="text-xs font-bold truncate">' + escapeHtml(ex.name) + '</p>' +
-                            '<p class="text-[10px] truncate" style="color: var(--muted);">' + escapeHtml(ex.cat) + ' • Est. ' + formatRp(ex.budget) + '</p>' +
-                        '</div>' +
-                        '<span class="text-xs font-bold shrink-0" style="color: var(--primary-dark);">' + formatRp(ex.actual) + '</span>' +
-                    '</div>';
-                }).join('') || '<div class="glass rounded-2xl p-6 text-center text-xs" style="color: var(--muted);">Belum ada pengeluaran tercatat di ' + (planKey === 'lamaran' ? 'Lamaran' : 'Akad') + '.</div>';
-
-                if (!state.savings) {
-                    state.savings = { lamaran: { collected: 0, target: 13050000 }, akad: { collected: 0, target: 9100000 } };
-                }
-                const sav = state.savings[planKey] || { collected: 0, target: 0 };
-                const savPct = sav.target > 0 ? Math.min(100, Math.round((sav.collected / sav.target) * 100)) : 0;
-                document.getElementById('dana-card-label').textContent = 'Dana terkumpul • ' + (planKey === 'lamaran' ? 'Lamaran' : 'Akad');
-                document.getElementById('dana-collected-full').textContent = formatRp(sav.collected);
-                document.getElementById('dana-progress-bar').style.width = savPct + '%';
-                document.getElementById('dana-pct-label').textContent = savPct + '% terkumpul';
-                document.getElementById('dana-target-label').textContent = 'Target ' + formatShortRp(sav.target);
-
-                document.getElementById('dash-stories').textContent = (state.stories || []).length + ' catatan';
-                document.getElementById('dash-photos').textContent = (state.photos || []).length + ' foto';
-            }
-
-            function renderPlanner() {
-                const planKey = state.activePlan || 'lamaran';
-                const btnL = document.getElementById('plan-btn-lamaran');
-                const btnA = document.getElementById('plan-btn-akad');
-                if (planKey === 'lamaran') {
-                    btnL.className = 'py-2.5 rounded-xl text-xs font-bold btn-primary transition';
-                    btnL.style.color = '#fff';
-                    btnA.className = 'py-2.5 rounded-xl text-xs font-bold transition';
-                    btnA.style.color = 'var(--muted)';
-                } else {
-                    btnA.className = 'py-2.5 rounded-xl text-xs font-bold btn-primary transition';
-                    btnA.style.color = '#fff';
-                    btnL.className = 'py-2.5 rounded-xl text-xs font-bold transition';
-                    btnL.style.color = 'var(--muted)';
-                }
-                document.getElementById('table-plan-badge').textContent = planKey === 'lamaran' ? 'Lamaran' : 'Akad';
-
-                const cats = (state.plans && state.plans[planKey]) || [];
-                const summaryMap = new Map();
-                cats.forEach(function (c) {
-                    const key = planKey === 'lamaran' ? (c.group || 'Umum') : (c.name || 'Bagian');
-                    const cur = summaryMap.get(key) || { budget: 0, actual: 0 };
-                    c.items.forEach(function (it) {
-                        cur.budget += Number(it.budget || 0);
-                        cur.actual += Number(it.actual || 0);
-                    });
-                    summaryMap.set(key, cur);
-                });
-
-                document.getElementById('progress-table-body').innerHTML = Array.from(summaryMap.entries()).map(function (entry) {
-                    const label = entry[0];
-                    const v = entry[1];
-                    const sisa = v.budget - v.actual;
-                    return '<tr class="border-b last:border-b-0" style="border-color: var(--border);">' +
-                        '<td class="py-1.5 pr-2 font-medium">' + escapeHtml(label) + '</td>' +
-                        '<td class="py-1.5 px-1 text-right">' + formatRp(v.budget) + '</td>' +
-                        '<td class="py-1.5 px-1 text-right">' + formatRp(v.actual) + '</td>' +
-                        '<td class="py-1.5 pl-1 text-right font-semibold ' + (sisa < 0 ? 'text-rose-600' : 'text-emerald-700') + '">' +
-                        (sisa < 0 ? '-' : '') + formatRp(Math.abs(sisa)) + '</td></tr>';
-                }).join('') || '<tr><td colspan="4" class="py-3 text-center" style="color:var(--muted);">Belum ada bagian.</td></tr>';
-
-                document.getElementById('planner-categories').innerHTML = cats.map(function (cat, cIdx) {
-                    const cBud = cat.items.reduce(function (s, i) { return s + Number(i.budget || 0); }, 0);
-                    const cAct = cat.items.reduce(function (s, i) { return s + Number(i.actual || 0); }, 0);
-                    const itemsHtml = cat.items.map(function (it, iIdx) {
-                        return '<div class="rounded-xl bg-white/85 border p-2.5 space-y-1.5" style="border-color: var(--border);">' +
-                            '<div class="flex items-center gap-2">' +
-                                '<input type="checkbox" ' + (it.done ? 'checked' : '') + ' onchange="window.toggleItem(\'' + planKey + '\',' + cIdx + ',' + iIdx + ')" class="w-4 h-4 accent-[var(--primary)] cursor-pointer">' +
-                                '<input type="text" value="' + escapeHtml(it.name) + '" onchange="window.editItemText(\'' + planKey + '\',' + cIdx + ',' + iIdx + ',this.value)" class="flex-1 text-xs font-medium bg-transparent focus:outline-none ' + (it.done ? 'line-through opacity-50' : '') + '">' +
-                                '<button type="button" onclick="window.deleteItem(\'' + planKey + '\',' + cIdx + ',' + iIdx + ')" class="text-rose-500 hover:bg-rose-50 rounded-lg px-1.5 py-0.5 text-xs" aria-label="Hapus item">✕</button>' +
-                            '</div>' +
-                            '<div class="grid grid-cols-2 gap-1.5">' +
-                                '<label class="text-[10px]" style="color: var(--muted);">Budget (Rp)' +
-                                    '<input type="text" inputmode="numeric" value="' + formatDigits(it.budget || 0) + '" onblur="this.value = window.formatRpDigits(this.value)" onchange="window.editItemNumFormatted(\'' + planKey + '\',' + cIdx + ',' + iIdx + ',\'budget\',this.value)" class="w-full mt-0.5 rounded-lg px-2 py-1.5 text-xs font-semibold bg-white border tabular-nums focus:outline-none" style="border-color: var(--border); color: var(--text);">' +
-                                '</label>' +
-                                '<label class="text-[10px]" style="color: var(--muted);">Actual (Rp)' +
-                                    '<input type="text" inputmode="numeric" value="' + formatDigits(it.actual || 0) + '" onblur="this.value = window.formatRpDigits(this.value)" onchange="window.editItemNumFormatted(\'' + planKey + '\',' + cIdx + ',' + iIdx + ',\'actual\',this.value)" class="w-full mt-0.5 rounded-lg px-2 py-1.5 text-xs font-semibold bg-white border tabular-nums focus:outline-none" style="border-color: var(--border); color: var(--text);">' +
-                                '</label>' +
-                            '</div>' +
-                        '</div>';
-                    }).join('');
-
-                    return '<div class="glass rounded-2xl p-3 shadow-sm space-y-2">' +
-                        '<div class="flex items-start justify-between gap-2">' +
-                            '<div class="min-w-0 flex-1 space-y-0.5">' +
-                                '<input type="text" value="' + escapeHtml(cat.group || '') + '" placeholder="Grup" onchange="window.editCategoryField(\'' + planKey + '\',' + cIdx + ',\'group\',this.value)" class="w-full text-[10px] font-bold uppercase tracking-wider bg-transparent focus:outline-none" style="color: var(--primary);">' +
-                                '<input type="text" value="' + escapeHtml(cat.name || '') + '" placeholder="Nama bagian" onchange="window.editCategoryField(\'' + planKey + '\',' + cIdx + ',\'name\',this.value)" class="w-full text-xs font-bold bg-transparent focus:outline-none">' +
-                            '</div>' +
-                            '<div class="flex items-start gap-2 shrink-0">' +
-                                '<div class="text-right text-[10px] tabular-nums">' +
-                                    '<div class="font-bold">' + formatRp(cBud) + '</div>' +
-                                    '<div style="color: var(--muted);">Actual ' + formatRp(cAct) + '</div>' +
-                                '</div>' +
-                                '<button type="button" onclick="window.deleteCategory(\'' + planKey + '\',' + cIdx + ')" class="px-2 py-1 rounded-lg text-[10px] font-semibold text-rose-600 bg-rose-50 border border-rose-200 transition active:scale-95">Hapus</button>' +
-                            '</div>' +
-                        '</div>' +
-                        '<div class="space-y-1.5">' + itemsHtml + '</div>' +
-                        '<button type="button" onclick="window.addItem(\'' + planKey + '\',' + cIdx + ')" class="w-full py-2 rounded-xl text-xs font-semibold border border-dashed transition active:scale-[0.99]" style="border-color: var(--primary); color: var(--primary);">+ Tambah Item</button>' +
-                    '</div>';
-                }).join('');
-            }
-
-            window.editCategoryField = function (p, c, field, val) {
-                const cleaned = String(val || '').trim();
-                state.plans[p][c][field] = cleaned || (field === 'group' ? 'Umum' : 'Bagian');
-                commitChange();
-                showToast('Bagian diperbarui');
-            };
-
-            window.deleteCategory = function (p, c) {
-                const cat = state.plans[p][c];
-                if (!cat) return;
-                const label = (cat.group ? cat.group + ' — ' : '') + (cat.name || 'Bagian');
-                if (!window.confirm('Hapus bagian "' + label + '" beserta isinya?')) return;
-                state.plans[p].splice(c, 1);
-                commitChange();
-                showToast('Bagian dihapus');
-            };
-
-            window.addCategory = function () {
-                const p = state.activePlan || 'lamaran';
-                const gInput = document.getElementById('new-cat-group');
-                const nInput = document.getElementById('new-cat-name');
-                const group = (gInput.value || '').trim() || (p === 'akad' ? 'Akad' : 'Umum');
-                const name = (nInput.value || '').trim();
-                if (!name) {
-                    showToast('Isi nama bagiannya dulu');
-                    return;
-                }
-                state.plans[p].push({ group: group, name: name, items: [] });
-                gInput.value = '';
-                nInput.value = '';
-                commitChange();
-                showToast('Bagian ditambahkan');
-            };
-
-            window.toggleItem = function (p, c, i) {
-                state.plans[p][c].items[i].done = !state.plans[p][c].items[i].done;
-                commitChange();
-            };
-            window.editItemText = function (p, c, i, val) {
-                state.plans[p][c].items[i].name = String(val || '').trim() || '-';
-                commitChange();
-            };
-            window.editItemNumFormatted = function (p, c, i, field, val) {
-                state.plans[p][c].items[i][field] = parseRp(val);
-                commitChange();
-            };
-            window.addItem = function (p, c) {
-                state.plans[p][c].items.push({ name: 'Item baru', budget: 0, actual: 0, done: false });
-                commitChange();
-                showToast('Item ditambahkan');
-            };
-            window.deleteItem = function (p, c, i) {
-                state.plans[p][c].items.splice(i, 1);
-                commitChange();
-            };
-
-            window.setStoryFilter = function (f) {
-                state.storyFilter = f;
-                renderStories();
-            };
-            window.addStory = function () {
-                const author = document.getElementById('story-author').value;
-                const title = document.getElementById('story-title').value.trim() || 'Catatan';
-                const body = document.getElementById('story-body').value.trim();
-                if (!body) {
-                    showToast('Tulis isi ceritanya dulu');
-                    return;
-                }
-                state.stories.unshift({
-                    id: 'st-' + Date.now(),
-                    author: author,
-                    title: title,
-                    body: body,
-                    time: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
-                });
-                document.getElementById('story-title').value = '';
-                document.getElementById('story-body').value = '';
-                commitChange();
-                showToast('Cerita tersimpan');
-            };
-            window.deleteStory = function (id) {
-                state.stories = state.stories.filter(function (s) { return s.id !== id; });
-                commitChange();
-            };
-
-            function renderStories() {
-                const f = state.storyFilter || 'all';
-                document.querySelectorAll('.story-filter-btn').forEach(function (btn) {
-                    const active = btn.dataset.filter === f;
-                    btn.style.backgroundColor = active ? 'var(--primary)' : 'rgba(255,255,255,0.85)';
-                    btn.style.color = active ? '#ffffff' : 'var(--text)';
-                });
-                const list = (state.stories || []).filter(function (s) { return f === 'all' || s.author === f; });
-                document.getElementById('stories-list').innerHTML = list.map(function (s) {
-                    const color = s.author === 'Shadam' ? 'var(--primary)' : 'var(--accent)';
-                    return '<div class="glass rounded-2xl p-3.5 shadow-sm space-y-1.5" style="border-left: 4px solid ' + color + ';">' +
-                        '<div class="flex items-center justify-between gap-2">' +
-                            '<span class="text-xs font-bold" style="color: var(--primary);">' + escapeHtml(s.author) + ' • ' + escapeHtml(s.title) + '</span>' +
-                            '<button type="button" onclick="window.deleteStory(\'' + escapeHtml(s.id) + '\')" class="text-[11px] font-semibold text-rose-500">Hapus</button>' +
-                        '</div>' +
-                        '<p class="text-xs leading-relaxed whitespace-pre-line">' + escapeHtml(s.body) + '</p>' +
-                        '<p class="text-[10px]" style="color: var(--muted);">' + escapeHtml(s.time) + '</p>' +
-                    '</div>';
-                }).join('') || '<div class="glass rounded-2xl p-6 text-center text-xs" style="color: var(--muted);">Belum ada cerita di filter ini.</div>';
-            }
-
-            window.handlePhotoUpload = function (e) {
-                const files = Array.from(e.target.files || []);
-                files.forEach(function (file) {
-                    const reader = new FileReader();
-                    reader.onload = function () {
-                        const img = new Image();
-                        img.onload = function () {
-                            const maxW = 720;
-                            const scale = Math.min(1, maxW / img.width);
-                            const canvas = document.createElement('canvas');
-                            canvas.width = Math.round(img.width * scale);
-                            canvas.height = Math.round(img.height * scale);
-                            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-                            state.photos.unshift(canvas.toDataURL('image/jpeg', 0.72));
-                            commitChange();
-                        };
-                        img.src = reader.result;
-                    };
-                    reader.readAsDataURL(file);
-                });
-                e.target.value = '';
-            };
-
-            window.openLightbox = function (src) {
-                document.getElementById('lightbox-img').src = src;
-                const lb = document.getElementById('lightbox');
-                lb.classList.remove('hidden');
-                lb.classList.add('flex');
-            };
-            window.closeLightbox = function () {
-                const lb = document.getElementById('lightbox');
-                lb.classList.add('hidden');
-                lb.classList.remove('flex');
-            };
-            window.deletePhoto = function (idx) {
-                state.photos.splice(idx, 1);
-                commitChange();
-            };
-
-            function renderGallery() {
-                document.getElementById('gallery-grid').innerHTML = (state.photos || []).map(function (src, i) {
-                    return '<div class="relative rounded-2xl overflow-hidden glass aspect-square shadow-sm">' +
-                        '<img src="' + src + '" alt="Foto ' + (i + 1) + '" onclick="window.openLightbox(this.src)" class="w-full h-full object-cover cursor-pointer">' +
-                        '<button type="button" onclick="window.deletePhoto(' + i + ')" class="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-black/60 text-white text-xs flex items-center justify-center" aria-label="Hapus foto">✕</button>' +
-                    '</div>';
-                }).join('') || '<div class="col-span-2 glass rounded-2xl p-8 text-center text-xs" style="color: var(--muted);">Belum ada foto diupload.</div>';
-            }
-
-            window.handleAudioUpload = function (e) {
-                const files = Array.from(e.target.files || []);
-                files.forEach(function (f) {
-                    audioTracks.push({ name: f.name.replace(/\.[^/.]+$/, ''), url: URL.createObjectURL(f) });
-                });
-                refreshPlaylist();
-                if (audioTracks.length && !document.getElementById('audio-player').src) {
-                    window.selectTrack(0);
-                }
-                e.target.value = '';
-            };
-
-            function refreshPlaylist() {
-                const sel = document.getElementById('playlist-select');
-                sel.innerHTML = audioTracks.length
-                    ? audioTracks.map(function (t, i) { return '<option value="' + i + '">' + escapeHtml(t.name) + '</option>'; }).join('')
-                    : '<option value="">Backsound</option>';
-                sel.value = String(currentTrackIdx);
-            }
-
-            window.selectTrack = function (idx) {
-                if (!audioTracks.length) return;
-                currentTrackIdx = (Number(idx) + audioTracks.length) % audioTracks.length;
-                const player = document.getElementById('audio-player');
-                player.src = audioTracks[currentTrackIdx].url;
-                player.play().then(function () { updatePlayIcon(true); }).catch(function () { updatePlayIcon(false); });
-                document.getElementById('playlist-select').value = String(currentTrackIdx);
-            };
-
-            window.togglePlay = function () {
-                const player = document.getElementById('audio-player');
-                if (!audioTracks.length) { showToast('Upload lagu dulu lewat + Lagu'); return; }
-                if (!player.src) { window.selectTrack(0); return; }
-                if (player.paused) {
-                    player.play().then(function () { updatePlayIcon(true); }).catch(function () {});
-                } else {
-                    player.pause();
-                    updatePlayIcon(false);
-                }
-            };
-            window.prevTrack = function () { window.selectTrack(currentTrackIdx - 1); };
-            window.nextTrack = function () { window.selectTrack(currentTrackIdx + 1); };
-
-            function updatePlayIcon(playing) {
-                document.getElementById('play-icon').className = playing ? 'ph-fill ph-pause text-xs' : 'ph-fill ph-play text-xs';
-            }
-            var audioEl = document.getElementById('audio-player');
-            if (audioEl) {
-                audioEl.addEventListener('ended', function () { window.nextTrack(); });
-            }
-
-            window.exportJSON = function () {
-                const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'shadam-mega-planner-backup.json';
-                a.click();
-                URL.revokeObjectURL(url);
-                showToast('Backup JSON diunduh');
-            };
-
-            window.importJSON = function (e) {
-                const file = e.target.files && e.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = function () {
-                    try {
-                        const parsed = JSON.parse(reader.result);
-                        if (parsed && parsed.plans) {
-                            state = Object.assign(cloneDefault(), parsed);
-                            commitChange();
-                            showToast('Data berhasil dipulihkan');
-                        } else {
-                            showToast('Format JSON tidak sesuai');
-                        }
-                    } catch (err) {
-                        showToast('File JSON tidak valid');
-                    }
-                };
-                reader.readAsText(file);
-                e.target.value = '';
-            };
-
-            window.openResetModal = function () {
-                const m = document.getElementById('reset-modal');
-                m.classList.remove('hidden');
-                m.classList.add('flex');
-            };
-            window.closeResetModal = function () {
-                const m = document.getElementById('reset-modal');
-                m.classList.add('hidden');
-                m.classList.remove('flex');
-            };
-            window.confirmResetAll = function () {
-                state = cloneDefault();
-                commitChange();
-                window.closeResetModal();
-                showToast('Data direset ke template awal');
-            };
-
-            window.__applyCloudState = function (remoteData) {
-                try {
-                    if (remoteData && remoteData.plans) {
-                        state = Object.assign(cloneDefault(), remoteData);
-                        saveLocal();
-                        safeRenderAll();
-                    }
-                } catch (e) {}
-            };
-
-            function safeRenderAll() {
-                try { document.documentElement.setAttribute('data-theme', state.theme || 'sage'); } catch (e) {}
-                try { renderWelcomePhoto(); } catch (e) {}
-                try { renderDashboard(); } catch (e) {}
-                try { renderPlanner(); } catch (e) {}
-                try { renderStories(); } catch (e) {}
-                try { renderGallery(); } catch (e) {}
-            }
-
-            window.renderAll = safeRenderAll;
-            safeRenderAll();
-        })();
-    </script>
-
-    <!-- ==================== OPTIONAL FIREBASE CLOUD SYNC (NON-BLOCKING) ==================== -->
     <script type="module">
-        try {
-            const firebaseConfig = {
-                apiKey: "AIzaSyBoLgEeHvOoq6FRpwiGEWdvrDSCND2t1es",
-                authDomain: "planner-shadam-mega.firebaseapp.com",
-                projectId: "planner-shadam-mega",
-                storageBucket: "planner-shadam-mega.firebasestorage.app",
-                messagingSenderId: "384042496758",
-                appId: "1:384042496758:web:6ae471fc944c0dace2f2d7",
-                measurementId: "G-KQZZB2NRHX"
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBoLgEeHvOoq6FRpwiGEWdvrDSCND2t1es",
+            authDomain: "planner-shadam-mega.firebaseapp.com",
+            projectId: "planner-shadam-mega",
+            storageBucket: "planner-shadam-mega.firebasestorage.app",
+            messagingSenderId: "384042496758",
+            appId: "1:384042496758:web:6ae471fc944c0dace2f2d7"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+
+        let currentUser = null;
+        let activePlannerId = null;
+        let unsubscribePlanner = null;
+        let state = null;
+        let storyFilter = 'all';
+
+        const defaultPlannerState = (partnerA = 'Pasangan 1', partnerB = 'Pasangan 2') => ({
+            couple: { partnerA, partnerB, coverPhoto: '' },
+            theme: 'sage',
+            plans: {
+                lamaran: [
+                    { name: 'Seserahan', items: [{ name: 'Perlengkapan ibadah', budget: 255000, actual: 0, done: false }] }
+                ],
+                akad: []
+            },
+            stories: []
+        });
+
+        const cacheKey = (id) => `planner_cache_${id}`;
+        const readImageCompressed = (file) => new Promise((resolve) => {
+            if (!file) return resolve('');
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const scale = Math.min(1, 720 / img.width);
+                    const c = document.createElement('canvas');
+                    c.width = Math.round(img.width * scale);
+                    c.height = Math.round(img.height * scale);
+                    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                    resolve(c.toDataURL('image/jpeg', 0.72));
+                };
+                img.src = reader.result;
             };
-            if (!firebaseConfig) throw new Error('local-only');
-            const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
-            const { getFirestore, doc, onSnapshot, setDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
-            const app = initializeApp(firebaseConfig);
-            const db = getFirestore(app);
-            const ref = doc(db, 'planners', 'shadam-mega');
+            reader.readAsDataURL(file);
+        });
 
-            window.__pushCloudState = (data) => setDoc(ref, data, { merge: true }).catch(() => {});
-            onSnapshot(ref, (snap) => {
-                if (snap.exists() && typeof window.__applyCloudState === 'function') {
-                    window.__applyCloudState(snap.data());
-                }
-            }, () => {});
+        window.loginWithGoogle = async () => {
+            document.getElementById('auth-status').textContent = 'Membuka Google Sign-In...';
+            try { await signInWithPopup(auth, provider); }
+            catch (e) { document.getElementById('auth-status').textContent = 'Login dibatalkan atau gagal.'; }
+        };
+        window.logoutAccount = async () => {
+            if (unsubscribePlanner) unsubscribePlanner();
+            await signOut(auth);
+        };
 
-            document.getElementById('sync-badge').textContent = 'Live • Tersinkron';
-            document.getElementById('welcome-sync-status').textContent = '● Live • Tersinkron otomatis';
-        } catch (e) {
-            document.getElementById('sync-badge').textContent = 'Lokal • Tersimpan';
-            document.getElementById('welcome-sync-status').textContent = '● Lokal • Tersimpan otomatis';
+        window.saveOnboarding = async () => {
+            if (!currentUser) return;
+            const a = document.getElementById('ob-partner-a').value.trim() || 'Pasangan 1';
+            const b = document.getElementById('ob-partner-b').value.trim() || 'Pasangan 2';
+            const file = document.getElementById('ob-photo').files?.[0];
+            const coverPhoto = await readImageCompressed(file);
+
+            const plannerId = `pln_${currentUser.uid}_${Date.now()}`;
+            const initial = defaultPlannerState(a, b);
+            initial.couple.coverPhoto = coverPhoto;
+
+            await setDoc(doc(db, 'planners', plannerId), {
+                ...initial,
+                ownerUid: currentUser.uid,
+                members: [currentUser.uid],
+                updatedAt: serverTimestamp()
+            });
+            await setDoc(doc(db, 'users', currentUser.uid), {
+                activePlannerId: plannerId,
+                updatedAt: serverTimestamp()
+            }, { merge: true });
+
+            document.getElementById('onboarding-screen').classList.add('hidden');
+            document.getElementById('onboarding-screen').classList.remove('flex');
+            attachPlanner(plannerId);
+        };
+
+        window.updateCoverPhoto = async (e) => {
+            const file = e.target.files?.[0];
+            if (!file || !activePlannerId || !state) return;
+            state.couple.coverPhoto = await readImageCompressed(file);
+            persistState();
+            e.target.value = '';
+        };
+
+        window.setStoryFilter = (f) => { storyFilter = f; render(); };
+        window.addStory = () => {
+            if (!state) return;
+            const author = document.getElementById('story-author').value;
+            const title = document.getElementById('story-title').value.trim() || 'Catatan';
+            const body = document.getElementById('story-body').value.trim();
+            if (!body) return;
+            state.stories.unshift({ id: String(Date.now()), author, title, body, time: new Date().toLocaleDateString('id-ID') });
+            document.getElementById('story-title').value = '';
+            document.getElementById('story-body').value = '';
+            persistState();
+        };
+
+        function persistState() {
+            if (!activePlannerId || !state) return;
+            localStorage.setItem(cacheKey(activePlannerId), JSON.stringify(state));
+            setDoc(doc(db, 'planners', activePlannerId), { ...state, updatedAt: serverTimestamp() }, { merge: true }).catch(() => {});
+            render();
         }
+
+        function attachPlanner(plannerId) {
+            activePlannerId = plannerId;
+            const cached = localStorage.getItem(cacheKey(plannerId));
+            if (cached) { state = JSON.parse(cached); render(); }
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('app-shell').classList.remove('hidden');
+
+            if (unsubscribePlanner) unsubscribePlanner();
+            unsubscribePlanner = onSnapshot(doc(db, 'planners', plannerId), (snap) => {
+                if (!snap.exists()) return;
+                state = snap.data();
+                localStorage.setItem(cacheKey(plannerId), JSON.stringify(state));
+                document.getElementById('sync-badge').textContent = `Live • ${state.couple?.partnerA || ''} & ${state.couple?.partnerB || ''}`;
+                render();
+            });
+        }
+
+        function render() {
+            if (!state) return;
+            const a = state.couple?.partnerA || 'Pasangan 1';
+            const b = state.couple?.partnerB || 'Pasangan 2';
+            document.documentElement.setAttribute('data-theme', state.theme || 'sage');
+            document.getElementById('header-couple-title').textContent = `${a} & ${b}`;
+
+            let budget = 0, actual = 0;
+            (state.plans?.lamaran || []).forEach((c) => (c.items || []).forEach((i) => { budget += Number(i.budget || 0); actual += Number(i.actual || 0); }));
+            const pct = budget > 0 ? Math.min(100, Math.round((actual / budget) * 100)) : 0;
+            document.getElementById('summary-pct').textContent = `${pct}%`;
+            document.getElementById('summary-actual').textContent = `Rp ${actual.toLocaleString('id-ID')}`;
+            document.getElementById('summary-budget').textContent = `dari estimasi Rp ${budget.toLocaleString('id-ID')}`;
+
+            const sel = document.getElementById('story-author');
+            const prevVal = sel.value;
+            sel.innerHTML = `<option value="${a}">${a}</option><option value="${b}">${b}</option>`;
+            if (prevVal === a || prevVal === b) sel.value = prevVal;
+
+            document.getElementById('story-filters').innerHTML = ['all', a, b].map((f) =>
+                `<button type="button" onclick="window.setStoryFilter('${f.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-full text-[10px] font-semibold border" style="border-color:var(--border);background:${storyFilter===f?'var(--primary)':'#fff'};color:${storyFilter===f?'#fff':'var(--text)'}">${f==='all'?'Semua':f}</button>`
+            ).join('');
+
+            const list = (state.stories || []).filter((s) => storyFilter === 'all' || s.author === storyFilter);
+            document.getElementById('stories-list').innerHTML = list.map((s) =>
+                `<div class="p-3 rounded-xl bg-white/90 border space-y-1" style="border-color:var(--border)"><p class="text-xs font-bold">${s.author} • ${s.title}</p><p class="text-xs">${s.body}</p></div>`
+            ).join('') || '<p class="text-xs" style="color:var(--muted)">Belum ada cerita.</p>';
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            currentUser = user;
+            if (!user) {
+                document.getElementById('app-shell').classList.add('hidden');
+                document.getElementById('auth-screen').classList.remove('hidden');
+                document.getElementById('auth-status').textContent = 'Silakan masuk dengan Google.';
+                return;
+            }
+            const userSnap = await getDoc(doc(db, 'users', user.uid));
+            const plannerId = userSnap.exists() ? userSnap.data().activePlannerId : null;
+            if (!plannerId) {
+                document.getElementById('auth-screen').classList.add('hidden');
+                const ob = document.getElementById('onboarding-screen');
+                ob.classList.remove('hidden');
+                ob.classList.add('flex');
+                return;
+            }
+            attachPlanner(plannerId);
+        });
     </script>
 </body>
 </html>
