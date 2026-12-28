@@ -144,6 +144,9 @@
                 ws.style.display = 'none';
                 ws.classList.add('hidden', 'welcome-hidden');
             }
+            if (typeof window.__markWelcomeDismissed === 'function') {
+                try { window.__markWelcomeDismissed(true); } catch (e) {}
+            }
             if (typeof window.onPlannerOpened === 'function') {
                 try { window.onPlannerOpened(); } catch (e) {}
             }
@@ -153,6 +156,9 @@
             if (ws) {
                 ws.style.display = 'flex';
                 ws.classList.remove('hidden', 'welcome-hidden');
+            }
+            if (typeof window.__markWelcomeDismissed === 'function') {
+                try { window.__markWelcomeDismissed(false); } catch (e) {}
             }
         };
     </script>
@@ -206,7 +212,7 @@
             <button
                 id="open-planner-btn"
                 type="button"
-                onclick="document.getElementById('welcome-screen').style.display='none'; document.getElementById('welcome-screen').classList.add('hidden'); if(window.onPlannerOpened){ try{ window.onPlannerOpened(); }catch(e){} }"
+                onclick="window.openPlanner()"
                 class="relative z-30 w-full py-3.5 rounded-2xl btn-primary font-semibold text-sm mt-5 shadow-lg flex items-center justify-center gap-2 transition active:scale-[0.98] cursor-pointer"
             >
                 <span>Buka Planner</span>
@@ -545,6 +551,8 @@
 
             const DEFAULT_DATA = {
                 updatedAt: 0,
+                activeTab: 'dashboard',
+                welcomeDismissed: false,
                 theme: 'sage',
                 activePlan: 'lamaran',
                 dashPlan: 'lamaran',
@@ -650,12 +658,25 @@
             let toastTimer = null;
             let isApplyingRemote = false;
             let cloudReady = false;
+            let pushTimer = null;
 
             function saveLocal() {
                 try {
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
                 } catch (e) {}
             }
+
+            function getCloudPayload(sourceState) {
+                const copy = JSON.parse(JSON.stringify(sourceState || state));
+                delete copy.activeTab;
+                delete copy.welcomeDismissed;
+                return copy;
+            }
+
+            window.__markWelcomeDismissed = function (dismissed) {
+                state.welcomeDismissed = Boolean(dismissed);
+                saveLocal();
+            };
 
             function showToast(msg) {
                 try {
@@ -719,15 +740,25 @@
                 return { budget: budget, actual: actual, done: done, total: total };
             }
 
+            function scheduleCloudPush(replaceAll) {
+                if (isApplyingRemote) return;
+                clearTimeout(pushTimer);
+                const snapshot = getCloudPayload(state);
+                pushTimer = setTimeout(function () {
+                    if (typeof window.__pushCloudState === 'function') {
+                        try { window.__pushCloudState(snapshot, Boolean(replaceAll)); } catch (e) {}
+                    }
+                }, 180);
+            }
+
             function commitChange(options) {
                 const opts = options || {};
                 state.updatedAt = Date.now();
                 saveLocal();
                 safeRenderAll();
                 if (isApplyingRemote) return;
-                if (!cloudReady && !opts.forceCloud) return;
-                if (typeof window.__pushCloudState === 'function') {
-                    try { window.__pushCloudState(state, Boolean(opts.replaceCloud)); } catch (e) {}
+                if (opts.forceCloud || cloudReady) {
+                    scheduleCloudPush(Boolean(opts.replaceCloud));
                 }
             }
 
@@ -787,14 +818,16 @@
             };
 
             window.setTab = function (tab) {
+                state.activeTab = tab || 'dashboard';
+                saveLocal();
                 ['dashboard', 'planner', 'stories', 'gallery'].forEach(function (t) {
                     const el = document.getElementById('tab-' + t);
-                    if (el) el.classList.toggle('hidden', t !== tab);
+                    if (el) el.classList.toggle('hidden', t !== state.activeTab);
                     const nav = document.getElementById('nav-' + t);
                     if (nav) {
-                        nav.style.color = t === tab ? 'var(--primary)' : 'var(--muted)';
+                        nav.style.color = t === state.activeTab ? 'var(--primary)' : 'var(--muted)';
                         const lbl = nav.querySelector('span');
-                        if (lbl) lbl.className = t === tab ? 'text-[10px] font-semibold' : 'text-[10px] font-medium';
+                        if (lbl) lbl.className = t === state.activeTab ? 'text-[10px] font-semibold' : 'text-[10px] font-medium';
                     }
                 });
             };
@@ -1286,7 +1319,11 @@
                     try {
                         const parsed = JSON.parse(reader.result);
                         if (parsed && parsed.plans) {
+                            const keepTab = state.activeTab || 'dashboard';
+                            const keepDismissed = Boolean(state.welcomeDismissed);
                             state = Object.assign(cloneDefault(), parsed);
+                            state.activeTab = keepTab;
+                            state.welcomeDismissed = keepDismissed;
                             commitChange({ forceCloud: true, replaceCloud: true });
                             showToast('Data diimpor & disinkronkan ke cloud');
                         } else {
@@ -1311,7 +1348,11 @@
                 m.classList.remove('flex');
             };
             window.confirmResetAll = function () {
+                const keepTab = state.activeTab || 'dashboard';
+                const keepDismissed = Boolean(state.welcomeDismissed);
                 state = cloneDefault();
+                state.activeTab = keepTab;
+                state.welcomeDismissed = keepDismissed;
                 commitChange({ forceCloud: true, replaceCloud: true });
                 window.closeResetModal();
                 showToast('Data direset ke template awal');
@@ -1324,15 +1365,13 @@
             window.__applyCloudState = function (remoteData) {
                 try {
                     if (!remoteData || !remoteData.plans) return;
-                    const remoteTs = Number(remoteData.updatedAt || 0);
-                    const localTs = Number(state.updatedAt || 0);
-                    // Hindari menimpa perubahan lokal yang lebih baru saat awal/re-sync
-                    if (cloudReady && localTs > 0 && remoteTs > 0 && remoteTs < localTs) return;
-
                     isApplyingRemote = true;
                     try {
+                        const keepTab = state.activeTab || 'dashboard';
+                        const keepDismissed = Boolean(state.welcomeDismissed);
                         state = Object.assign(cloneDefault(), remoteData);
-                        state.updatedAt = remoteTs || localTs || Date.now();
+                        state.activeTab = keepTab;
+                        state.welcomeDismissed = keepDismissed;
                         saveLocal();
                         safeRenderAll();
                     } finally {
@@ -1345,6 +1384,14 @@
 
             function safeRenderAll() {
                 try { document.documentElement.setAttribute('data-theme', state.theme || 'sage'); } catch (e) {}
+                try { window.setTab(state.activeTab || 'dashboard'); } catch (e) {}
+                try {
+                    var ws = document.getElementById('welcome-screen');
+                    if (ws && state.welcomeDismissed) {
+                        ws.style.display = 'none';
+                        ws.classList.add('hidden', 'welcome-hidden');
+                    }
+                } catch (e) {}
                 try { renderWelcomePhoto(); } catch (e) {}
                 try { renderDashboard(); } catch (e) {}
                 try { renderPlanner(); } catch (e) {}
@@ -1377,8 +1424,11 @@
             const ref = doc(db, 'planners', 'shadam-mega');
 
             window.__pushCloudState = (data, replaceAll = false) => {
-                const payload = Object.assign({}, data, { updatedAt: Number(data.updatedAt || Date.now()) });
-                return setDoc(ref, payload, replaceAll ? {} : { merge: true }).catch(() => {});
+                const payload = Object.assign({}, data, { updatedAt: Date.now() });
+                delete payload.activeTab;
+                delete payload.welcomeDismissed;
+                const req = replaceAll ? setDoc(ref, payload) : setDoc(ref, payload, { merge: true });
+                return req.catch((err) => console.error('Firestore push gagal:', err));
             };
 
             onSnapshot(ref, (snap) => {
@@ -1389,7 +1439,7 @@
                 if (typeof window.__markCloudReady === 'function') {
                     window.__markCloudReady();
                 }
-            }, () => {});
+            }, (err) => console.error('Firestore snapshot error:', err));
 
             document.getElementById('sync-badge').textContent = 'Live • Tersinkron';
             document.getElementById('welcome-sync-status').textContent = '● Live • Tersinkron otomatis';
