@@ -136,9 +136,20 @@
         .tabular-nums { font-variant-numeric: tabular-nums; }
     </style>
 
-    <!-- Script Pembuka Instan (Terpisah dari Script Utama, Anti-Stuck) -->
+    <!-- Script Pembuka Instan (Session-based: muncul tiap buka baru, bertahan saat refresh) -->
     <script>
+        var SESSION_WELCOME_KEY = 'shadam_mega_welcome_seen_session';
+        window.__hasSessionWelcomeSeen = function () {
+            try { return sessionStorage.getItem(SESSION_WELCOME_KEY) === '1'; } catch (e) { return false; }
+        };
+        window.__setSessionWelcomeSeen = function (seen) {
+            try {
+                if (seen) sessionStorage.setItem(SESSION_WELCOME_KEY, '1');
+                else sessionStorage.removeItem(SESSION_WELCOME_KEY);
+            } catch (e) {}
+        };
         window.openPlanner = function () {
+            window.__setSessionWelcomeSeen(true);
             var ws = document.getElementById('welcome-screen');
             if (ws) {
                 ws.style.display = 'none';
@@ -152,6 +163,7 @@
             }
         };
         window.reopenWelcome = function () {
+            window.__setSessionWelcomeSeen(false);
             var ws = document.getElementById('welcome-screen');
             if (ws) {
                 ws.style.display = 'flex';
@@ -403,7 +415,6 @@
 
             <div id="planner-categories" class="space-y-2.5"></div>
 
-            <!-- Form Tambah Bagian Baru -->
             <div class="glass rounded-2xl p-3.5 shadow-sm space-y-2">
                 <p class="text-xs font-bold">Tambah Bagian / Kategori Baru</p>
                 <div class="grid grid-cols-2 gap-2">
@@ -1320,10 +1331,8 @@
                         const parsed = JSON.parse(reader.result);
                         if (parsed && parsed.plans) {
                             const keepTab = state.activeTab || 'dashboard';
-                            const keepDismissed = Boolean(state.welcomeDismissed);
                             state = Object.assign(cloneDefault(), parsed);
                             state.activeTab = keepTab;
-                            state.welcomeDismissed = keepDismissed;
                             commitChange({ forceCloud: true, replaceCloud: true });
                             showToast('Data diimpor & disinkronkan ke cloud');
                         } else {
@@ -1349,10 +1358,8 @@
             };
             window.confirmResetAll = function () {
                 const keepTab = state.activeTab || 'dashboard';
-                const keepDismissed = Boolean(state.welcomeDismissed);
                 state = cloneDefault();
                 state.activeTab = keepTab;
-                state.welcomeDismissed = keepDismissed;
                 commitChange({ forceCloud: true, replaceCloud: true });
                 window.closeResetModal();
                 showToast('Data direset ke template awal');
@@ -1368,10 +1375,8 @@
                     isApplyingRemote = true;
                     try {
                         const keepTab = state.activeTab || 'dashboard';
-                        const keepDismissed = Boolean(state.welcomeDismissed);
                         state = Object.assign(cloneDefault(), remoteData);
                         state.activeTab = keepTab;
-                        state.welcomeDismissed = keepDismissed;
                         saveLocal();
                         safeRenderAll();
                     } finally {
@@ -1387,9 +1392,14 @@
                 try { window.setTab(state.activeTab || 'dashboard'); } catch (e) {}
                 try {
                     var ws = document.getElementById('welcome-screen');
-                    if (ws && state.welcomeDismissed) {
-                        ws.style.display = 'none';
-                        ws.classList.add('hidden', 'welcome-hidden');
+                    if (ws) {
+                        if (window.__hasSessionWelcomeSeen()) {
+                            ws.style.display = 'none';
+                            ws.classList.add('hidden', 'welcome-hidden');
+                        } else {
+                            ws.style.display = 'flex';
+                            ws.classList.remove('hidden', 'welcome-hidden');
+                        }
                     }
                 } catch (e) {}
                 try { renderWelcomePhoto(); } catch (e) {}
