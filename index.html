@@ -121,8 +121,7 @@
             projectId: "planner-shadam-mega",
             storageBucket: "planner-shadam-mega.firebasestorage.app",
             messagingSenderId: "384042496758",
-            appId: "1:384042496758:web:6ae471fc944c0dace2f2d7",
-            measurementId: "G-KQZZB2NRHX"
+            appId: "1:384042496758:web:6ae471fc944c0dace2f2d7"
         };
 
         const app = initializeApp(firebaseConfig);
@@ -169,7 +168,7 @@
 
         getRedirectResult(auth).catch((e) => {
             const status = document.getElementById('auth-status');
-            if (status && e?.code) status.textContent = `Error: ${e.code}`;
+            if (status && e?.code) status.textContent = `Gagal (${e.code})`;
         });
 
         window.loginWithGoogle = async () => {
@@ -185,6 +184,7 @@
                 }
             }
         };
+
         window.logoutAccount = async () => {
             if (unsubscribePlanner) unsubscribePlanner();
             await signOut(auth);
@@ -226,6 +226,7 @@
         };
 
         window.setStoryFilter = (f) => { storyFilter = f; render(); };
+
         window.addStory = () => {
             if (!state) return;
             const author = document.getElementById('story-author').value;
@@ -243,6 +244,20 @@
             localStorage.setItem(cacheKey(activePlannerId), JSON.stringify(state));
             setDoc(doc(db, 'planners', activePlannerId), { ...state, updatedAt: serverTimestamp() }, { merge: true }).catch(() => {});
             render();
+        }
+
+        function syncCoverPreview() {
+            const img = document.getElementById('auth-cover-img');
+            const fallback = document.getElementById('auth-cover-fallback');
+            const photo = state?.couple?.coverPhoto || '';
+            if (photo) {
+                img.src = photo;
+                img.classList.remove('hidden');
+                fallback.classList.add('hidden');
+            } else {
+                img.classList.add('hidden');
+                fallback.classList.remove('hidden');
+            }
         }
 
         function attachPlanner(plannerId) {
@@ -268,6 +283,9 @@
             const b = state.couple?.partnerB || 'Pasangan 2';
             document.documentElement.setAttribute('data-theme', state.theme || 'sage');
             document.getElementById('header-couple-title').textContent = `${a} & ${b}`;
+            document.getElementById('auth-couple-title').textContent = `${a} & ${b}`;
+            document.getElementById('auth-couple-badge').textContent = `${a} & ${b}`.toUpperCase();
+            syncCoverPreview();
 
             let budget = 0, actual = 0;
             (state.plans?.lamaran || []).forEach((c) => (c.items || []).forEach((i) => { budget += Number(i.budget || 0); actual += Number(i.actual || 0); }));
@@ -296,7 +314,7 @@
             if (!user) {
                 document.getElementById('app-shell').classList.add('hidden');
                 document.getElementById('auth-screen').classList.remove('hidden');
-                if (!document.getElementById('auth-status').textContent.startsWith('Error:')) {
+                if (!document.getElementById('auth-status').textContent.startsWith('Gagal')) {
                     document.getElementById('auth-status').textContent = 'Silakan masuk dengan Google.';
                 }
                 return;
