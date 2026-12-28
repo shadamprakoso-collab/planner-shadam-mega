@@ -112,7 +112,7 @@
 
     <script type="module">
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
-        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
         import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 
         const firebaseConfig = {
@@ -166,10 +166,23 @@
             reader.readAsDataURL(file);
         });
 
+        getRedirectResult(auth).catch((e) => {
+            const status = document.getElementById('auth-status');
+            if (status && e?.code) status.textContent = `Error: ${e.code}`;
+        });
+
         window.loginWithGoogle = async () => {
-            document.getElementById('auth-status').textContent = 'Membuka Google Sign-In...';
-            try { await signInWithPopup(auth, provider); }
-            catch (e) { document.getElementById('auth-status').textContent = 'Login dibatalkan atau gagal.'; }
+            const status = document.getElementById('auth-status');
+            status.textContent = 'Mengalihkan ke Google Sign-In...';
+            try {
+                await signInWithRedirect(auth, provider);
+            } catch (e) {
+                try {
+                    await signInWithPopup(auth, provider);
+                } catch (err) {
+                    status.textContent = `Gagal (${err?.code || e?.code || 'unknown'})`;
+                }
+            }
         };
         window.logoutAccount = async () => {
             if (unsubscribePlanner) unsubscribePlanner();
@@ -282,7 +295,9 @@
             if (!user) {
                 document.getElementById('app-shell').classList.add('hidden');
                 document.getElementById('auth-screen').classList.remove('hidden');
-                document.getElementById('auth-status').textContent = 'Silakan masuk dengan Google.';
+                if (!document.getElementById('auth-status').textContent.startsWith('Error:')) {
+                    document.getElementById('auth-status').textContent = 'Silakan masuk dengan Google.';
+                }
                 return;
             }
             const userSnap = await getDoc(doc(db, 'users', user.uid));
