@@ -2,7 +2,7 @@
 <html lang="id" data-theme="sage">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lamaran &amp; Akad Planner — Shadam &amp; Mega</title>
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" type="image/jpeg" href="./icon.jpg">
@@ -14,7 +14,7 @@
     <!-- Google Fonts: Inter & Playfair Display -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -27,7 +27,7 @@
                 theme: {
                     extend: {
                         fontFamily: {
-                            sans: ['Inter', 'sans-serif'],
+                            sans: ['Plus Jakarta Sans', 'sans-serif'],
                             serif: ['Playfair Display', 'serif']
                         }
                     }
@@ -37,66 +37,126 @@
     </script>
 
     <style>
-        /* Variabel 5 Tema Warna Klasik */
+        /* Variabel 7 Tema Warna Solid Two-Tone (Setengah-Setengah Tegas, Tidak Nyampur) */
         :root, [data-theme="sage"] {
-            --primary: #5c7a67;
-            --primary-dark: #3f5748;
-            --accent: #c5a059;
-            --bg: #faf8f5;
-            --soft: #eef2ef;
-            --text: #27332b;
-            --muted: #65736a;
-            --border: #dfe6e1;
+            --primary: #4f735e;
+            --primary-light: #719982;
+            --primary-dark: #334d3e;
+            --accent: #c9a45c;
+            --accent-soft: #f5ebd4;
+            --bg: #f4f6f3;
+            --soft: #e3ece5;
+            --text: #1f2b23;
+            --muted: #58685e;
+            --border: #d4e0d7;
+            --hero-grad: linear-gradient(122deg, #4f735e 0% 58%, #365242 58% 100%);
+            --bar-grad: linear-gradient(90deg, #4f735e 0% 68%, #c9a45c 68% 100%);
+            --shadow-tint: rgba(51, 77, 62, 0.16);
+            --bg-pattern: linear-gradient(135deg, #f4f6f3 0% 66%, #e7efe9 66% 100%);
+        }
+        [data-theme="coklat"] {
+            --primary: #5f6f5b;
+            --primary-light: #8d7862;
+            --primary-dark: #6b5340;
+            --accent: #a88868;
+            --accent-soft: #efe4d5;
+            --bg: #f5f1ea;
+            --soft: #e6eae1;
+            --text: #27221d;
+            --muted: #665d54;
+            --border: #d8d0c3;
+            --hero-grad: linear-gradient(122deg, #5f6f5b 0% 56%, #7d624a 56% 100%);
+            --bar-grad: linear-gradient(90deg, #5f6f5b 0% 62%, #a88868 62% 100%);
+            --shadow-tint: rgba(74, 58, 44, 0.18);
+            --bg-pattern: linear-gradient(135deg, #f5f1ea 0% 64%, #e9ede4 64% 100%);
+        }
+        [data-theme="bw"] {
+            --primary: #18181b;
+            --primary-light: #3f3f46;
+            --primary-dark: #27272a;
+            --accent: #71717a;
+            --accent-soft: #e4e4e7;
+            --bg: #f4f4f5;
+            --soft: #e6e6e9;
+            --text: #111113;
+            --muted: #5b5b63;
+            --border: #d4d4d8;
+            --hero-grad: linear-gradient(122deg, #18181b 0% 58%, #3a3a40 58% 100%);
+            --bar-grad: linear-gradient(90deg, #18181b 0% 70%, #71717a 70% 100%);
+            --shadow-tint: rgba(0, 0, 0, 0.16);
+            --bg-pattern: linear-gradient(135deg, #f8f8f9 0% 65%, #e8e8eb 65% 100%);
         }
         [data-theme="maroon"] {
-            --primary: #7b2234;
-            --primary-dark: #541623;
-            --accent: #c8a35f;
-            --bg: #fbf7f6;
-            --soft: #f5e9ec;
-            --text: #32181e;
-            --muted: #785c62;
-            --border: #e8d5d9;
+            --primary: #7d253b;
+            --primary-light: #a3435b;
+            --primary-dark: #541626;
+            --accent: #c8a265;
+            --accent-soft: #f7ead7;
+            --bg: #faf5f6;
+            --soft: #f3e3e7;
+            --text: #30171d;
+            --muted: #755860;
+            --border: #e5cfd5;
+            --hero-grad: linear-gradient(122deg, #7d253b 0% 58%, #541626 58% 100%);
+            --bar-grad: linear-gradient(90deg, #7d253b 0% 68%, #c8a265 68% 100%);
+            --shadow-tint: rgba(84, 22, 38, 0.18);
+            --bg-pattern: linear-gradient(135deg, #faf5f6 0% 66%, #f2e4e8 66% 100%);
         }
         [data-theme="blush"] {
-            --primary: #b85c78;
-            --primary-dark: #8c3f57;
-            --accent: #d4a395;
-            --bg: #fdf8f9;
-            --soft: #faedf1;
-            --text: #38222a;
-            --muted: #7e606b;
-            --border: #eedce1;
+            --primary: #b85a77;
+            --primary-light: #d6849d;
+            --primary-dark: #8c3d56;
+            --accent: #d9a18e;
+            --accent-soft: #fbece5;
+            --bg: #fdf6f8;
+            --soft: #f8e6ec;
+            --text: #361f27;
+            --muted: #7c5c67;
+            --border: #ecd6dd;
+            --hero-grad: linear-gradient(122deg, #b85a77 0% 58%, #8c3d56 58% 100%);
+            --bar-grad: linear-gradient(90deg, #b85a77 0% 68%, #d9a18e 68% 100%);
+            --shadow-tint: rgba(140, 61, 86, 0.15);
+            --bg-pattern: linear-gradient(135deg, #fdf6f8 0% 66%, #f7e6ec 66% 100%);
         }
         [data-theme="gold"] {
-            --primary: #a67c37;
-            --primary-dark: #7a5822;
-            --accent: #4a3b2c;
-            --bg: #fcfaf5;
-            --soft: #f6efe0;
-            --text: #362c22;
-            --muted: #786958;
-            --border: #e8dec8;
+            --primary: #a3762c;
+            --primary-light: #c99d4e;
+            --primary-dark: #75521a;
+            --accent: #4d3c2b;
+            --accent-soft: #f5ebd4;
+            --bg: #fbf8f1;
+            --soft: #f3e8d0;
+            --text: #33281d;
+            --muted: #756552;
+            --border: #e3d5b8;
+            --hero-grad: linear-gradient(122deg, #a3762c 0% 58%, #6e4d18 58% 100%);
+            --bar-grad: linear-gradient(90deg, #a3762c 0% 68%, #4d3c2b 68% 100%);
+            --shadow-tint: rgba(117, 82, 26, 0.16);
+            --bg-pattern: linear-gradient(135deg, #fbf8f1 0% 66%, #f2e8d2 66% 100%);
         }
         [data-theme="navy"] {
-            --primary: #1f3b5c;
-            --primary-dark: #14273d;
-            --accent: #c5a059;
-            --bg: #f7f9fc;
-            --soft: #ebf0f6;
-            --text: #1c2b3d;
-            --muted: #5c6f85;
-            --border: #d8e1ec;
+            --primary: #214166;
+            --primary-light: #446c99;
+            --primary-dark: #142a44;
+            --accent: #c9a45c;
+            --accent-soft: #f4ead2;
+            --bg: #f3f6fa;
+            --soft: #e2eaf3;
+            --text: #19283a;
+            --muted: #566b82;
+            --border: #d1dceb;
+            --hero-grad: linear-gradient(122deg, #214166 0% 58%, #142a44 58% 100%);
+            --bar-grad: linear-gradient(90deg, #214166 0% 68%, #c9a45c 68% 100%);
+            --shadow-tint: rgba(20, 42, 68, 0.18);
+            --bg-pattern: linear-gradient(135deg, #f3f6fa 0% 66%, #e4ecf5 66% 100%);
         }
 
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         html, body { overflow-x: hidden; margin: 0; padding: 0; }
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
             background-color: var(--bg);
-            background-image:
-                radial-gradient(at 0% 0%, var(--soft) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, var(--soft) 0px, transparent 50%);
+            background-image: var(--bg-pattern);
             background-attachment: fixed;
             color: var(--text);
             min-height: 100dvh;
@@ -104,23 +164,24 @@
         }
 
         .glass {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--border);
+            background: #ffffff;
+            border: 1.5px solid var(--border);
+            box-shadow: 0 4px 14px -8px var(--shadow-tint);
         }
 
         .glass-strong {
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--border);
+            background: #ffffff;
+            border: 1.5px solid var(--border);
+            box-shadow: 0 12px 30px -12px var(--shadow-tint);
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            background: linear-gradient(122deg, var(--primary) 0% 65%, var(--primary-dark) 65% 100%);
             color: #ffffff;
+            box-shadow: 0 6px 14px -6px var(--shadow-tint);
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
         }
+        .btn-primary:active { transform: scale(0.97); }
 
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(8px); }
@@ -128,12 +189,227 @@
         }
         .animate-fadeUp { animation: fadeUp 0.22s ease-out; }
 
+        @keyframes gentleBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        @keyframes iconPop {
+            0% { transform: scale(0.92); }
+            60% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+        .ico-beat { animation: gentleBeat 2.4s ease-in-out infinite; }
+
         .welcome-hidden {
             display: none !important;
             pointer-events: none !important;
         }
 
         .tabular-nums { font-variant-numeric: tabular-nums; }
+
+        .app-header {
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .app-nav {
+            background: #ffffff;
+            border-top: 1.5px solid var(--border);
+            box-shadow: 0 -6px 20px -14px var(--shadow-tint);
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1.5px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 3px 12px -8px var(--shadow-tint);
+        }
+
+        .elevated-card {
+            background: #ffffff;
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            box-shadow: 0 8px 22px -14px var(--shadow-tint);
+        }
+
+        .field {
+            width: 100%;
+            min-width: 0;
+            background: #ffffff;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 16px;
+            color: var(--text);
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .field:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--soft);
+        }
+        button:focus-visible, summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+        .seg {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            padding: 4px;
+            background: var(--soft);
+            border: 1.5px solid var(--border);
+            border-radius: 15px;
+        }
+        .seg button {
+            padding: 10px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--muted);
+            transition: all 0.18s ease;
+        }
+        .seg button.on {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 10px -4px var(--shadow-tint);
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: #ffffff;
+            border: 1.5px solid var(--border);
+            color: var(--primary-dark);
+            font-size: 20px;
+            box-shadow: 0 3px 8px -5px var(--shadow-tint);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        .icon-btn:hover { background: var(--soft); transform: translateY(-1px); }
+        .icon-btn:active { transform: scale(0.92); }
+
+        .bar {
+            height: 8px;
+            border-radius: 99px;
+            background: var(--soft);
+            overflow: hidden;
+        }
+        .bar > i {
+            display: block;
+            height: 100%;
+            border-radius: 99px;
+            background: var(--bar-grad);
+            transition: width 0.3s ease;
+        }
+
+        .cat-ico {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+            border: 1.5px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 3px 8px -5px rgba(0, 0, 0, 0.12);
+            transition: transform 0.18s ease;
+        }
+        details[open] .cat-ico, button:hover > .cat-ico { transform: scale(1.06) rotate(-3deg); }
+
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            transition: color 0.18s ease;
+        }
+        .nav-btn i {
+            font-size: 22px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            transition: all 0.18s ease;
+        }
+        .nav-btn.on { color: var(--primary-dark); font-weight: 700; }
+        .nav-btn.on i {
+            background: linear-gradient(122deg, var(--primary) 0% 60%, var(--primary-dark) 60% 100%);
+            color: #ffffff;
+            animation: iconPop 0.25s ease;
+            box-shadow: 0 4px 10px -4px var(--shadow-tint);
+        }
+
+        .dash-hero {
+            position: relative;
+            overflow: hidden;
+            background: var(--primary);
+            box-shadow: 0 16px 32px -14px var(--shadow-tint);
+            border: 1.5px solid rgba(0, 0, 0, 0.06);
+        }
+        .dash-hero-bottom {
+            background: var(--primary-dark);
+            border-top: 2px solid rgba(255, 255, 255, 0.14);
+        }
+        .cd-box {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
+            border-radius: 16px;
+            padding: 12px 6px 10px;
+            text-align: center;
+            transition: transform 0.18s ease;
+        }
+        .cd-box-main {
+            background: #ffffff;
+            color: var(--primary-dark);
+            border: 1.5px solid #ffffff;
+            border-radius: 16px;
+            padding: 12px 6px 10px;
+            text-align: center;
+            box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.30);
+        }
+        .cd-live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: #ffe08a;
+            display: inline-block;
+            box-shadow: 0 0 0 3px rgba(255, 224, 138, 0.28);
+            animation: gentleBeat 1.8s ease-in-out infinite;
+        }
+        .kpi-tile {
+            background: linear-gradient(122deg, var(--soft) 0% 56%, #ffffff 56% 100%);
+            border: 1.5px solid var(--border);
+            border-radius: 15px;
+            padding: 10px 12px;
+        }
+        .switch-track {
+            width: 44px;
+            height: 24px;
+            border-radius: 999px;
+            background: #cbd5e1;
+            position: relative;
+            transition: background-color 0.2s ease;
+            flex-shrink: 0;
+        }
+        .switch-track.on { background: var(--primary); }
+        .switch-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            background: #fff;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            transition: transform 0.2s ease;
+        }
+        .switch-track.on .switch-thumb { transform: translateX(20px); }
+        @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
     </style>
 
     <!-- Script Pembuka Instan (Session-based: muncul tiap buka baru, bertahan saat refresh) -->
@@ -239,229 +515,372 @@
     </section>
 
     <!-- ==================== APP SHELL UTAMA ==================== -->
-    <div id="app-shell" class="max-w-md mx-auto min-h-dvh pb-24 px-3.5 pt-3">
-
-        <!-- Header Sticky -->
-        <header class="glass-strong rounded-2xl p-3 mb-3 shadow-sm sticky top-2 z-30">
-            <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <button
-                        type="button"
-                        onclick="window.reopenWelcome()"
-                        title="Buka Welcome Screen"
-                        aria-label="Buka Welcome Screen"
-                        class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition active:scale-95"
-                        style="background-color: var(--soft); color: var(--primary);"
-                    >
-                        <i class="ph-fill ph-heart text-lg"></i>
-                    </button>
-                    <div class="min-w-0">
-                        <h2 class="font-serif font-bold text-sm leading-tight truncate">Lamaran &amp; Akad Planner</h2>
-                        <div class="flex items-center gap-1.5 mt-0.5">
-                            <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
-                            <p id="sync-badge" class="text-[10px] font-medium truncate" style="color: var(--muted);">Lokal • Tersimpan</p>
-                        </div>
+    <div id="app-shell" class="max-w-md mx-auto min-h-dvh pb-28 px-4">
+        <header class="app-header sticky top-0 z-30 -mx-4 px-4 py-3">
+            <div class="flex items-center gap-3">
+                <button type="button" onclick="window.reopenWelcome()" aria-label="Buka layar pembuka" class="w-11 h-11 rounded-2xl overflow-hidden shrink-0 flex items-center justify-center border-2 transition active:scale-95" style="background:linear-gradient(122deg, var(--soft) 0% 55%, var(--accent-soft) 55% 100%); color:var(--primary-dark); border-color:var(--border);">
+                    <img id="avatar-img" alt="" class="hidden w-full h-full object-cover object-top">
+                    <i id="avatar-fallback" class="ph-duotone ph-heart text-2xl ico-beat"></i>
+                </button>
+                <div class="min-w-0 flex-1">
+                    <h1 class="font-serif font-bold text-lg leading-tight truncate">Shadam &amp; Mega</h1>
+                    <div class="flex items-center gap-1.5">
+                        <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                        <p id="sync-badge" class="text-xs truncate" style="color:var(--muted);">Tersimpan di HP ini</p>
                     </div>
                 </div>
+                <button type="button" onclick="document.getElementById('music-panel').classList.toggle('hidden')" class="icon-btn" aria-label="Musik"><i class="ph-duotone ph-music-notes"></i></button>
+                <button type="button" onclick="window.toggleThemePopover()" class="icon-btn" aria-label="Ganti tema"><i class="ph-duotone ph-palette"></i></button>
+            </div>
 
-                <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" onclick="window.toggleThemePopover()" class="h-8 px-2.5 rounded-xl text-[11px] font-semibold border bg-white/90 flex items-center gap-1.5 transition active:scale-95" style="border-color: var(--border);">
-                        <span class="w-2.5 h-2.5 rounded-full" style="background-color: var(--primary);"></span>
-                        <span>Tema</span>
-                    </button>
-                    <button type="button" onclick="window.openResetModal()" class="h-8 w-8 rounded-xl border bg-white/90 text-rose-600 flex items-center justify-center transition active:scale-95" style="border-color: var(--border);" title="Reset Data" aria-label="Reset Data">
-                        <i class="ph ph-arrow-counter-clockwise text-sm"></i>
-                    </button>
+            <div id="theme-popover" class="hidden card p-3 mt-3 flex flex-wrap gap-2">
+                <button type="button" onclick="window.setTheme('coklat')" class="px-3 py-2 rounded-full text-xs font-semibold text-[#3d342c] border border-[#d6c9b8]" style="background:linear-gradient(135deg,#e7ebe4,#efe5d8);">Coklat Sage</button>
+                <button type="button" onclick="window.setTheme('bw')" class="px-3 py-2 rounded-full text-xs font-semibold bg-neutral-900 text-white border border-neutral-800">Hitam Putih</button>
+                <button type="button" onclick="window.setTheme('sage')" class="px-3 py-2 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900">Sage</button>
+                <button type="button" onclick="window.setTheme('maroon')" class="px-3 py-2 rounded-full text-xs font-semibold bg-red-100 text-red-900">Maroon</button>
+                <button type="button" onclick="window.setTheme('blush')" class="px-3 py-2 rounded-full text-xs font-semibold bg-pink-100 text-pink-900">Blush</button>
+                <button type="button" onclick="window.setTheme('gold')" class="px-3 py-2 rounded-full text-xs font-semibold bg-amber-100 text-amber-900">Gold</button>
+                <button type="button" onclick="window.setTheme('navy')" class="px-3 py-2 rounded-full text-xs font-semibold bg-slate-200 text-slate-900">Navy</button>
+            </div>
+
+            <div id="music-panel" class="hidden card p-3 mt-3 space-y-2">
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="window.prevTrack()" class="icon-btn" aria-label="Lagu sebelumnya"><i class="ph-fill ph-skip-back"></i></button>
+                    <button id="play-btn" type="button" onclick="window.togglePlay()" class="icon-btn btn-primary" style="color:#fff;" aria-label="Putar atau jeda"><i id="play-icon" class="ph-fill ph-play text-xs"></i></button>
+                    <button type="button" onclick="window.nextTrack()" class="icon-btn" aria-label="Lagu berikutnya"><i class="ph-fill ph-skip-forward"></i></button>
+                    <label class="ml-auto px-4 py-2.5 rounded-full text-sm font-semibold cursor-pointer" style="background:var(--soft);color:var(--primary-dark);">Tambah lagu
+                        <input type="file" accept="audio/*" multiple class="hidden" onchange="window.handleAudioUpload(event)">
+                    </label>
                 </div>
-            </div>
-
-            <div id="theme-popover" class="hidden mt-2.5 pt-2.5 border-t flex flex-wrap gap-1.5" style="border-color: var(--border);">
-                <button type="button" onclick="window.setTheme('sage')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-900">Sage</button>
-                <button type="button" onclick="window.setTheme('maroon')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-red-100 text-red-900">Maroon</button>
-                <button type="button" onclick="window.setTheme('blush')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-pink-100 text-pink-900">Blush</button>
-                <button type="button" onclick="window.setTheme('gold')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900">Gold</button>
-                <button type="button" onclick="window.setTheme('navy')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-900">Navy</button>
-            </div>
-
-            <div class="mt-2.5 pt-2.5 border-t flex items-center gap-1.5" style="border-color: var(--border);">
-                <button id="play-btn" type="button" onclick="window.togglePlay()" class="w-8 h-8 rounded-xl btn-primary flex items-center justify-center shrink-0 transition active:scale-95" aria-label="Play atau Pause">
-                    <i id="play-icon" class="ph-fill ph-play text-xs"></i>
-                </button>
-                <button type="button" onclick="window.prevTrack()" class="w-7 h-7 rounded-lg bg-white/90 border flex items-center justify-center shrink-0" style="border-color: var(--border);" aria-label="Lagu Sebelumnya">
-                    <i class="ph-fill ph-skip-back text-xs"></i>
-                </button>
-                <button type="button" onclick="window.nextTrack()" class="w-7 h-7 rounded-lg bg-white/90 border flex items-center justify-center shrink-0" style="border-color: var(--border);" aria-label="Lagu Berikutnya">
-                    <i class="ph-fill ph-skip-forward text-xs"></i>
-                </button>
-                <select id="playlist-select" onchange="window.selectTrack(this.value)" class="flex-1 min-w-0 text-[11px] font-medium rounded-xl px-2.5 py-1.5 bg-white/90 border focus:outline-none truncate" style="border-color: var(--border);">
-                    <option value="">Backsound</option>
-                </select>
-                <label class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-white/90 border cursor-pointer shrink-0 transition active:scale-95" style="border-color: var(--border);">
-                    + Lagu
-                    <input type="file" accept="audio/*" multiple class="hidden" onchange="window.handleAudioUpload(event)">
-                </label>
+                <select id="playlist-select" onchange="window.selectTrack(this.value)" class="field" aria-label="Pilih lagu"><option value="">Belum ada lagu</option></select>
                 <audio id="audio-player" preload="metadata"></audio>
             </div>
         </header>
 
-        <!-- ==================== TAB 1: DASHBOARD ==================== -->
-        <main id="tab-dashboard" class="space-y-3.5 animate-fadeUp">
-            <div class="flex items-center justify-between gap-2 px-0.5">
-                <h2 class="text-2xl font-bold tracking-tight" style="color: var(--text);">Anggaran</h2>
-                <div class="inline-flex p-1 rounded-2xl border shadow-sm" style="background-color: #efeae4; border-color: var(--border);">
-                    <button id="dash-plan-lamaran" type="button" onclick="window.setDashPlan('lamaran')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-white shadow-sm" style="color: var(--text);">Lamaran</button>
-                    <button id="dash-plan-akad" type="button" onclick="window.setDashPlan('akad')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition" style="color: var(--muted);">Akad</button>
-                </div>
-            </div>
+        <main id="tab-dashboard" class="space-y-4 animate-fadeUp">
+            <div class="seg"><button id="dash-plan-lamaran" type="button" onclick="window.setDashPlan('lamaran')">Lamaran</button><button id="dash-plan-akad" type="button" onclick="window.setDashPlan('akad')">Akad</button></div>
 
-            <div class="glass-strong rounded-3xl p-4 shadow-sm flex items-center gap-4">
-                <div id="dash-donut-wrap" class="w-[92px] h-[92px] shrink-0 flex items-center justify-center"></div>
-                <div class="min-w-0 flex-1">
-                    <p id="dash-actual-short" class="text-2xl font-bold leading-tight tracking-tight tabular-nums" style="color: var(--text);">Rp 0</p>
-                    <p id="dash-budget-full" class="text-xs mt-0.5 tabular-nums" style="color: var(--muted);">realisasi dari Rp 0</p>
-                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-[11px] font-medium tabular-nums" style="color: var(--muted);">
-                        <span class="inline-flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full shrink-0" style="background-color: #b56643;"></span>
-                            <span id="dash-est-short">Est. Rp 0</span>
-                        </span>
-                        <span class="inline-flex items-center gap-1.5">
-                            <span id="dash-sisa-dot" class="w-2 h-2 rounded-full shrink-0" style="background-color: #2f7d57;"></span>
-                            <span id="dash-sisa-short">Sisa Rp 0</span>
-                        </span>
+            <!-- HERO COUNTDOWN HARI H -->
+            <section class="dash-hero rounded-3xl text-white tabular-nums">
+                <!-- Ornamen sudut kanan atas (halus, tidak memotong teks) -->
+                <svg class="pointer-events-none absolute -top-6 -right-6 w-32 h-32 opacity-20" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                    <circle cx="90" cy="30" r="46" stroke="#ffffff" stroke-width="10"/>
+                    <circle cx="90" cy="30" r="24" stroke="#ffe08a" stroke-width="6"/>
+                </svg>
+
+                <!-- Bagian Atas (Warna Utama Solid) -->
+                <div class="relative z-10 px-5 pt-5 pb-4 flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                        <p class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-[10px] font-extrabold uppercase tracking-[0.16em]">
+                            <span class="cd-live-dot"></span>
+                            <span id="cd-label">Menuju Hari Lamaran</span>
+                        </p>
+                        <p id="cd-date-text" class="text-[20px] font-extrabold tracking-tight leading-snug mt-2.5">Tanggal belum diatur</p>
                     </div>
+                    <button type="button" onclick="window.openDateModal()" class="px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-white text-[var(--primary-dark)] shadow-sm hover:opacity-95 transition active:scale-95 shrink-0 flex items-center gap-1.5">
+                        <i class="ph-bold ph-sliders-horizontal text-sm"></i>
+                        <span>Atur</span>
+                    </button>
                 </div>
-            </div>
 
-            <div class="grid grid-cols-3 gap-1 p-1.5 rounded-2xl border" style="background-color: #efeae4; border-color: var(--border);">
-                <button id="dash-sub-budgeting" type="button" onclick="window.setDashSubTab('budgeting')" class="py-2 rounded-xl text-[11px] font-semibold transition truncate" style="color: var(--muted);">Budgeting</button>
-                <button id="dash-sub-pengeluaran" type="button" onclick="window.setDashSubTab('pengeluaran')" class="py-2 rounded-xl text-[11px] font-semibold transition truncate" style="color: var(--muted);">Pengeluaran</button>
-                <button id="dash-sub-dana" type="button" onclick="window.setDashSubTab('dana')" class="py-2 rounded-xl text-[11px] font-semibold transition truncate bg-white shadow-sm" style="color: var(--text);">Dana Lamaran</button>
-            </div>
-
-            <div id="dash-panel-budgeting" class="hidden space-y-2"></div>
-            <div id="dash-panel-pengeluaran" class="hidden space-y-2"></div>
-
-            <div id="dash-panel-dana" class="space-y-3">
-                <div class="rounded-3xl p-5 text-white shadow-md relative overflow-hidden" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <p id="dana-card-label" class="text-xs opacity-90 font-medium">Dana terkumpul • Lamaran</p>
-                            <p id="dana-collected-full" class="text-2xl font-bold mt-1 tracking-tight tabular-nums">Rp 0</p>
+                <!-- Bagian Bawah (Two-Tone Gelap Solid, Rapi di Bawah Kotak) -->
+                <div class="dash-hero-bottom relative z-10 px-4 py-4">
+                    <!-- Tampilan Countdown Aktif -->
+                    <div id="cd-grid" class="hidden grid grid-cols-4 gap-2.5">
+                        <div class="cd-box-main">
+                            <p id="cd-days" class="text-[28px] font-extrabold tracking-tight leading-none">0</p>
+                            <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] opacity-70 mt-1.5">Hari</p>
                         </div>
-                        <button type="button" onclick="window.openTargetModal()" class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/20 hover:bg-white/30 backdrop-blur-sm transition active:scale-95 shrink-0">
-                            Atur target
-                        </button>
+                        <div class="cd-box">
+                            <p id="cd-hours" class="text-[24px] font-extrabold tracking-tight leading-none mt-0.5">00</p>
+                            <p class="text-[10px] font-bold uppercase tracking-[0.14em] opacity-80 mt-2">Jam</p>
+                        </div>
+                        <div class="cd-box">
+                            <p id="cd-mins" class="text-[24px] font-extrabold tracking-tight leading-none mt-0.5">00</p>
+                            <p class="text-[10px] font-bold uppercase tracking-[0.14em] opacity-80 mt-2">Menit</p>
+                        </div>
+                        <div class="cd-box">
+                            <p id="cd-secs" class="text-[24px] font-extrabold tracking-tight leading-none mt-0.5">00</p>
+                            <p class="text-[10px] font-bold uppercase tracking-[0.14em] opacity-80 mt-2">Detik</p>
+                        </div>
                     </div>
-                    <div class="w-full h-2.5 rounded-full bg-white/25 overflow-hidden mt-5">
-                        <div id="dana-progress-bar" class="h-full rounded-full bg-white transition-all duration-300" style="width: 0%;"></div>
+
+                    <!-- Tampilan Status Selesai / Kosong / Nonaktif -->
+                    <div id="cd-empty" class="rounded-2xl bg-white/12 border border-white/20 px-4 py-3 flex items-center justify-between gap-2">
+                        <p id="cd-empty-text" class="text-xs font-semibold opacity-95">Pilih tanggal hari H untuk menampilkan hitung mundur.</p>
+                        <button id="cd-empty-btn" type="button" onclick="window.openDateModal()" class="text-xs font-extrabold underline underline-offset-2 shrink-0">Pilih</button>
                     </div>
-                    <div class="flex items-center justify-between text-[11px] font-medium opacity-95 mt-2 tabular-nums">
-                        <span id="dana-pct-label">0% terkumpul</span>
-                        <span id="dana-target-label">Target Rp 0</span>
-                    </div>
                 </div>
-            </div>
 
-            <div class="grid grid-cols-2 gap-2.5 tabular-nums pt-0.5">
-                <button type="button" onclick="window.setTab('stories')" class="glass rounded-2xl p-3.5 shadow-sm text-left transition active:scale-[0.98]">
-                    <p class="text-[11px]" style="color: var(--muted);">Cerita Kita</p>
-                    <p id="dash-stories" class="text-sm font-bold mt-0.5">0 catatan</p>
-                </button>
-                <button type="button" onclick="window.setTab('gallery')" class="glass rounded-2xl p-3.5 shadow-sm text-left transition active:scale-[0.98]">
-                    <p class="text-[11px]" style="color: var(--muted);">Galeri Foto</p>
-                    <p id="dash-photos" class="text-sm font-bold mt-0.5">0 foto</p>
-                </button>
-            </div>
+                <!-- Garis aksen tipis di bagian paling bawah -->
+                <div class="h-1.5 w-full" style="background: var(--accent);"></div>
+            </section>
 
-            <div class="glass rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2">
-                <div>
-                    <p class="text-xs font-bold">Cadangan Data (JSON)</p>
-                    <p class="text-[11px]" style="color: var(--muted);">Opsional, data sudah auto-save.</p>
-                </div>
-                <div class="flex gap-1.5 shrink-0">
-                    <button type="button" onclick="window.exportJSON()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/90 border transition active:scale-95" style="border-color: var(--border);">Ekspor</button>
-                    <label class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/90 border cursor-pointer transition active:scale-95" style="border-color: var(--border);">
-                        Impor
-                        <input type="file" accept="application/json" class="hidden" onchange="window.importJSON(event)">
-                    </label>
-                </div>
-            </div>
-        </main>
-
-        <!-- ==================== TAB 2: PLANNER ==================== -->
-        <main id="tab-planner" class="hidden space-y-3 animate-fadeUp">
-            <div class="glass rounded-2xl p-1.5 grid grid-cols-2 gap-1.5 shadow-sm">
-                <button id="plan-btn-lamaran" type="button" onclick="window.setPlan('lamaran')" class="py-2.5 rounded-xl text-xs font-bold btn-primary transition">Plan Lamaran</button>
-                <button id="plan-btn-akad" type="button" onclick="window.setPlan('akad')" class="py-2.5 rounded-xl text-xs font-bold transition" style="color: var(--muted);">Plan Akad</button>
-            </div>
-
-            <div class="glass rounded-2xl p-3 shadow-sm overflow-x-auto">
-                <div class="flex items-center justify-between mb-2">
-                    <p class="text-xs font-bold">Tabel Progres Harga</p>
-                    <span id="table-plan-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full" style="background-color: var(--soft); color: var(--primary-dark);">Lamaran</span>
-                </div>
-                <table class="w-full text-[11px] border-collapse tabular-nums">
-                    <thead>
-                        <tr class="border-b text-left" style="border-color: var(--border); color: var(--muted);">
-                            <th class="py-1.5 pr-2 font-semibold">Bagian</th>
-                            <th class="py-1.5 px-1 text-right font-semibold">Budget</th>
-                            <th class="py-1.5 px-1 text-right font-semibold">Actual</th>
-                            <th class="py-1.5 pl-1 text-right font-semibold">Sisa</th>
-                        </tr>
-                    </thead>
-                    <tbody id="progress-table-body"></tbody>
-                </table>
-            </div>
-
-            <div id="planner-categories" class="space-y-2.5"></div>
-
-            <div class="glass rounded-2xl p-3.5 shadow-sm space-y-2">
-                <p class="text-xs font-bold">Tambah Bagian / Kategori Baru</p>
-                <div class="grid grid-cols-2 gap-2">
-                    <input id="new-cat-group" type="text" placeholder="Grup (mis. Seserahan)" class="rounded-xl px-3 py-2 text-xs bg-white/90 border focus:outline-none" style="border-color: var(--border);">
-                    <input id="new-cat-name" type="text" placeholder="Nama bagian (mis. Cincin)" class="rounded-xl px-3 py-2 text-xs bg-white/90 border focus:outline-none" style="border-color: var(--border);">
-                </div>
-                <button type="button" onclick="window.addCategory()" class="btn-primary w-full py-2.5 rounded-xl text-xs font-semibold transition active:scale-[0.98]">+ Tambah Bagian</button>
-            </div>
-        </main>
-
-        <!-- ==================== TAB 3: CERITA KITA ==================== -->
-        <main id="tab-stories" class="hidden space-y-3 animate-fadeUp">
-            <div class="glass rounded-2xl p-3.5 shadow-sm space-y-2.5">
+            <!-- RINGKASAN ANGGARAN + DONUT RING -->
+            <section class="elevated-card p-4 tabular-nums space-y-3.5">
                 <div class="flex items-center justify-between gap-2">
-                    <p class="text-xs font-bold">Tulis Cerita Baru</p>
-                    <div class="flex gap-1">
-                        <button type="button" data-filter="all" onclick="window.setStoryFilter('all')" class="story-filter-btn px-2.5 py-1 rounded-full text-[10px] font-semibold border transition" style="border-color: var(--border);">Semua</button>
-                        <button type="button" data-filter="Shadam" onclick="window.setStoryFilter('Shadam')" class="story-filter-btn px-2.5 py-1 rounded-full text-[10px] font-semibold border transition" style="border-color: var(--border);">Shadam</button>
-                        <button type="button" data-filter="Mega" onclick="window.setStoryFilter('Mega')" class="story-filter-btn px-2.5 py-1 rounded-full text-[10px] font-semibold border transition" style="border-color: var(--border);">Mega</button>
+                    <h2 class="text-sm font-bold flex items-center gap-1.5">
+                        <i class="ph-duotone ph-wallet text-lg" style="color:var(--primary);"></i>
+                        <span>Ringkasan biaya <span id="hero-plan">lamaran</span></span>
+                    </h2>
+                    <button type="button" onclick="window.setTab('planner')" class="text-xs font-semibold" style="color:var(--primary);">Detail &rsaquo;</button>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div id="hero-donut-wrap" class="w-[88px] h-[88px] shrink-0 flex items-center justify-center"></div>
+                    <div class="min-w-0 flex-1 space-y-2">
+                        <div>
+                            <p class="text-[11px]" style="color:var(--muted);">Total perkiraan biaya</p>
+                            <p id="hero-budget" class="text-2xl font-extrabold tracking-tight leading-tight">Rp 0</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-1 border-t" style="border-color:var(--border);">
+                            <div>
+                                <p class="text-[10px] flex items-center gap-1" style="color:var(--muted);">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Sudah bayar
+                                </p>
+                                <p id="hero-actual" class="text-xs font-bold mt-0.5">Rp 0</p>
+                            </div>
+                            <div>
+                                <p id="hero-left-label" class="text-[10px] flex items-center gap-1" style="color:var(--muted);">
+                                    <span id="hero-left-dot" class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Belum bayar
+                                </p>
+                                <p id="hero-left" class="text-xs font-bold mt-0.5">Rp 0</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="flex gap-2">
-                    <select id="story-author" class="rounded-xl px-2.5 py-2 text-xs font-semibold bg-white/90 border focus:outline-none" style="border-color: var(--border);">
-                        <option value="Shadam">Shadam</option>
-                        <option value="Mega">Mega</option>
-                    </select>
-                    <input id="story-title" type="text" placeholder="Judul singkat..." class="flex-1 rounded-xl px-3 py-2 text-xs bg-white/90 border focus:outline-none" style="border-color: var(--border);">
+
+                <div class="grid grid-cols-2 gap-2">
+                    <div class="kpi-tile flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-sm" style="color:var(--primary);">
+                            <i class="ph-duotone ph-check-circle text-xl"></i>
+                        </span>
+                        <div class="min-w-0">
+                            <p class="text-[10px]" style="color:var(--muted);">Checklist</p>
+                            <p id="kpi-checklist" class="text-xs font-bold truncate">0/0 selesai</p>
+                        </div>
+                    </div>
+                    <div class="kpi-tile flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-sm" style="color:var(--accent);">
+                            <i class="ph-duotone ph-folders text-xl"></i>
+                        </span>
+                        <div class="min-w-0">
+                            <p class="text-[10px]" style="color:var(--muted);">Kategori</p>
+                            <p id="kpi-readiness" class="text-xs font-bold truncate">0 bagian</p>
+                        </div>
+                    </div>
                 </div>
-                <textarea id="story-body" rows="3" placeholder="Tulis pesan, harapan, atau doa berdua..." class="w-full rounded-xl px-3 py-2 text-xs bg-white/90 border focus:outline-none resize-none" style="border-color: var(--border);"></textarea>
-                <button type="button" onclick="window.addStory()" class="btn-primary w-full py-2.5 rounded-xl text-xs font-semibold transition active:scale-[0.98]">Simpan Cerita</button>
+            </section>
+
+            <!-- BIAYA PER BAGIAN -->
+            <section>
+                <div class="flex items-center justify-between mb-2 px-0.5">
+                    <h2 class="text-sm font-bold">Biaya per bagian</h2>
+                    <button type="button" onclick="window.setTab('planner')" class="text-xs font-semibold py-1" style="color:var(--primary);">Atur semua</button>
+                </div>
+                <div id="dash-panel-budgeting" class="elevated-card divide-y overflow-hidden" style="border-color:var(--border);"></div>
+            </section>
+
+            <!-- RINGKASAN PERKIRAAN TAMU UNDANGAN -->
+            <section class="elevated-card p-4 tabular-nums space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border" style="background:var(--soft); color:var(--primary-dark); border-color:var(--border);">
+                            <i class="ph-duotone ph-users-three text-xl"></i>
+                        </span>
+                        <div class="min-w-0">
+                            <h2 class="text-sm font-extrabold truncate">Perkiraan Tamu</h2>
+                            <p id="dash-guest-total-sub" class="text-[11px]" style="color:var(--muted);">Total 0 orang</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="window.setTab('guests')" class="text-xs font-extrabold py-1.5 px-3 rounded-full shrink-0" style="background:var(--soft); color:var(--primary-dark);">Atur tamu</button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="window.setDashGuestFilter('Shadam')" class="kpi-tile text-left transition active:scale-[0.98]">
+                        <p class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--muted);">Pihak Shadam</p>
+                        <p id="dash-guest-shadam" class="text-sm font-extrabold mt-0.5">0 org</p>
+                        <p id="dash-guest-shadam-inv" class="text-[10px]" style="color:var(--muted);">0 grup</p>
+                    </button>
+                    <button type="button" onclick="window.setDashGuestFilter('Mega')" class="kpi-tile text-left transition active:scale-[0.98]">
+                        <p class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--muted);">Pihak Mega</p>
+                        <p id="dash-guest-mega" class="text-sm font-extrabold mt-0.5">0 org</p>
+                        <p id="dash-guest-mega-inv" class="text-[10px]" style="color:var(--muted);">0 grup</p>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-0.5">
+                    <p class="text-[11px] font-bold" style="color:var(--muted);">Rincian per grup</p>
+                    <div class="inline-flex gap-1">
+                        <button type="button" data-dg="all" onclick="window.setDashGuestFilter('all')" class="dg-filter-btn px-2.5 py-1 rounded-full text-[10px] font-bold border transition">Semua</button>
+                        <button type="button" data-dg="Shadam" onclick="window.setDashGuestFilter('Shadam')" class="dg-filter-btn px-2.5 py-1 rounded-full text-[10px] font-bold border transition">Shadam</button>
+                        <button type="button" data-dg="Mega" onclick="window.setDashGuestFilter('Mega')" class="dg-filter-btn px-2.5 py-1 rounded-full text-[10px] font-bold border transition">Mega</button>
+                    </div>
+                </div>
+                <div id="dash-guest-groups" class="space-y-2"></div>
+            </section>
+
+            <!-- SHORTCUT CERITA & GALERI -->
+            <div class="grid grid-cols-2 gap-3">
+                <button type="button" onclick="window.setTab('stories')" class="elevated-card p-3.5 text-left flex items-center gap-3 transition active:scale-[0.98]">
+                    <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background:var(--soft);color:var(--primary);">
+                        <i class="ph-duotone ph-notebook text-2xl"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <p class="text-[11px]" style="color:var(--muted);">Cerita Kita</p>
+                        <p id="dash-stories" class="text-sm font-bold truncate">0 cerita</p>
+                    </div>
+                </button>
+                <button type="button" onclick="window.setTab('gallery')" class="elevated-card p-3.5 text-left flex items-center gap-3 transition active:scale-[0.98]">
+                    <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background:var(--soft);color:var(--primary);">
+                        <i class="ph-duotone ph-images text-2xl"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <p class="text-[11px]" style="color:var(--muted);">Galeri</p>
+                        <p id="dash-photos" class="text-sm font-bold truncate">0 foto</p>
+                    </div>
+                </button>
             </div>
-            <div id="stories-list" class="space-y-2.5"></div>
+
+            <details class="elevated-card p-4">
+                <summary class="text-sm font-bold cursor-pointer">Cadangan dan reset data</summary>
+                <div class="grid grid-cols-2 gap-2 mt-3">
+                    <button type="button" onclick="window.exportJSON()" class="field !text-sm font-semibold">Ekspor cadangan</button>
+                    <label class="field !text-sm font-semibold text-center cursor-pointer">Impor cadangan<input type="file" accept="application/json" class="hidden" onchange="window.importJSON(event)"></label>
+                </div>
+                <button type="button" onclick="window.openResetModal()" class="w-full mt-2 py-3 rounded-xl text-sm font-semibold text-rose-700 bg-rose-50">Reset semua data</button>
+            </details>
         </main>
 
-        <!-- ==================== TAB 4: GALERI FOTO ==================== -->
-        <main id="tab-gallery" class="hidden space-y-3 animate-fadeUp">
-            <div class="glass rounded-2xl p-3.5 shadow-sm flex items-center justify-between gap-2">
-                <div>
-                    <p class="text-xs font-bold">Galeri Foto Kita</p>
-                    <p class="text-[11px]" style="color: var(--muted);">Otomatis dikompresi agar ringan.</p>
+        <main id="tab-planner" class="hidden space-y-4">
+            <div class="seg"><button id="plan-btn-lamaran" type="button" onclick="window.setPlan('lamaran')">Lamaran</button><button id="plan-btn-akad" type="button" onclick="window.setPlan('akad')">Akad</button></div>
+            <p id="planner-summary" class="text-sm" style="color:var(--muted);"></p>
+            <div id="planner-categories" class="space-y-3"></div>
+            <details class="card p-4">
+                <summary class="font-bold cursor-pointer" style="color:var(--primary-dark);">+ Tambah bagian baru</summary>
+                <div class="space-y-2 mt-3">
+                    <input id="new-cat-name" type="text" placeholder="Nama bagian, mis. Cincin" class="field">
+                    <input id="new-cat-group" type="text" placeholder="Grup, mis. Seserahan" class="field">
+                    <button type="button" onclick="window.addCategory()" class="btn-primary w-full py-3 rounded-xl font-semibold">Tambah bagian</button>
                 </div>
-                <label class="btn-primary px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer shrink-0 transition active:scale-95">
-                    + Upload Foto
-                    <input type="file" accept="image/*" multiple class="hidden" onchange="window.handlePhotoUpload(event)">
-                </label>
+            </details>
+        </main>
+
+        <main id="tab-guests" class="hidden space-y-4 animate-fadeUp">
+            <div class="seg">
+                <button id="guest-side-Shadam" type="button" onclick="window.setGuestSide('Shadam')">Tamu Shadam</button>
+                <button id="guest-side-Mega" type="button" onclick="window.setGuestSide('Mega')">Tamu Mega</button>
             </div>
-            <div id="gallery-grid" class="grid grid-cols-2 gap-2.5"></div>
+
+            <section class="elevated-card p-4 tabular-nums">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--muted);">Daftar <span id="guest-summary-side">Shadam</span></p>
+                        <p id="guest-summary-pax" class="text-2xl font-extrabold mt-0.5">0 orang</p>
+                        <p id="guest-summary-inv" class="text-xs" style="color:var(--muted);">0 grup tercatat</p>
+                    </div>
+                    <div class="text-right rounded-2xl px-3.5 py-2.5 border" style="background:var(--soft); border-color:var(--border);">
+                        <p class="text-[10px] font-bold uppercase" style="color:var(--muted);">Total Berdua</p>
+                        <p id="guest-summary-all-pax" class="text-base font-extrabold" style="color:var(--primary-dark);">0 org</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card p-4 space-y-2.5">
+                <h2 class="text-sm font-extrabold flex items-center gap-1.5">
+                    <i class="ph-duotone ph-user-plus text-lg" style="color:var(--primary);"></i>
+                    <span>Tambah Nama (<span id="guest-form-side">Shadam</span>)</span>
+                </h2>
+                <input id="guest-input-name" type="text" placeholder="Ketik 1 nama tamu lalu tekan Enter..." onkeydown="if(event.key==='Enter'){event.preventDefault();window.addGuest();}" class="field !text-sm">
+                <div class="flex gap-2">
+                    <input id="guest-input-group" type="text" list="guest-group-list" placeholder="Grup (mis. Keluarga)" onkeydown="if(event.key==='Enter'){event.preventDefault();window.addGuest();}" class="field !text-sm flex-1">
+                    <datalist id="guest-group-list">
+                        <option value="Keluarga">
+                        <option value="Teman Kerja">
+                        <option value="Teman Kuliah">
+                        <option value="Teman Sekolah">
+                        <option value="Tetangga">
+                        <option value="Sahabat">
+                    </datalist>
+                    <button type="button" onclick="window.addGuest()" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-bold shrink-0">+ Tambah</button>
+                </div>
+            </section>
+
+            <div class="flex items-center justify-between gap-2 px-0.5">
+                <p id="guest-list-meta" class="text-xs font-semibold" style="color:var(--muted);">0 grup • 0 nama</p>
+                <input id="guest-search" type="text" oninput="window.setGuestSearch(this.value)" placeholder="Cari nama..." class="rounded-full px-3 py-1.5 text-xs bg-white border focus:outline-none w-36" style="border-color:var(--border);">
+            </div>
+
+            <div id="guest-groups-list" class="space-y-3"></div>
+        </main>
+
+        <main id="tab-stories" class="hidden space-y-4">
+            <div class="card p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <div>
+                        <h2 class="text-xs font-extrabold uppercase tracking-wider" style="color:var(--primary-dark);">Foto Profil Penulis</h2>
+                        <p class="text-[11px]" style="color:var(--muted);">Otomatis muncul di setiap catatan sesuai nama.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="flex items-center gap-2.5 p-2 rounded-2xl border" style="background:var(--soft); border-color:var(--border);">
+                        <label class="relative w-11 h-11 rounded-full overflow-hidden shrink-0 flex items-center justify-center cursor-pointer border-2 border-white shadow-sm" style="background:var(--primary); color:#fff;" title="Ganti foto Shadam">
+                            <img id="avatar-story-Shadam" src="" alt="Shadam" class="hidden w-full h-full object-cover object-top">
+                            <span id="avatar-story-fb-Shadam" class="text-sm font-extrabold">S</span>
+                            <span class="absolute bottom-0 inset-x-0 bg-black/50 text-[8px] font-bold text-center text-white leading-tight py-0.5">Ubah</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="window.handleStoryAvatarUpload(event, 'Shadam')">
+                        </label>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-extrabold truncate">Shadam</p>
+                            <button id="avatar-del-Shadam" type="button" onclick="window.removeStoryAvatar('Shadam')" class="hidden text-[10px] font-semibold text-rose-600 hover:underline">Hapus foto</button>
+                            <label id="avatar-add-lbl-Shadam" class="text-[10px] font-semibold cursor-pointer" style="color:var(--primary-dark);">
+                                + Pasang foto
+                                <input type="file" accept="image/*" class="hidden" onchange="window.handleStoryAvatarUpload(event, 'Shadam')">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2.5 p-2 rounded-2xl border" style="background:var(--accent-soft); border-color:var(--border);">
+                        <label class="relative w-11 h-11 rounded-full overflow-hidden shrink-0 flex items-center justify-center cursor-pointer border-2 border-white shadow-sm" style="background:var(--accent); color:#fff;" title="Ganti foto Mega">
+                            <img id="avatar-story-Mega" src="" alt="Mega" class="hidden w-full h-full object-cover object-top">
+                            <span id="avatar-story-fb-Mega" class="text-sm font-extrabold">M</span>
+                            <span class="absolute bottom-0 inset-x-0 bg-black/50 text-[8px] font-bold text-center text-white leading-tight py-0.5">Ubah</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="window.handleStoryAvatarUpload(event, 'Mega')">
+                        </label>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-extrabold truncate">Mega</p>
+                            <button id="avatar-del-Mega" type="button" onclick="window.removeStoryAvatar('Mega')" class="hidden text-[10px] font-semibold text-rose-600 hover:underline">Hapus foto</button>
+                            <label id="avatar-add-lbl-Mega" class="text-[10px] font-semibold cursor-pointer" style="color:var(--primary-dark);">
+                                + Pasang foto
+                                <input type="file" accept="image/*" class="hidden" onchange="window.handleStoryAvatarUpload(event, 'Mega')">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card p-4 space-y-2">
+                <h2 class="font-bold">Tulis cerita</h2>
+                <div class="flex gap-2">
+                    <select id="story-author" class="field" style="width:120px;flex:none;"><option value="Shadam">Shadam</option><option value="Mega">Mega</option></select>
+                    <input id="story-title" type="text" placeholder="Judul" class="field">
+                </div>
+                <textarea id="story-body" rows="3" placeholder="Pesan, harapan, atau doa berdua" class="field resize-none"></textarea>
+                <button type="button" onclick="window.addStory()" class="btn-primary w-full py-3 rounded-xl font-semibold">Simpan cerita</button>
+            </div>
+            <div class="flex gap-2">
+                <button type="button" data-filter="all" onclick="window.setStoryFilter('all')" class="story-filter-btn px-4 py-2 rounded-full text-sm font-semibold border">Semua</button>
+                <button type="button" data-filter="Shadam" onclick="window.setStoryFilter('Shadam')" class="story-filter-btn px-4 py-2 rounded-full text-sm font-semibold border">Shadam</button>
+                <button type="button" data-filter="Mega" onclick="window.setStoryFilter('Mega')" class="story-filter-btn px-4 py-2 rounded-full text-sm font-semibold border">Mega</button>
+            </div>
+            <div id="stories-list" class="space-y-3"></div>
+        </main>
+
+        <main id="tab-gallery" class="hidden space-y-4">
+            <div class="flex items-center justify-between gap-2">
+                <h2 class="font-bold text-lg">Galeri kita</h2>
+                <label class="btn-primary px-4 py-2.5 rounded-full text-sm font-semibold cursor-pointer">Tambah foto<input type="file" accept="image/*" multiple class="hidden" onchange="window.handlePhotoUpload(event)"></label>
+            </div>
+            <div id="gallery-grid" class="grid grid-cols-2 gap-3"></div>
         </main>
     </div>
 
@@ -487,26 +906,104 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL ATUR TARGET DANA ==================== -->
-    <div id="target-modal" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-[2px] items-center justify-center p-5">
-        <div class="glass-strong w-full max-w-xs rounded-3xl p-5 space-y-4 shadow-xl animate-fadeUp">
+    <!-- ==================== MODAL KONFIRMASI AKSI ==================== -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-[2px] items-center justify-center p-5">
+        <div class="glass-strong w-full max-w-xs rounded-3xl p-5 text-center space-y-4 shadow-xl animate-fadeUp">
             <div>
-                <h3 id="target-modal-title" class="font-serif text-lg font-bold">Atur Target Dana</h3>
-                <p class="text-[11px] mt-0.5" style="color: var(--muted);">Tersimpan terpisah untuk Lamaran &amp; Akad.</p>
-            </div>
-            <div class="space-y-3">
-                <label class="block text-xs font-semibold" style="color: var(--muted);">
-                    Dana Terkumpul (Rp)
-                    <input id="input-dana-collected" type="text" inputmode="numeric" placeholder="0" onblur="this.value = window.formatRpDigits(this.value)" class="w-full mt-1 rounded-xl px-3 py-2.5 text-sm font-bold bg-white border tabular-nums focus:outline-none" style="border-color: var(--border); color: var(--text);">
-                </label>
-                <label class="block text-xs font-semibold" style="color: var(--muted);">
-                    Target Dana (Rp)
-                    <input id="input-dana-target" type="text" inputmode="numeric" placeholder="0" onblur="this.value = window.formatRpDigits(this.value)" class="w-full mt-1 rounded-xl px-3 py-2.5 text-sm font-bold bg-white border tabular-nums focus:outline-none" style="border-color: var(--border); color: var(--text);">
-                </label>
+                <h3 class="font-serif text-lg font-bold">Konfirmasi</h3>
+                <p id="confirm-modal-text" class="text-xs mt-1 leading-relaxed" style="color: var(--muted);"></p>
             </div>
             <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="window.closeTargetModal()" class="py-2.5 rounded-xl text-xs font-semibold bg-white border" style="border-color: var(--border);">Batal</button>
-                <button type="button" onclick="window.saveTargetModal()" class="py-2.5 rounded-xl text-xs font-semibold btn-primary">Simpan</button>
+                <button type="button" onclick="window.closeConfirmModal()" class="py-2.5 rounded-xl text-xs font-semibold bg-white border" style="border-color: var(--border);">Batal</button>
+                <button type="button" onclick="window.acceptConfirmModal()" class="py-2.5 rounded-xl text-xs font-semibold btn-primary">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL ATUR TANGGAL HARI H ==================== -->
+    <div id="date-modal" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-[2px] items-center justify-center p-5">
+        <div class="glass-strong w-full max-w-xs rounded-3xl p-5 space-y-4 shadow-xl animate-fadeUp">
+            <div>
+                <h3 class="font-serif text-lg font-bold">Tanggal Hari H</h3>
+                <p class="text-[11px] mt-0.5" style="color: var(--muted);">Atur tanggal Lamaran &amp; Akad untuk hitung mundur.</p>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 rounded-2xl p-3" style="background: var(--soft);">
+                <div>
+                    <p class="text-xs font-bold">Tampilkan hitung mundur</p>
+                    <p class="text-[10px]" style="color: var(--muted);">Muncul di kartu utama Beranda</p>
+                </div>
+                <button id="toggle-cd-btn" type="button" onclick="window.toggleCountdownDraft()" aria-label="Toggle hitung mundur" class="switch-track on">
+                    <span class="switch-thumb"></span>
+                </button>
+            </div>
+
+            <div class="space-y-3">
+                <label class="block text-xs font-semibold" style="color: var(--muted);">
+                    Tanggal &amp; Jam Lamaran
+                    <input id="input-date-lamaran" type="datetime-local" class="w-full mt-1 rounded-xl px-3 py-2.5 text-sm font-semibold bg-white border focus:outline-none" style="border-color: var(--border); color: var(--text);">
+                </label>
+                <label class="block text-xs font-semibold" style="color: var(--muted);">
+                    Tanggal &amp; Jam Akad
+                    <input id="input-date-akad" type="datetime-local" class="w-full mt-1 rounded-xl px-3 py-2.5 text-sm font-semibold bg-white border focus:outline-none" style="border-color: var(--border); color: var(--text);">
+                </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="window.closeDateModal()" class="py-2.5 rounded-xl text-xs font-semibold bg-white border" style="border-color: var(--border);">Batal</button>
+                <button type="button" onclick="window.saveDateModal()" class="py-2.5 rounded-xl text-xs font-semibold btn-primary">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL EDIT CERITA ==================== -->
+    <div id="story-edit-modal" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-[2px] items-center justify-center p-5">
+        <div class="glass-strong w-full max-w-xs rounded-3xl p-5 space-y-3.5 shadow-xl animate-fadeUp">
+            <div>
+                <h3 class="font-serif text-lg font-bold">Edit Catatan</h3>
+                <p class="text-[11px] mt-0.5" style="color: var(--muted);">Ubah penulis, judul, isi, atau waktu catatan.</p>
+            </div>
+            <div class="space-y-2.5">
+                <div class="flex gap-2">
+                    <select id="edit-story-author" class="field !text-sm !py-2" style="width:112px;flex:none;">
+                        <option value="Shadam">Shadam</option>
+                        <option value="Mega">Mega</option>
+                    </select>
+                    <input id="edit-story-title" type="text" placeholder="Judul" class="field !text-sm !py-2">
+                </div>
+                <textarea id="edit-story-body" rows="4" placeholder="Isi catatan..." class="field !text-sm resize-none"></textarea>
+                <label class="block text-[11px] font-semibold" style="color: var(--muted);">
+                    Waktu / Tanggal
+                    <input id="edit-story-time" type="text" placeholder="Contoh: 31 Des 2026 • 06:15" class="field !text-sm !py-2 mt-1">
+                </label>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="window.closeEditStoryModal()" class="py-2.5 rounded-xl text-xs font-semibold bg-white border" style="border-color: var(--border);">Batal</button>
+                <button type="button" onclick="window.saveEditStory()" class="py-2.5 rounded-xl text-xs font-semibold btn-primary">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL EDIT TAMU ==================== -->
+    <div id="guest-edit-modal" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-[2px] items-center justify-center p-5">
+        <div class="glass-strong w-full max-w-xs rounded-3xl p-5 space-y-3.5 shadow-xl animate-fadeUp">
+            <div>
+                <h3 class="font-serif text-lg font-bold">Edit Nama Tamu</h3>
+                <p class="text-[11px] mt-0.5" style="color: var(--muted);">Ubah nama, pihak, atau grup tamu.</p>
+            </div>
+            <div class="space-y-2.5">
+                <input id="edit-guest-name" type="text" placeholder="Nama tamu" class="field !text-sm !py-2">
+                <div class="grid grid-cols-2 gap-2">
+                    <select id="edit-guest-side" class="field !text-sm !py-2">
+                        <option value="Shadam">Shadam</option>
+                        <option value="Mega">Mega</option>
+                    </select>
+                    <input id="edit-guest-group" type="text" list="guest-group-list" placeholder="Grup" class="field !text-sm !py-2">
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="window.closeEditGuestModal()" class="py-2.5 rounded-xl text-xs font-semibold bg-white border" style="border-color: var(--border);">Batal</button>
+                <button type="button" onclick="window.saveEditGuest()" class="py-2.5 rounded-xl text-xs font-semibold btn-primary">Simpan</button>
             </div>
         </div>
     </div>
@@ -514,45 +1011,8 @@
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs font-semibold shadow-lg whitespace-nowrap"></div>
 
-    <!-- ==================== BOTTOM NAVIGATION (INLINE SVG) ==================== -->
-    <nav class="fixed bottom-0 inset-x-0 z-30 glass-strong border-t" style="border-color: var(--border);">
-        <div class="max-w-md mx-auto grid grid-cols-4 py-2 px-1">
-            <button id="nav-dashboard" type="button" onclick="window.setTab('dashboard')" class="flex flex-col items-center gap-0.5 py-1 transition" style="color: var(--primary);">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <rect x="3" y="3" width="8" height="8" rx="2"/>
-                    <rect x="13" y="3" width="8" height="8" rx="2"/>
-                    <rect x="3" y="13" width="8" height="8" rx="2"/>
-                    <rect x="13" y="13" width="8" height="8" rx="2"/>
-                </svg>
-                <span class="text-[10px] font-semibold">Dashboard</span>
-            </button>
-            <button id="nav-planner" type="button" onclick="window.setTab('planner')" class="flex flex-col items-center gap-0.5 py-1 transition" style="color: var(--muted);">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="m3 17 2 2 4-4"/>
-                    <path d="m3 7 2 2 4-4"/>
-                    <path d="M13 6h8"/>
-                    <path d="M13 12h8"/>
-                    <path d="M13 18h8"/>
-                </svg>
-                <span class="text-[10px] font-medium">Planner</span>
-            </button>
-            <button id="nav-stories" type="button" onclick="window.setTab('stories')" class="flex flex-col items-center gap-0.5 py-1 transition" style="color: var(--muted);">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                    <path d="M12 13s-3-1.9-3-4a1.7 1.7 0 0 1 3-1.1A1.7 1.7 0 0 1 15 9c0 2.1-3 4-3 4z"/>
-                </svg>
-                <span class="text-[10px] font-medium">Cerita Kita</span>
-            </button>
-            <button id="nav-gallery" type="button" onclick="window.setTab('gallery')" class="flex flex-col items-center gap-0.5 py-1 transition" style="color: var(--muted);">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="3"/>
-                    <circle cx="8.5" cy="8.5" r="1.5"/>
-                    <path d="m21 15-5-5L5 21"/>
-                </svg>
-                <span class="text-[10px] font-medium">Galeri</span>
-            </button>
-        </div>
+    <nav class="app-nav fixed bottom-0 inset-x-0 z-30" style="padding-bottom:env(safe-area-inset-bottom);">
+        <div class="max-w-md mx-auto grid grid-cols-5 py-2"><button id="nav-dashboard" type="button" onclick="window.setTab('dashboard')" class="nav-btn"><i class="ph-duotone ph-house"></i><span>Beranda</span></button><button id="nav-planner" type="button" onclick="window.setTab('planner')" class="nav-btn"><i class="ph-duotone ph-wallet"></i><span>Anggaran</span></button><button id="nav-guests" type="button" onclick="window.setTab('guests')" class="nav-btn"><i class="ph-duotone ph-users-three"></i><span>Tamu</span></button><button id="nav-stories" type="button" onclick="window.setTab('stories')" class="nav-btn"><i class="ph-duotone ph-notebook"></i><span>Cerita</span></button><button id="nav-gallery" type="button" onclick="window.setTab('gallery')" class="nav-btn"><i class="ph-duotone ph-images"></i><span>Galeri</span></button></div>
     </nav>
 
     <!-- ==================== SCRIPT UI UTAMA (NON-MODULE) ==================== -->
@@ -570,6 +1030,11 @@
                 dashSubTab: 'dana',
                 storyFilter: 'all',
                 welcomePhoto: '',
+                dates: {
+                    lamaran: '',
+                    akad: '',
+                    showCountdown: true
+                },
                 savings: {
                     lamaran: { collected: 0, target: 13050000 },
                     akad: { collected: 0, target: 9100000 }
@@ -642,9 +1107,16 @@
                     ]
                 },
                 stories: [
-                    { id: 'st-1', author: 'Shadam', title: 'Bismillah', body: 'Pelan-pelan kita siapin semuanya bareng ya, Mega. Semoga dilancarkan sampai hari H.', time: 'Hari ini' },
-                    { id: 'st-2', author: 'Mega', title: 'Aamiin', body: 'Semangat terus Shadam! Yang penting kita jalanin bareng dengan tenang dan penuh syukur.', time: 'Hari ini' }
+                    { id: 'st-1', author: 'Shadam', title: 'Bismillah', body: 'Pelan-pelan kita siapin semuanya bareng ya, Mega. Semoga dilancarkan sampai hari H.', time: '26 Des 2026 • 20:00' },
+                    { id: 'st-2', author: 'Mega', title: 'Aamiin', body: 'Semangat terus Shadam! Yang penting kita jalanin bareng dengan tenang dan penuh syukur.', time: '26 Des 2026 • 20:15' }
                 ],
+                guestSide: 'Shadam',
+                dashGuestFilter: 'all',
+                guests: [],
+                storyAvatars: {
+                    Shadam: '',
+                    Mega: ''
+                },
                 photos: []
             };
 
@@ -782,6 +1254,10 @@
                     const img = document.getElementById('welcome-photo-img');
                     const fb = document.getElementById('welcome-photo-fallback');
                     if (!img || !fb) return;
+                    const av = document.getElementById('avatar-img');
+                    av.classList.toggle('hidden', !state.welcomePhoto);
+                    document.getElementById('avatar-fallback').classList.toggle('hidden', Boolean(state.welcomePhoto));
+                    if (state.welcomePhoto) av.src = state.welcomePhoto;
                     if (state.welcomePhoto) {
                         img.src = state.welcomePhoto;
                         img.classList.remove('hidden');
@@ -829,32 +1305,29 @@
             };
 
             window.setTab = function (tab) {
+                if (tab !== state.activeTab) window.scrollTo(0, 0);
                 state.activeTab = tab || 'dashboard';
                 saveLocal();
-                ['dashboard', 'planner', 'stories', 'gallery'].forEach(function (t) {
+                ['dashboard', 'planner', 'guests', 'stories', 'gallery'].forEach(function (t) {
                     const el = document.getElementById('tab-' + t);
                     if (el) el.classList.toggle('hidden', t !== state.activeTab);
                     const nav = document.getElementById('nav-' + t);
-                    if (nav) {
-                        nav.style.color = t === state.activeTab ? 'var(--primary)' : 'var(--muted)';
-                        const lbl = nav.querySelector('span');
-                        if (lbl) lbl.className = t === state.activeTab ? 'text-[10px] font-semibold' : 'text-[10px] font-medium';
-                    }
+                    if (nav) nav.classList.toggle('on', t === state.activeTab);
                 });
             };
 
             window.setPlan = function (plan) {
-                state.activePlan = plan;
+                state.activePlan = state.dashPlan = plan;
                 saveLocal();
-                renderPlanner();
+                safeRenderAll();
             };
 
             const DONUT_COLORS = ['#b56643', '#7c9a6e', '#58788a', '#d8a4b2', '#b9935a', '#8c72a3', '#6b9d8c', '#c97c6b'];
 
             window.setDashPlan = function (plan) {
-                state.dashPlan = plan;
+                state.dashPlan = state.activePlan = plan;
                 saveLocal();
-                renderDashboard();
+                safeRenderAll();
             };
 
             window.setDashSubTab = function (sub) {
@@ -863,251 +1336,528 @@
                 renderDashboard();
             };
 
-            window.openTargetModal = function () {
-                const p = state.dashPlan || 'lamaran';
-                const sav = (state.savings && state.savings[p]) || { collected: 0, target: 0 };
-                document.getElementById('target-modal-title').textContent = 'Atur Target • ' + (p === 'lamaran' ? 'Lamaran' : 'Akad');
-                document.getElementById('input-dana-collected').value = formatDigits(sav.collected || 0);
-                document.getElementById('input-dana-target').value = formatDigits(sav.target || 0);
-                const m = document.getElementById('target-modal');
+            const openCats = new Set();
+            window.toggleCat = function (key, isOpen) { if (isOpen) openCats.add(key); else openCats.delete(key); };
+
+            function catMeta(name) {
+                const n = String(name || '').toLowerCase();
+                const map = [
+                    ['ibadah', 'ph-duotone ph-moon-stars', '#e6f2ec', '#2f6b52'],
+                    ['pakaian', 'ph-duotone ph-t-shirt', '#ece8f8', '#5c46a1'],
+                    ['busana', 'ph-duotone ph-t-shirt', '#ece8f8', '#5c46a1'],
+                    ['mandi', 'ph-duotone ph-bathtub', '#e3f1f8', '#2a6f91'],
+                    ['kosmetik', 'ph-duotone ph-sparkle', '#fce8ef', '#b0416a'],
+                    ['sepatu', 'ph-duotone ph-sneaker', '#f7ece2', '#8f5932'],
+                    ['tas', 'ph-duotone ph-handbag', '#f5ebe4', '#7a4f38'],
+                    ['makanan', 'ph-duotone ph-bowl-food', '#fff0e0', '#b8621b'],
+                    ['tempat', 'ph-duotone ph-house-line', '#e6eef7', '#2e5887'],
+                    ['dekor', 'ph-duotone ph-flower-lotus', '#f8e7f2', '#9e3e7b'],
+                    ['perhiasan', 'ph-duotone ph-diamond', '#e4f3f2', '#267872'],
+                    ['emas', 'ph-duotone ph-coins', '#fcf2d9', '#9c7118'],
+                    ['uang', 'ph-duotone ph-money', '#e5f5e8', '#2f7a44'],
+                    ['properti', 'ph-duotone ph-buildings', '#ebeef5', '#3e4f73'],
+                    ['administrasi', 'ph-duotone ph-file-text', '#eef0f4', '#475569'],
+                    ['tenda', 'ph-duotone ph-tent', '#f3ecde', '#7c622b'],
+                    ['mua', 'ph-duotone ph-magic-wand', '#fce8f0', '#b33f73'],
+                    ['mahar', 'ph-duotone ph-crown', '#fcf0d6', '#9e6d16'],
+                    ['cincin', 'ph-duotone ph-diamond', '#e5f4f6', '#21717d']
+                ];
+                const hit = map.find(function (m) { return n.indexOf(m[0]) >= 0; });
+                return hit
+                    ? { cls: hit[1], bg: hit[2], fg: hit[3] }
+                    : { cls: 'ph-duotone ph-gift', bg: 'var(--soft)', fg: 'var(--primary-dark)' };
+            }
+            function renderCatBadge(name) {
+                const m = catMeta(name);
+                return '<span class="cat-ico" style="background:' + m.bg + '; color:' + m.fg + ';"><i class="' + m.cls + '"></i></span>';
+            }
+            function iconFor(name) {
+                return catMeta(name).cls;
+            }
+            function sums(items) {
+                return items.reduce(function (s, i) { s.budget += Number(i.budget || 0); s.actual += Number(i.actual || 0); if (i.done) s.done += 1; return s; }, { budget: 0, actual: 0, done: 0 });
+            }
+            function pct(a, b) { return b > 0 ? Math.round((a / b) * 100) : 0; }
+            function setText(id, v) { document.getElementById(id).textContent = v; }
+            function setSeg(prefix, plan) {
+                ['lamaran', 'akad'].forEach(function (p) { document.getElementById(prefix + p).classList.toggle('on', p === plan); });
+            }
+
+            let countdownTimer = null;
+            let draftShowCountdown = true;
+
+            function formatIndoDate(dtStr) {
+                if (!dtStr) return 'Tanggal belum diatur';
+                const d = new Date(dtStr);
+                if (isNaN(d.getTime())) return 'Tanggal belum diatur';
+                return d.toLocaleDateString('id-ID', {
+                    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+                });
+            }
+
+            function renderCountdown() {
+                const planKey = state.dashPlan || 'lamaran';
+                const dates = state.dates || { lamaran: '', akad: '', showCountdown: true };
+                const show = dates.showCountdown !== false;
+                const rawDate = dates[planKey] || '';
+
+                setText('cd-label', 'Menuju Hari ' + (planKey === 'lamaran' ? 'Lamaran' : 'Akad'));
+                setText('cd-date-text', rawDate ? formatIndoDate(rawDate) : 'Tanggal belum diatur');
+
+                const grid = document.getElementById('cd-grid');
+                const empty = document.getElementById('cd-empty');
+                const emptyText = document.getElementById('cd-empty-text');
+                const emptyBtn = document.getElementById('cd-empty-btn');
+
+                if (countdownTimer) {
+                    clearInterval(countdownTimer);
+                    countdownTimer = null;
+                }
+
+                if (!show) {
+                    grid.classList.add('hidden');
+                    empty.classList.remove('hidden');
+                    emptyText.textContent = 'Hitung mundur sedang disembunyikan.';
+                    emptyBtn.textContent = 'Tampilkan';
+                    return;
+                }
+
+                if (!rawDate) {
+                    grid.classList.add('hidden');
+                    empty.classList.remove('hidden');
+                    emptyText.textContent = 'Pilih tanggal hari H untuk mulai hitung mundur.';
+                    emptyBtn.textContent = 'Atur';
+                    return;
+                }
+
+                const targetTime = new Date(rawDate).getTime();
+                if (isNaN(targetTime)) {
+                    grid.classList.add('hidden');
+                    empty.classList.remove('hidden');
+                    emptyText.textContent = 'Format tanggal belum valid.';
+                    emptyBtn.textContent = 'Atur';
+                    return;
+                }
+
+                function tick() {
+                    const diff = targetTime - Date.now();
+                    if (diff <= 0) {
+                        grid.classList.add('hidden');
+                        empty.classList.remove('hidden');
+                        emptyText.textContent = 'Alhamdulillah, Hari H telah tiba! Barakallahu fiikum.';
+                        emptyBtn.textContent = 'Ubah';
+                        if (countdownTimer) {
+                            clearInterval(countdownTimer);
+                            countdownTimer = null;
+                        }
+                        return;
+                    }
+                    empty.classList.add('hidden');
+                    grid.classList.remove('hidden');
+                    const totalSec = Math.floor(diff / 1000);
+                    const days = Math.floor(totalSec / 86400);
+                    const hours = Math.floor((totalSec % 86400) / 3600);
+                    const mins = Math.floor((totalSec % 3600) / 60);
+                    const secs = totalSec % 60;
+                    setText('cd-days', String(days));
+                    setText('cd-hours', String(hours).padStart(2, '0'));
+                    setText('cd-mins', String(mins).padStart(2, '0'));
+                    setText('cd-secs', String(secs).padStart(2, '0'));
+                }
+
+                tick();
+                countdownTimer = setInterval(tick, 1000);
+            }
+
+            window.openDateModal = function () {
+                const dates = state.dates || { lamaran: '', akad: '', showCountdown: true };
+                draftShowCountdown = dates.showCountdown !== false;
+                document.getElementById('toggle-cd-btn').classList.toggle('on', draftShowCountdown);
+                document.getElementById('input-date-lamaran').value = dates.lamaran || '';
+                document.getElementById('input-date-akad').value = dates.akad || '';
+                const m = document.getElementById('date-modal');
                 m.classList.remove('hidden');
                 m.classList.add('flex');
             };
 
-            window.closeTargetModal = function () {
-                const m = document.getElementById('target-modal');
+            window.closeDateModal = function () {
+                const m = document.getElementById('date-modal');
                 m.classList.add('hidden');
                 m.classList.remove('flex');
             };
 
-            window.saveTargetModal = function () {
-                const p = state.dashPlan || 'lamaran';
-                if (!state.savings) {
-                    state.savings = { lamaran: { collected: 0, target: 0 }, akad: { collected: 0, target: 0 } };
-                }
-                const col = parseRp(document.getElementById('input-dana-collected').value);
-                const tgt = parseRp(document.getElementById('input-dana-target').value);
-                state.savings[p] = { collected: col, target: tgt };
-                commitChange();
-                window.closeTargetModal();
-                showToast('Target dana disimpan');
+            window.toggleCountdownDraft = function () {
+                draftShowCountdown = !draftShowCountdown;
+                document.getElementById('toggle-cd-btn').classList.toggle('on', draftShowCountdown);
             };
 
-            function renderDonutSvg(segments, centerPct) {
-                const size = 92;
-                const stroke = 11;
-                const r = (size - stroke) / 2;
-                const circ = 2 * Math.PI * r;
-                const total = segments.reduce(function (s, seg) { return s + seg.value; }, 0);
-                let circles = '';
+            window.saveDateModal = function () {
+                state.dates = {
+                    lamaran: document.getElementById('input-date-lamaran').value || '',
+                    akad: document.getElementById('input-date-akad').value || '',
+                    showCountdown: draftShowCountdown
+                };
+                commitChange();
+                window.closeDateModal();
+                showToast('Pengaturan hari H disimpan');
+            };
 
-                if (total <= 0) {
-                    circles = '<circle cx="46" cy="46" r="' + r + '" fill="none" stroke="#e5dfd7" stroke-width="' + stroke + '"/>';
-                } else {
-                    let offset = 0;
-                    segments.forEach(function (seg, idx) {
-                        if (seg.value <= 0) return;
-                        const len = (seg.value / total) * circ;
-                        const gap = segments.length > 1 ? Math.min(2, len * 0.15) : 0;
-                        circles += '<circle cx="46" cy="46" r="' + r + '" fill="none" stroke="' + DONUT_COLORS[idx % DONUT_COLORS.length] + '" stroke-width="' + stroke + '" stroke-dasharray="' + Math.max(0, len - gap).toFixed(2) + ' ' + circ.toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 46 46)"/>';
-                        offset += len;
-                    });
-                }
+            function progressStatusColor(pVal) {
+                if (pVal < 50) return '#d97b7b';   // merah soft (<50%)
+                if (pVal < 80) return '#e3b85f';   // kuning soft (50% - 79%)
+                return '#6ca886';                  // hijau soft (80%+)
+            }
 
-                return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '">' +
-                    circles +
-                    '<text x="46" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#8b5a3c">' + centerPct + '%</text>' +
+            function renderHeroDonut(pVal) {
+                const wrap = document.getElementById('hero-donut-wrap');
+                if (!wrap) return;
+                const clamped = Math.max(0, Math.min(100, pVal));
+                const ringColor = progressStatusColor(pVal);
+                const r = 35;
+                const c = 2 * Math.PI * r;
+                const offset = c - (clamped / 100) * c;
+                wrap.innerHTML =
+                    '<svg viewBox="0 0 88 88" class="w-full h-full">' +
+                    '<circle cx="44" cy="44" r="' + r + '" fill="none" stroke="rgba(0,0,0,0.07)" stroke-width="9"></circle>' +
+                    '<circle cx="44" cy="44" r="' + r + '" fill="none" stroke="' + ringColor + '" stroke-width="9" stroke-linecap="round" ' +
+                    'stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + offset.toFixed(2) + '" transform="rotate(-90 44 44)"></circle>' +
+                    '<text x="44" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="var(--text)">' + Math.round(pVal) + '%</text>' +
+                    '<text x="44" y="55" text-anchor="middle" font-size="9" font-weight="600" fill="var(--muted)">dibayar</text>' +
                     '</svg>';
             }
 
-            function renderDashboard() {
-                const planKey = state.dashPlan || 'lamaran';
-                const subTab = state.dashSubTab || 'dana';
-                const cats = (state.plans && state.plans[planKey]) || [];
+            let guestSearchTerm = '';
+            const openGuestGroups = new Set();
+            let editingGuestId = null;
 
-                const bLam = document.getElementById('dash-plan-lamaran');
-                const bAka = document.getElementById('dash-plan-akad');
-                if (planKey === 'lamaran') {
-                    bLam.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-white shadow-sm';
-                    bLam.style.color = 'var(--text)';
-                    bAka.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold transition';
-                    bAka.style.color = 'var(--muted)';
-                } else {
-                    bAka.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-white shadow-sm';
-                    bAka.style.color = 'var(--text)';
-                    bLam.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold transition';
-                    bLam.style.color = 'var(--muted)';
-                }
-
-                const totals = calcTotals(planKey);
-                const diff = totals.budget - totals.actual;
-                const realPct = totals.budget > 0 ? Math.min(999, Math.round((totals.actual / totals.budget) * 100)) : 0;
-
-                const segMap = new Map();
-                cats.forEach(function (c) {
-                    const key = planKey === 'lamaran' ? c.group + ' — ' + c.name : c.name;
-                    const cBud = c.items.reduce(function (s, i) { return s + Number(i.budget || 0); }, 0);
-                    const cAct = c.items.reduce(function (s, i) { return s + Number(i.actual || 0); }, 0);
-                    segMap.set(key, { label: key, budget: cBud, actual: cAct, value: Math.max(cBud, cAct) });
-                });
-                const segments = Array.from(segMap.values()).filter(function (s) { return s.value > 0; });
-
-                document.getElementById('dash-donut-wrap').innerHTML = renderDonutSvg(segments, realPct);
-                document.getElementById('dash-actual-short').textContent = formatShortRp(totals.actual);
-                document.getElementById('dash-budget-full').textContent = 'realisasi dari ' + formatRp(totals.budget);
-                document.getElementById('dash-est-short').textContent = 'Est. ' + formatShortRp(totals.budget);
-                document.getElementById('dash-sisa-short').textContent = (diff < 0 ? 'Over ' : 'Sisa ') + formatShortRp(Math.abs(diff));
-                document.getElementById('dash-sisa-dot').style.backgroundColor = diff < 0 ? '#e11d48' : '#2f7d57';
-
-                document.getElementById('dash-sub-dana').textContent = planKey === 'lamaran' ? 'Dana Lamaran' : 'Dana Nikah';
-                ['budgeting', 'pengeluaran', 'dana'].forEach(function (t) {
-                    const btn = document.getElementById('dash-sub-' + t);
-                    const panel = document.getElementById('dash-panel-' + t);
-                    const active = t === subTab;
-                    btn.className = 'py-2 rounded-xl text-[11px] font-semibold transition truncate ' + (active ? 'bg-white shadow-sm' : '');
-                    btn.style.color = active ? 'var(--text)' : 'var(--muted)';
-                    panel.classList.toggle('hidden', !active);
-                });
-
-                document.getElementById('dash-panel-budgeting').innerHTML = Array.from(segMap.values()).map(function (s, idx) {
-                    const p = s.budget > 0 ? Math.min(100, Math.round((s.actual / s.budget) * 100)) : 0;
-                    const color = DONUT_COLORS[idx % DONUT_COLORS.length];
-                    return '<div class="glass rounded-2xl p-3 shadow-sm space-y-1.5 tabular-nums">' +
-                        '<div class="flex items-center justify-between gap-2 text-xs">' +
-                            '<span class="font-semibold truncate inline-flex items-center gap-1.5">' +
-                                '<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:' + color + ';"></span>' +
-                                escapeHtml(s.label) +
-                            '</span>' +
-                            '<span class="font-bold shrink-0">' + formatShortRp(s.budget) + '</span>' +
-                        '</div>' +
-                        '<div class="w-full h-1.5 rounded-full bg-black/10 overflow-hidden">' +
-                            '<div class="h-full rounded-full" style="width:' + p + '%; background-color:' + color + ';"></div>' +
-                        '</div>' +
-                        '<div class="flex items-center justify-between text-[10px]" style="color: var(--muted);">' +
-                            '<span>Actual ' + formatRp(s.actual) + '</span>' +
-                            '<span>' + p + '%</span>' +
-                        '</div>' +
-                    '</div>';
-                }).join('') || '<div class="glass rounded-2xl p-6 text-center text-xs" style="color: var(--muted);">Belum ada anggaran.</div>';
-
-                const expenses = [];
-                cats.forEach(function (c) {
-                    c.items.forEach(function (it) {
-                        if (Number(it.actual || 0) > 0) {
-                            expenses.push({ cat: c.name, name: it.name, actual: Number(it.actual || 0), budget: Number(it.budget || 0) });
-                        }
-                    });
-                });
-                document.getElementById('dash-panel-pengeluaran').innerHTML = expenses.map(function (ex) {
-                    return '<div class="glass rounded-2xl p-3 shadow-sm flex items-center justify-between gap-2 tabular-nums">' +
-                        '<div class="min-w-0">' +
-                            '<p class="text-xs font-bold truncate">' + escapeHtml(ex.name) + '</p>' +
-                            '<p class="text-[10px] truncate" style="color: var(--muted);">' + escapeHtml(ex.cat) + ' • Est. ' + formatRp(ex.budget) + '</p>' +
-                        '</div>' +
-                        '<span class="text-xs font-bold shrink-0" style="color: var(--primary-dark);">' + formatRp(ex.actual) + '</span>' +
-                    '</div>';
-                }).join('') || '<div class="glass rounded-2xl p-6 text-center text-xs" style="color: var(--muted);">Belum ada pengeluaran tercatat di ' + (planKey === 'lamaran' ? 'Lamaran' : 'Akad') + '.</div>';
-
-                if (!state.savings) {
-                    state.savings = { lamaran: { collected: 0, target: 13050000 }, akad: { collected: 0, target: 9100000 } };
-                }
-                const sav = state.savings[planKey] || { collected: 0, target: 0 };
-                const savPct = sav.target > 0 ? Math.min(100, Math.round((sav.collected / sav.target) * 100)) : 0;
-                document.getElementById('dana-card-label').textContent = 'Dana terkumpul • ' + (planKey === 'lamaran' ? 'Lamaran' : 'Akad');
-                document.getElementById('dana-collected-full').textContent = formatRp(sav.collected);
-                document.getElementById('dana-progress-bar').style.width = savPct + '%';
-                document.getElementById('dana-pct-label').textContent = savPct + '% terkumpul';
-                document.getElementById('dana-target-label').textContent = 'Target ' + formatShortRp(sav.target);
-
-                document.getElementById('dash-stories').textContent = (state.stories || []).length + ' catatan';
-                document.getElementById('dash-photos').textContent = (state.photos || []).length + ' foto';
+            function getGuests() {
+                return Array.isArray(state.guests) ? state.guests : [];
             }
 
-            function renderPlanner() {
-                const planKey = state.activePlan || 'lamaran';
-                const btnL = document.getElementById('plan-btn-lamaran');
-                const btnA = document.getElementById('plan-btn-akad');
-                if (planKey === 'lamaran') {
-                    btnL.className = 'py-2.5 rounded-xl text-xs font-bold btn-primary transition';
-                    btnL.style.color = '#fff';
-                    btnA.className = 'py-2.5 rounded-xl text-xs font-bold transition';
-                    btnA.style.color = 'var(--muted)';
-                } else {
-                    btnA.className = 'py-2.5 rounded-xl text-xs font-bold btn-primary transition';
-                    btnA.style.color = '#fff';
-                    btnL.className = 'py-2.5 rounded-xl text-xs font-bold transition';
-                    btnL.style.color = 'var(--muted)';
-                }
-                document.getElementById('table-plan-badge').textContent = planKey === 'lamaran' ? 'Lamaran' : 'Akad';
+            function groupGuestsByLabel(list) {
+                const map = {};
+                list.forEach(function (g) {
+                    const grp = (g.group || 'Umum').trim() || 'Umum';
+                    if (!map[grp]) map[grp] = [];
+                    map[grp].push(g);
+                });
+                return Object.keys(map).sort().map(function (grp) {
+                    return { group: grp, items: map[grp], count: map[grp].length };
+                });
+            }
 
-                const cats = (state.plans && state.plans[planKey]) || [];
-                const summaryMap = new Map();
-                cats.forEach(function (c) {
-                    const key = planKey === 'lamaran' ? (c.group || 'Umum') : (c.name || 'Bagian');
-                    const cur = summaryMap.get(key) || { budget: 0, actual: 0 };
-                    c.items.forEach(function (it) {
-                        cur.budget += Number(it.budget || 0);
-                        cur.actual += Number(it.actual || 0);
-                    });
-                    summaryMap.set(key, cur);
+            function renderDashGuests() {
+                const all = getGuests();
+                const shList = all.filter(function (g) { return g.side === 'Shadam'; });
+                const mgList = all.filter(function (g) { return g.side === 'Mega'; });
+
+                setText('dash-guest-total-sub', 'Total ' + all.length + ' orang');
+                setText('dash-guest-shadam', shList.length + ' org');
+                setText('dash-guest-shadam-inv', groupGuestsByLabel(shList).length + ' grup');
+                setText('dash-guest-mega', mgList.length + ' org');
+                setText('dash-guest-mega-inv', groupGuestsByLabel(mgList).length + ' grup');
+
+                const filter = state.dashGuestFilter || 'all';
+                document.querySelectorAll('.dg-filter-btn').forEach(function (btn) {
+                    const active = btn.dataset.dg === filter;
+                    btn.style.backgroundColor = active ? 'var(--primary)' : '#fff';
+                    btn.style.color = active ? '#fff' : 'var(--muted)';
+                    btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
                 });
 
-                document.getElementById('progress-table-body').innerHTML = Array.from(summaryMap.entries()).map(function (entry) {
-                    const label = entry[0];
-                    const v = entry[1];
-                    const sisa = v.budget - v.actual;
-                    return '<tr class="border-b last:border-b-0" style="border-color: var(--border);">' +
-                        '<td class="py-1.5 pr-2 font-medium">' + escapeHtml(label) + '</td>' +
-                        '<td class="py-1.5 px-1 text-right">' + formatRp(v.budget) + '</td>' +
-                        '<td class="py-1.5 px-1 text-right">' + formatRp(v.actual) + '</td>' +
-                        '<td class="py-1.5 pl-1 text-right font-semibold ' + (sisa < 0 ? 'text-rose-600' : 'text-emerald-700') + '">' +
-                        (sisa < 0 ? '-' : '') + formatRp(Math.abs(sisa)) + '</td></tr>';
-                }).join('') || '<tr><td colspan="4" class="py-3 text-center" style="color:var(--muted);">Belum ada bagian.</td></tr>';
+                const filtered = filter === 'all' ? all : all.filter(function (g) { return g.side === filter; });
+                const grouped = groupGuestsByLabel(filtered);
+                const maxCount = grouped.reduce(function (m, gr) { return Math.max(m, gr.count); }, 0);
+                const wrap = document.getElementById('dash-guest-groups');
+                if (!wrap) return;
+                wrap.innerHTML = grouped.map(function (gr) {
+                    const w = maxCount > 0 ? Math.max(8, Math.round((gr.count / maxCount) * 100)) : 0;
+                    return '<div>' +
+                        '<div class="flex items-center justify-between text-xs">' +
+                            '<span class="font-bold truncate">' + escapeHtml(gr.group) + '</span>' +
+                            '<span class="tabular-nums font-bold shrink-0" style="color:var(--primary-dark);">' + gr.count + ' orang</span>' +
+                        '</div>' +
+                        '<div class="bar mt-1"><i style="width:' + w + '%; background:var(--primary);"></i></div>' +
+                    '</div>';
+                }).join('') || '<p class="text-xs text-center py-2" style="color:var(--muted);">Belum ada nama tamu tercatat.</p>';
+            }
 
-                document.getElementById('planner-categories').innerHTML = cats.map(function (cat, cIdx) {
-                    const cBud = cat.items.reduce(function (s, i) { return s + Number(i.budget || 0); }, 0);
-                    const cAct = cat.items.reduce(function (s, i) { return s + Number(i.actual || 0); }, 0);
-                    const itemsHtml = cat.items.map(function (it, iIdx) {
-                        return '<div class="rounded-xl bg-white/85 border p-2.5 space-y-1.5" style="border-color: var(--border);">' +
-                            '<div class="flex items-center gap-2">' +
-                                '<input type="checkbox" ' + (it.done ? 'checked' : '') + ' onchange="window.toggleItem(\'' + planKey + '\',' + cIdx + ',' + iIdx + ')" class="w-4 h-4 accent-[var(--primary)] cursor-pointer">' +
-                                '<input type="text" value="' + escapeHtml(it.name) + '" onchange="window.editItemText(\'' + planKey + '\',' + cIdx + ',' + iIdx + ',this.value)" class="flex-1 text-xs font-medium bg-transparent focus:outline-none ' + (it.done ? 'line-through opacity-50' : '') + '">' +
-                                '<button type="button" onclick="window.deleteItem(\'' + planKey + '\',' + cIdx + ',' + iIdx + ')" class="text-rose-500 hover:bg-rose-50 rounded-lg px-1.5 py-0.5 text-xs" aria-label="Hapus item">✕</button>' +
-                            '</div>' +
-                            '<div class="grid grid-cols-2 gap-1.5">' +
-                                '<label class="text-[10px]" style="color: var(--muted);">Budget (Rp)' +
-                                    '<input type="text" inputmode="numeric" value="' + formatDigits(it.budget || 0) + '" onblur="this.value = window.formatRpDigits(this.value)" onchange="window.editItemNumFormatted(\'' + planKey + '\',' + cIdx + ',' + iIdx + ',\'budget\',this.value)" class="w-full mt-0.5 rounded-lg px-2 py-1.5 text-xs font-semibold bg-white border tabular-nums focus:outline-none" style="border-color: var(--border); color: var(--text);">' +
-                                '</label>' +
-                                '<label class="text-[10px]" style="color: var(--muted);">Actual (Rp)' +
-                                    '<input type="text" inputmode="numeric" value="' + formatDigits(it.actual || 0) + '" onblur="this.value = window.formatRpDigits(this.value)" onchange="window.editItemNumFormatted(\'' + planKey + '\',' + cIdx + ',' + iIdx + ',\'actual\',this.value)" class="w-full mt-0.5 rounded-lg px-2 py-1.5 text-xs font-semibold bg-white border tabular-nums focus:outline-none" style="border-color: var(--border); color: var(--text);">' +
-                                '</label>' +
+            window.setDashGuestFilter = function (f) {
+                state.dashGuestFilter = f;
+                saveLocal();
+                renderDashGuests();
+            };
+
+            window.setGuestSide = function (side) {
+                state.guestSide = side;
+                saveLocal();
+                renderGuests();
+            };
+
+            window.setGuestSearch = function (val) {
+                guestSearchTerm = String(val || '').trim().toLowerCase();
+                renderGuests();
+            };
+
+            window.toggleGuestGroup = function (key, isOpen) {
+                if (isOpen) openGuestGroups.add(key);
+                else openGuestGroups.delete(key);
+            };
+
+            window.addGuest = function () {
+                const side = state.guestSide || 'Shadam';
+                const nameEl = document.getElementById('guest-input-name');
+                const grpEl = document.getElementById('guest-input-group');
+                const name = (nameEl.value || '').trim();
+                const group = (grpEl.value || '').trim() || 'Umum';
+                if (!name) {
+                    showToast('Isi nama tamu dulu ya');
+                    return;
+                }
+                if (!Array.isArray(state.guests)) state.guests = [];
+                state.guests.push({
+                    id: 'g-' + Date.now(),
+                    side: side,
+                    group: group,
+                    name: name
+                });
+                openGuestGroups.add(side + '|' + group);
+                nameEl.value = '';
+                nameEl.focus();
+                commitChange();
+                showToast(name + ' ditambahkan');
+            };
+
+            window.deleteGuest = function (id) {
+                const g = getGuests().find(function (x) { return x.id === id; });
+                if (!g) return;
+                openConfirm('Hapus "' + g.name + '" dari daftar tamu?', function () {
+                    state.guests = getGuests().filter(function (x) { return x.id !== id; });
+                    commitChange();
+                    showToast('Nama dihapus');
+                });
+            };
+
+            window.openEditGuest = function (id) {
+                const g = getGuests().find(function (x) { return x.id === id; });
+                if (!g) return;
+                editingGuestId = id;
+                document.getElementById('edit-guest-name').value = g.name || '';
+                document.getElementById('edit-guest-side').value = g.side || 'Shadam';
+                document.getElementById('edit-guest-group').value = g.group || 'Umum';
+                const m = document.getElementById('guest-edit-modal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            };
+
+            window.closeEditGuestModal = function () {
+                editingGuestId = null;
+                const m = document.getElementById('guest-edit-modal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            };
+
+            window.saveEditGuest = function () {
+                if (!editingGuestId) return;
+                const g = getGuests().find(function (x) { return x.id === editingGuestId; });
+                if (!g) { window.closeEditGuestModal(); return; }
+                const name = (document.getElementById('edit-guest-name').value || '').trim();
+                if (!name) {
+                    showToast('Nama tamu wajib diisi');
+                    return;
+                }
+                g.name = name;
+                g.side = document.getElementById('edit-guest-side').value || 'Shadam';
+                g.group = (document.getElementById('edit-guest-group').value || '').trim() || 'Umum';
+                openGuestGroups.add(g.side + '|' + g.group);
+                window.closeEditGuestModal();
+                commitChange();
+                showToast('Data tamu diperbarui');
+            };
+
+            function renderGuests() {
+                const side = state.guestSide || 'Shadam';
+                ['Shadam', 'Mega'].forEach(function (nm) {
+                    const btn = document.getElementById('guest-side-' + nm);
+                    if (btn) btn.classList.toggle('on', nm === side);
+                });
+                const all = getGuests();
+                const sideAll = all.filter(function (g) { return g.side === side; });
+                const sideGroups = groupGuestsByLabel(sideAll);
+
+                setText('guest-summary-side', side);
+                setText('guest-form-side', side);
+                setText('guest-summary-pax', sideAll.length + ' orang');
+                setText('guest-summary-inv', sideGroups.length + ' grup tercatat');
+                setText('guest-summary-all-pax', all.length + ' org');
+
+                const filtered = guestSearchTerm
+                    ? sideAll.filter(function (g) {
+                        return (g.name || '').toLowerCase().indexOf(guestSearchTerm) >= 0 ||
+                               (g.group || '').toLowerCase().indexOf(guestSearchTerm) >= 0;
+                    })
+                    : sideAll;
+
+                const grouped = groupGuestsByLabel(filtered);
+                setText('guest-list-meta', grouped.length + ' grup • ' + filtered.length + ' nama');
+
+                const wrap = document.getElementById('guest-groups-list');
+                if (!wrap) return;
+                wrap.innerHTML = grouped.map(function (gr) {
+                    const key = side + '|' + gr.group;
+                    const isOpen = openGuestGroups.size === 0 || openGuestGroups.has(key) || Boolean(guestSearchTerm);
+                    const rows = gr.items.map(function (g, idx) {
+                        return '<div class="py-2.5 border-t flex items-center gap-2.5" style="border-color:var(--border);">' +
+                            '<span class="w-6 h-6 rounded-full text-[11px] font-bold flex items-center justify-center shrink-0 tabular-nums" style="background:var(--soft); color:var(--primary-dark);">' + (idx + 1) + '</span>' +
+                            '<p class="text-sm font-bold truncate flex-1 min-w-0">' + escapeHtml(g.name) + '</p>' +
+                            '<div class="flex items-center gap-1 shrink-0">' +
+                                '<button type="button" onclick="window.openEditGuest(\'' + escapeHtml(g.id) + '\')" class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-black/5" style="color:var(--primary-dark);" aria-label="Edit nama"><i class="ph ph-pencil-simple text-base"></i></button>' +
+                                '<button type="button" onclick="window.deleteGuest(\'' + escapeHtml(g.id) + '\')" class="w-8 h-8 rounded-lg flex items-center justify-center text-rose-600 hover:bg-rose-50" aria-label="Hapus nama"><i class="ph ph-trash text-base"></i></button>' +
                             '</div>' +
                         '</div>';
                     }).join('');
 
-                    return '<div class="glass rounded-2xl p-3 shadow-sm space-y-2">' +
-                        '<div class="flex items-start justify-between gap-2">' +
-                            '<div class="min-w-0 flex-1 space-y-0.5">' +
-                                '<input type="text" value="' + escapeHtml(cat.group || '') + '" placeholder="Grup" onchange="window.editCategoryField(\'' + planKey + '\',' + cIdx + ',\'group\',this.value)" class="w-full text-[10px] font-bold uppercase tracking-wider bg-transparent focus:outline-none" style="color: var(--primary);">' +
-                                '<input type="text" value="' + escapeHtml(cat.name || '') + '" placeholder="Nama bagian" onchange="window.editCategoryField(\'' + planKey + '\',' + cIdx + ',\'name\',this.value)" class="w-full text-xs font-bold bg-transparent focus:outline-none">' +
+                    return '<details class="card" ' + (isOpen ? 'open' : '') + ' ontoggle="window.toggleGuestGroup(this.dataset.gkey, this.open)" data-gkey="' + escapeHtml(key) + '">' +
+                        '<summary class="p-3.5 flex items-center gap-3 cursor-pointer list-none">' +
+                            '<span class="cat-ico" style="background:var(--soft); color:var(--primary-dark);"><i class="ph-duotone ph-users"></i></span>' +
+                            '<span class="min-w-0 flex-1">' +
+                                '<span class="block font-extrabold text-sm truncate">' + escapeHtml(gr.group) + '</span>' +
+                                '<span class="block text-xs tabular-nums" style="color:var(--muted);">' + gr.count + ' orang</span>' +
+                            '</span>' +
+                            '<i class="ph ph-caret-down"></i>' +
+                        '</summary>' +
+                        '<div class="px-3.5 pb-2">' + rows + '</div>' +
+                    '</details>';
+                }).join('') || '<div class="card p-6 text-center text-xs" style="color:var(--muted);">Belum ada nama tamu di pihak ' + escapeHtml(side) + '. Ketik nama di atas lalu tekan Enter atau + Tambah.</div>';
+            }
+
+            function renderDashboard() {
+                const planKey = state.dashPlan || 'lamaran';
+                const cats = (state.plans && state.plans[planKey]) || [];
+                const t = calcTotals(planKey);
+                const left = t.budget - t.actual;
+                const paidPct = pct(t.actual, t.budget);
+
+                setSeg('dash-plan-', planKey);
+                renderCountdown();
+
+                setText('hero-plan', planKey);
+                setText('hero-budget', formatRp(t.budget));
+                setText('hero-actual', formatShortRp(t.actual));
+                setText('hero-left-label', left < 0 ? 'Kelebihan' : 'Belum bayar');
+                const leftDot = document.getElementById('hero-left-dot');
+                if (leftDot) leftDot.className = 'w-1.5 h-1.5 rounded-full ' + (left < 0 ? 'bg-rose-500' : 'bg-amber-500');
+                setText('hero-left', formatShortRp(Math.abs(left)));
+                renderHeroDonut(paidPct);
+
+                setText('kpi-checklist', t.done + '/' + t.total + ' selesai');
+                setText('kpi-readiness', cats.length + ' bagian');
+
+                document.getElementById('dash-panel-budgeting').innerHTML = cats.map(function (c) {
+                    const s = sums(c.items);
+                    const cp = pct(s.actual, s.budget);
+                    return '<button type="button" onclick="window.setTab(\'planner\')" class="w-full text-left p-3.5 flex items-center gap-3 hover:bg-black/[0.02] transition" style="border-color:var(--border);">' +
+                        renderCatBadge(c.name) +
+                        '<div class="min-w-0 flex-1">' +
+                            '<div class="flex justify-between gap-2 text-sm"><span class="font-semibold truncate">' + escapeHtml(c.name) + '</span><span class="font-bold shrink-0 tabular-nums">' + formatShortRp(s.budget) + '</span></div>' +
+                            '<div class="bar mt-1.5"><i style="width:' + Math.min(100, cp) + '%; background:' + progressStatusColor(cp) + ';"></i></div>' +
+                            '<div class="flex justify-between gap-2 text-[11px] mt-1" style="color:var(--muted);"><span>' + escapeHtml(c.group || '') + ' • ' + c.items.length + ' item</span><span class="font-semibold tabular-nums">' + cp + '% dibayar</span></div>' +
+                        '</div></button>';
+                }).join('') || '<p class="p-5 text-sm text-center" style="color:var(--muted);">Belum ada bagian. Tekan Atur semua untuk menambah.</p>';
+
+                setText('dash-stories', (state.stories || []).length + ' cerita');
+                setText('dash-photos', (state.photos || []).length + ' foto');
+                renderDashGuests();
+            }
+
+            let pendingConfirmAction = null;
+            function openConfirm(message, onYes) {
+                pendingConfirmAction = onYes;
+                document.getElementById('confirm-modal-text').textContent = message;
+                const m = document.getElementById('confirm-modal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+            window.closeConfirmModal = function () {
+                pendingConfirmAction = null;
+                const m = document.getElementById('confirm-modal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            };
+            window.acceptConfirmModal = function () {
+                const fn = pendingConfirmAction;
+                window.closeConfirmModal();
+                if (typeof fn === 'function') fn();
+            };
+
+            window.matchTarget = function () {
+                const p = state.dashPlan || 'lamaran';
+                const total = calcTotals(p).budget;
+                openConfirm('Ubah target tabungan ' + p + ' jadi ' + formatRp(total) + '?', function () {
+                    state.savings[p].target = total;
+                    commitChange();
+                    showToast('Target disimpan');
+                });
+            };
+
+            function renderPlanner() {
+                const planKey = state.activePlan || 'lamaran';
+                const cats = (state.plans && state.plans[planKey]) || [];
+                const focusKey = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.key : null;
+                const all = calcTotals(planKey);
+                setSeg('plan-btn-', planKey);
+                setText('planner-summary', all.done + ' dari ' + all.total + ' item sudah dicentang. Tekan bagian untuk melihat isinya.');
+
+                let lastGroup = null;
+                document.getElementById('planner-categories').innerHTML = cats.map(function (cat, cIdx) {
+                    const s = sums(cat.items);
+                    const key = planKey + '|' + cat.group + '|' + cat.name;
+                    const args = "'" + planKey + "'," + cIdx;
+                    const items = cat.items.map(function (it, iIdx) {
+                        const a = args + ',' + iIdx;
+                        function money(field, label) {
+                            return '<label class="text-xs min-w-0" style="color:var(--muted);">' + label +
+                                '<input type="text" inputmode="numeric" data-key="' + planKey + cIdx + '-' + iIdx + field + '" value="' + formatDigits(it[field] || 0) + '" onchange="window.editItemNumFormatted(' + a + ',\'' + field + '\',this.value)" class="field mt-1 font-semibold tabular-nums"></label>';
+                        }
+                        return '<div class="py-3 border-t" style="border-color:var(--border);">' +
+                            '<div class="flex items-center gap-2">' +
+                                '<input type="checkbox" aria-label="Sudah dibeli" ' + (it.done ? 'checked' : '') + ' onchange="window.toggleItem(' + a + ')" class="w-6 h-6 shrink-0" style="accent-color:var(--primary);">' +
+                                '<input type="text" aria-label="Nama item" data-key="' + planKey + cIdx + '-' + iIdx + 'name" value="' + escapeHtml(it.name) + '" onchange="window.editItemText(' + a + ',this.value)" class="flex-1 min-w-0 bg-transparent font-semibold text-base ' + (it.done ? 'line-through opacity-50' : '') + '">' +
+                                '<button type="button" onclick="window.deleteItem(' + a + ')" class="w-9 h-9 shrink-0 text-rose-600" aria-label="Hapus item"><i class="ph ph-trash text-lg"></i></button>' +
                             '</div>' +
-                            '<div class="flex items-start gap-2 shrink-0">' +
-                                '<div class="text-right text-[10px] tabular-nums">' +
-                                    '<div class="font-bold">' + formatRp(cBud) + '</div>' +
-                                    '<div style="color: var(--muted);">Actual ' + formatRp(cAct) + '</div>' +
-                                '</div>' +
-                                '<button type="button" onclick="window.deleteCategory(\'' + planKey + '\',' + cIdx + ')" class="px-2 py-1 rounded-lg text-[10px] font-semibold text-rose-600 bg-rose-50 border border-rose-200 transition active:scale-95">Hapus</button>' +
+                            '<div class="grid grid-cols-2 gap-2 mt-2">' + money('budget', 'Perkiraan harga') + money('actual', 'Sudah dibayar') + '</div>' +
+                        '</div>';
+                    }).join('');
+
+                    const heading = cat.group !== lastGroup ? '<h2 class="font-bold pt-2">' + escapeHtml(cat.group || 'Umum') + '</h2>' : '';
+                    lastGroup = cat.group;
+                    return heading + '<details class="card" ' + (openCats.has(key) ? 'open' : '') + ' ontoggle="window.toggleCat(this.dataset.cat,this.open)" data-cat="' + escapeHtml(key) + '">' +
+                        '<summary class="p-3 flex items-center gap-3 cursor-pointer list-none">' +
+                            renderCatBadge(cat.name) +
+                            '<span class="min-w-0 flex-1"><span class="block font-semibold truncate">' + escapeHtml(cat.name) + '</span>' +
+                            '<span class="block text-xs" style="color:var(--muted);">' + cat.items.length + ' item, ' + pct(s.actual, s.budget) + '% dibayar</span></span>' +
+                            '<span class="font-bold text-sm tabular-nums shrink-0">' + formatShortRp(s.budget) + '</span><i class="ph ph-caret-down"></i>' +
+                        '</summary>' +
+                        '<div class="px-3 pb-3">' + items +
+                            '<button type="button" onclick="window.addItem(' + args + ')" class="w-full py-3 rounded-xl text-sm font-semibold" style="background:var(--soft);color:var(--primary-dark);">+ Tambah item</button>' +
+                            '<div class="grid grid-cols-2 gap-2 mt-3">' +
+                                '<label class="text-xs" style="color:var(--muted);">Nama bagian<input type="text" value="' + escapeHtml(cat.name || '') + '" onchange="window.editCategoryField(' + args + ',\'name\',this.value)" class="field mt-1"></label>' +
+                                '<label class="text-xs" style="color:var(--muted);">Grup<input type="text" value="' + escapeHtml(cat.group || '') + '" onchange="window.editCategoryField(' + args + ',\'group\',this.value)" class="field mt-1"></label>' +
                             '</div>' +
-                        '</div>' +
-                        '<div class="space-y-1.5">' + itemsHtml + '</div>' +
-                        '<button type="button" onclick="window.addItem(\'' + planKey + '\',' + cIdx + ')" class="w-full py-2 rounded-xl text-xs font-semibold border border-dashed transition active:scale-[0.99]" style="border-color: var(--primary); color: var(--primary);">+ Tambah Item</button>' +
-                    '</div>';
-                }).join('');
+                            '<button type="button" onclick="window.deleteCategory(' + args + ')" class="w-full py-2 mt-2 text-sm font-semibold text-rose-700">Hapus bagian ini</button>' +
+                        '</div></details>';
+                }).join('') || '<p class="card p-5 text-sm text-center">Belum ada bagian. Tambahkan yang pertama di bawah.</p>';
+
+                if (focusKey) {
+                    const el = document.querySelector('[data-key="' + focusKey + '"]');
+                    if (el) el.focus({ preventScroll: true });
+                }
             }
 
             window.editCategoryField = function (p, c, field, val) {
                 const cleaned = String(val || '').trim();
                 state.plans[p][c][field] = cleaned || (field === 'group' ? 'Umum' : 'Bagian');
+                openCats.add(p + '|' + state.plans[p][c].group + '|' + state.plans[p][c].name);
                 commitChange();
                 showToast('Bagian diperbarui');
             };
@@ -1116,10 +1866,11 @@
                 const cat = state.plans[p][c];
                 if (!cat) return;
                 const label = (cat.group ? cat.group + ' — ' : '') + (cat.name || 'Bagian');
-                if (!window.confirm('Hapus bagian "' + label + '" beserta isinya?')) return;
-                state.plans[p].splice(c, 1);
-                commitChange();
-                showToast('Bagian dihapus');
+                openConfirm('Hapus bagian "' + label + '" beserta isinya?', function () {
+                    state.plans[p].splice(c, 1);
+                    commitChange();
+                    showToast('Bagian dihapus');
+                });
             };
 
             window.addCategory = function () {
@@ -1133,6 +1884,7 @@
                     return;
                 }
                 state.plans[p].push({ group: group, name: name, items: [] });
+                openCats.add(p + '|' + group + '|' + name);
                 gInput.value = '';
                 nInput.value = '';
                 commitChange();
@@ -1145,11 +1897,11 @@
             };
             window.editItemText = function (p, c, i, val) {
                 state.plans[p][c].items[i].name = String(val || '').trim() || '-';
-                commitChange();
+                setTimeout(commitChange, 0);
             };
             window.editItemNumFormatted = function (p, c, i, field, val) {
                 state.plans[p][c].items[i][field] = parseRp(val);
-                commitChange();
+                setTimeout(commitChange, 0);
             };
             window.addItem = function (p, c) {
                 state.plans[p][c].items.push({ name: 'Item baru', budget: 0, actual: 0, done: false });
@@ -1157,14 +1909,73 @@
                 showToast('Item ditambahkan');
             };
             window.deleteItem = function (p, c, i) {
-                state.plans[p][c].items.splice(i, 1);
-                commitChange();
+                openConfirm('Hapus item ini?', function () {
+                    state.plans[p][c].items.splice(i, 1);
+                    commitChange();
+                });
             };
 
             window.setStoryFilter = function (f) {
                 state.storyFilter = f;
                 renderStories();
             };
+            function formatNowStoryTime() {
+                const now = new Date();
+                const dPart = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+                const hPart = String(now.getHours()).padStart(2, '0');
+                const mPart = String(now.getMinutes()).padStart(2, '0');
+                return dPart + ' • ' + hPart + ':' + mPart;
+            }
+
+            function normalizeStoryTime(story) {
+                if (!story) return '';
+                if (story.time === 'Hari ini') {
+                    if (story.id === 'st-1') return '26 Des 2026 • 20:00';
+                    if (story.id === 'st-2') return '26 Des 2026 • 20:15';
+                    return 'Template awal';
+                }
+                return story.time || '';
+            }
+
+            let editingStoryId = null;
+            window.openEditStory = function (id) {
+                const st = (state.stories || []).find(function (x) { return x.id === id; });
+                if (!st) return;
+                editingStoryId = id;
+                document.getElementById('edit-story-author').value = st.author || 'Shadam';
+                document.getElementById('edit-story-title').value = st.title || '';
+                document.getElementById('edit-story-body').value = st.body || '';
+                document.getElementById('edit-story-time').value = normalizeStoryTime(st);
+                const m = document.getElementById('story-edit-modal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            };
+
+            window.closeEditStoryModal = function () {
+                editingStoryId = null;
+                const m = document.getElementById('story-edit-modal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            };
+
+            window.saveEditStory = function () {
+                if (!editingStoryId) return;
+                const st = (state.stories || []).find(function (x) { return x.id === editingStoryId; });
+                if (!st) { window.closeEditStoryModal(); return; }
+                const body = (document.getElementById('edit-story-body').value || '').trim();
+                if (!body) {
+                    showToast('Isi catatan tidak boleh kosong');
+                    return;
+                }
+                st.author = document.getElementById('edit-story-author').value || 'Shadam';
+                st.title = (document.getElementById('edit-story-title').value || '').trim() || 'Catatan';
+                st.body = body;
+                st.time = (document.getElementById('edit-story-time').value || '').trim() || formatNowStoryTime();
+                window.closeEditStoryModal();
+                commitChange();
+                showToast('Catatan diperbarui');
+            };
+
             window.addStory = function () {
                 const author = document.getElementById('story-author').value;
                 const title = document.getElementById('story-title').value.trim() || 'Catatan';
@@ -1178,7 +1989,7 @@
                     author: author,
                     title: title,
                     body: body,
-                    time: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+                    time: formatNowStoryTime()
                 });
                 document.getElementById('story-title').value = '';
                 document.getElementById('story-body').value = '';
@@ -1186,11 +1997,77 @@
                 showToast('Cerita tersimpan');
             };
             window.deleteStory = function (id) {
-                state.stories = state.stories.filter(function (s) { return s.id !== id; });
-                commitChange();
+                openConfirm('Hapus cerita ini?', function () {
+                    state.stories = state.stories.filter(function (s) { return s.id !== id; });
+                    commitChange();
+                });
             };
 
+            function getStoryAvatar(author) {
+                const avs = state.storyAvatars || {};
+                return avs[author] || '';
+            }
+
+            window.handleStoryAvatarUpload = function (e, author) {
+                const file = e.target && e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function () {
+                    const img = new Image();
+                    img.onload = function () {
+                        const size = 240;
+                        const canvas = document.createElement('canvas');
+                        canvas.width = size;
+                        canvas.height = size;
+                        const ctx = canvas.getContext('2d');
+                        const minSide = Math.min(img.width, img.height);
+                        const sx = (img.width - minSide) / 2;
+                        const sy = Math.max(0, (img.height - minSide) * 0.2);
+                        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+                        if (!state.storyAvatars) state.storyAvatars = { Shadam: '', Mega: '' };
+                        state.storyAvatars[author] = canvas.toDataURL('image/jpeg', 0.82);
+                        commitChange();
+                        showToast('Foto profil ' + author + ' diperbarui');
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+                e.target.value = '';
+            };
+
+            window.removeStoryAvatar = function (author) {
+                if (!state.storyAvatars) return;
+                state.storyAvatars[author] = '';
+                commitChange();
+                showToast('Foto profil ' + author + ' dihapus');
+            };
+
+            function renderStoryAvatarPickers() {
+                ['Shadam', 'Mega'].forEach(function (name) {
+                    const url = getStoryAvatar(name);
+                    const img = document.getElementById('avatar-story-' + name);
+                    const fb = document.getElementById('avatar-story-fb-' + name);
+                    const delBtn = document.getElementById('avatar-del-' + name);
+                    const addLbl = document.getElementById('avatar-add-lbl-' + name);
+                    if (!img || !fb) return;
+                    if (url) {
+                        img.src = url;
+                        img.classList.remove('hidden');
+                        fb.classList.add('hidden');
+                        if (delBtn) delBtn.classList.remove('hidden');
+                        if (addLbl) addLbl.classList.add('hidden');
+                    } else {
+                        img.src = '';
+                        img.classList.add('hidden');
+                        fb.classList.remove('hidden');
+                        if (delBtn) delBtn.classList.add('hidden');
+                        if (addLbl) addLbl.classList.remove('hidden');
+                    }
+                });
+            }
+
             function renderStories() {
+                renderStoryAvatarPickers();
                 const f = state.storyFilter || 'all';
                 document.querySelectorAll('.story-filter-btn').forEach(function (btn) {
                     const active = btn.dataset.filter === f;
@@ -1199,14 +2076,27 @@
                 });
                 const list = (state.stories || []).filter(function (s) { return f === 'all' || s.author === f; });
                 document.getElementById('stories-list').innerHTML = list.map(function (s) {
-                    const color = s.author === 'Shadam' ? 'var(--primary)' : 'var(--accent)';
-                    return '<div class="glass rounded-2xl p-3.5 shadow-sm space-y-1.5" style="border-left: 4px solid ' + color + ';">' +
-                        '<div class="flex items-center justify-between gap-2">' +
-                            '<span class="text-xs font-bold" style="color: var(--primary);">' + escapeHtml(s.author) + ' • ' + escapeHtml(s.title) + '</span>' +
-                            '<button type="button" onclick="window.deleteStory(\'' + escapeHtml(s.id) + '\')" class="text-[11px] font-semibold text-rose-500">Hapus</button>' +
+                    const isShadam = s.author === 'Shadam';
+                    const color = isShadam ? 'var(--primary)' : 'var(--accent)';
+                    const avUrl = getStoryAvatar(s.author);
+                    const initial = escapeHtml((s.author || '?').charAt(0).toUpperCase());
+                    const avatarHtml = avUrl
+                        ? '<img src="' + escapeHtml(avUrl) + '" alt="' + escapeHtml(s.author) + '" onclick="window.openLightbox(this.src)" class="w-10 h-10 rounded-full object-cover object-top shrink-0 border-2 shadow-sm cursor-pointer" style="border-color:' + color + ';">'
+                        : '<span class="w-10 h-10 rounded-full shrink-0 flex items-center justify-center text-sm font-extrabold text-white border-2 border-white shadow-sm" style="background:' + color + ';">' + initial + '</span>';
+
+                    return '<div class="glass rounded-2xl p-3.5 shadow-sm space-y-2.5" style="border-left: 4px solid ' + color + ';">' +
+                        '<div class="flex items-center gap-2.5">' +
+                            avatarHtml +
+                            '<div class="min-w-0 flex-1">' +
+                                '<p class="text-sm font-extrabold leading-tight truncate" style="color: var(--primary-dark);">' + escapeHtml(s.author) + ' • ' + escapeHtml(s.title) + '</p>' +
+                                '<p class="text-[11px] font-medium tabular-nums" style="color: var(--muted);">' + escapeHtml(normalizeStoryTime(s)) + '</p>' +
+                            '</div>' +
+                            '<div class="flex items-center gap-1 shrink-0">' +
+                                '<button type="button" onclick="window.openEditStory(\'' + escapeHtml(s.id) + '\')" class="text-xs font-bold px-2 py-1 rounded-lg hover:bg-black/5" style="color: var(--primary-dark);">Edit</button>' +
+                                '<button type="button" onclick="window.deleteStory(\'' + escapeHtml(s.id) + '\')" class="text-xs font-bold text-rose-600 px-2 py-1 rounded-lg hover:bg-rose-50">Hapus</button>' +
+                            '</div>' +
                         '</div>' +
-                        '<p class="text-xs leading-relaxed whitespace-pre-line">' + escapeHtml(s.body) + '</p>' +
-                        '<p class="text-[10px]" style="color: var(--muted);">' + escapeHtml(s.time) + '</p>' +
+                        '<p class="text-sm leading-relaxed whitespace-pre-line pl-0.5">' + escapeHtml(s.body) + '</p>' +
                     '</div>';
                 }).join('') || '<div class="glass rounded-2xl p-6 text-center text-xs" style="color: var(--muted);">Belum ada cerita di filter ini.</div>';
             }
@@ -1246,14 +2136,16 @@
                 lb.classList.remove('flex');
             };
             window.deletePhoto = function (idx) {
-                state.photos.splice(idx, 1);
-                commitChange();
+                openConfirm('Hapus foto ini?', function () {
+                    state.photos.splice(idx, 1);
+                    commitChange();
+                });
             };
 
             function renderGallery() {
                 document.getElementById('gallery-grid').innerHTML = (state.photos || []).map(function (src, i) {
                     return '<div class="relative rounded-2xl overflow-hidden glass aspect-square shadow-sm">' +
-                        '<img src="' + src + '" alt="Foto ' + (i + 1) + '" onclick="window.openLightbox(this.src)" class="w-full h-full object-cover cursor-pointer">' +
+                        '<img src="' + escapeHtml(src) + '" alt="Foto ' + (i + 1) + '" onclick="window.openLightbox(this.src)" class="w-full h-full object-cover cursor-pointer">' +
                         '<button type="button" onclick="window.deletePhoto(' + i + ')" class="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-black/60 text-white text-xs flex items-center justify-center" aria-label="Hapus foto">✕</button>' +
                     '</div>';
                 }).join('') || '<div class="col-span-2 glass rounded-2xl p-8 text-center text-xs" style="color: var(--muted);">Belum ada foto diupload.</div>';
@@ -1275,7 +2167,7 @@
                 const sel = document.getElementById('playlist-select');
                 sel.innerHTML = audioTracks.length
                     ? audioTracks.map(function (t, i) { return '<option value="' + i + '">' + escapeHtml(t.name) + '</option>'; }).join('')
-                    : '<option value="">Backsound</option>';
+                    : '<option value="">Belum ada lagu</option>';
                 sel.value = String(currentTrackIdx);
             }
 
@@ -1405,6 +2297,7 @@
                 try { renderWelcomePhoto(); } catch (e) {}
                 try { renderDashboard(); } catch (e) {}
                 try { renderPlanner(); } catch (e) {}
+                try { renderGuests(); } catch (e) {}
                 try { renderStories(); } catch (e) {}
                 try { renderGallery(); } catch (e) {}
             }
@@ -1443,16 +2336,20 @@
 
             onSnapshot(ref, (snap) => {
                 if (snap.metadata && snap.metadata.hasPendingWrites) return;
+                if (!snap.metadata.fromCache) {
+                    document.getElementById('sync-badge').textContent = 'Tersinkron';
+                    document.getElementById('welcome-sync-status').textContent = 'Tersinkron otomatis';
+                }
                 if (snap.exists() && typeof window.__applyCloudState === 'function') {
                     window.__applyCloudState(snap.data());
                 }
                 if (typeof window.__markCloudReady === 'function') {
                     window.__markCloudReady();
                 }
-            }, (err) => console.error('Firestore snapshot error:', err));
+            }, (err) => { console.error('Firestore snapshot error:', err); document.getElementById('sync-badge').textContent = 'Gagal sinkron'; });
 
-            document.getElementById('sync-badge').textContent = 'Live • Tersinkron';
-            document.getElementById('welcome-sync-status').textContent = '● Live • Tersinkron otomatis';
+            document.getElementById('sync-badge').textContent = 'Menyambung…';
+            document.getElementById('welcome-sync-status').textContent = 'Menyambung…';
         } catch (e) {
             document.getElementById('sync-badge').textContent = 'Lokal • Tersimpan';
             document.getElementById('welcome-sync-status').textContent = '● Lokal • Tersimpan otomatis';
