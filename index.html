@@ -409,6 +409,22 @@
             transition: transform 0.2s ease;
         }
         .switch-track.on .switch-thumb { transform: translateX(20px); }
+        .group-drag-handle {
+            touch-action: none;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .group-drag-handle:active { cursor: grabbing; }
+        .guest-group-card.is-dragging {
+            opacity: 0.55;
+            transform: scale(0.99);
+            border-color: var(--primary);
+        }
+        .guest-group-card.drag-over {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--soft), 0 8px 20px -10px var(--shadow-tint);
+        }
         @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
     </style>
 
@@ -1149,6 +1165,7 @@
                 dashGuestFilter: 'all',
                 guests: [],
                 guestGroupLogos: {},
+                guestGroupOrder: { Shadam: [], Mega: [] },
                 storyAvatars: {
                     Shadam: '',
                     Mega: ''
@@ -1570,14 +1587,29 @@
                 return Array.isArray(state.guests) ? state.guests : [];
             }
 
-            function groupGuestsByLabel(list) {
+            function getGroupOrder(side) {
+                const ord = state.guestGroupOrder || {};
+                return Array.isArray(ord[side]) ? ord[side] : [];
+            }
+
+            function groupGuestsByLabel(list, side) {
                 const map = {};
                 list.forEach(function (g) {
                     const grp = (g.group || 'Umum').trim() || 'Umum';
                     if (!map[grp]) map[grp] = [];
                     map[grp].push(g);
                 });
-                return Object.keys(map).sort().map(function (grp) {
+                const keys = Object.keys(map);
+                const orderList = side ? getGroupOrder(side) : [];
+                keys.sort(function (a, b) {
+                    const ia = orderList.indexOf(a);
+                    const ib = orderList.indexOf(b);
+                    if (ia >= 0 && ib >= 0) return ia - ib;
+                    if (ia >= 0) return -1;
+                    if (ib >= 0) return 1;
+                    return a.localeCompare(b, 'id');
+                });
+                return keys.map(function (grp) {
                     return { group: grp, items: map[grp], count: map[grp].length };
                 });
             }
@@ -1602,7 +1634,7 @@
                 });
 
                 const filtered = filter === 'all' ? all : all.filter(function (g) { return g.side === filter; });
-                const grouped = groupGuestsByLabel(filtered);
+                const grouped = groupGuestsByLabel(filtered, filter === 'all' ? null : filter);
                 const maxCount = grouped.reduce(function (m, gr) { return Math.max(m, gr.count); }, 0);
                 const wrap = document.getElementById('dash-guest-groups');
                 if (!wrap) return;
@@ -1933,6 +1965,11 @@
                     }
                     delete state.guestGroupLogos[side + '|' + oldName];
                 }
+                if (state.guestGroupOrder && Array.isArray(state.guestGroupOrder[side])) {
+                    state.guestGroupOrder[side] = state.guestGroupOrder[side].map(function (nm) {
+                        return nm === oldName ? newName : nm;
+                    }).filter(function (nm, idx, arr) { return arr.indexOf(nm) === idx; });
+                }
                 openGuestGroups.delete(side + '|' + oldName);
                 openGuestGroups.add(side + '|' + newName);
                 window.closeEditGuestGroupModal();
@@ -1949,6 +1986,9 @@
                         return !(g.side === side && ((g.group || 'Umum').trim() || 'Umum') === groupName);
                     });
                     if (state.guestGroupLogos) delete state.guestGroupLogos[side + '|' + groupName];
+                    if (state.guestGroupOrder && Array.isArray(state.guestGroupOrder[side])) {
+                        state.guestGroupOrder[side] = state.guestGroupOrder[side].filter(function (nm) { return nm !== groupName; });
+                    }
                     openGuestGroups.delete(side + '|' + groupName);
                     commitChange();
                     showToast('Grup "' + groupName + '" dihapus');
@@ -1963,7 +2003,7 @@
                 });
                 const all = getGuests();
                 const sideAll = all.filter(function (g) { return g.side === side; });
-                const sideGroups = groupGuestsByLabel(sideAll);
+                const sideGroups = groupGuestsByLabel(sideAll, side);
 
                 setText('guest-summary-side', side);
                 setText('guest-form-side', side);
@@ -1978,7 +2018,7 @@
                     })
                     : sideAll;
 
-                const grouped = groupGuestsByLabel(filtered);
+                const grouped = groupGuestsByLabel(filtered, side);
                 setText('guest-list-meta', grouped.length + ' grup • ' + filtered.length + ' nama');
 
                 const wrap = document.getElementById('guest-groups-list');
@@ -1997,8 +2037,9 @@
                         '</div>';
                     }).join('');
 
-                    return '<details class="card" ' + (isOpen ? 'open' : '') + ' ontoggle="window.toggleGuestGroup(this.dataset.gkey, this.open)" data-gkey="' + escapeHtml(key) + '">' +
-                        '<summary class="p-3.5 flex items-center gap-2.5 cursor-pointer list-none">' +
+                    return '<details class="card guest-group-card transition" ' + (isOpen ? 'open' : '') + ' ontoggle="window.toggleGuestGroup(this.dataset.gkey, this.open)" data-gkey="' + escapeHtml(key) + '" data-grp="' + escapeHtml(gr.group) + '">' +
+                        '<summary class="p-3.5 flex items-center gap-2 cursor-pointer list-none">' +
+                            '<span class="group-drag-handle w-5 h-9 -ml-1 flex items-center justify-center shrink-0" style="color:var(--muted);" title="Geser untuk ubah urutan" aria-label="Geser grup"><i class="ph-bold ph-dots-six-vertical text-lg"></i></span>' +
                             (function () {
                                 const logoUrl = getGuestGroupLogo(key);
                                 const inner = logoUrl
@@ -2019,6 +2060,73 @@
                         '<div class="px-3.5 pb-2">' + rows + '</div>' +
                     '</details>';
                 }).join('') || '<div class="card p-6 text-center text-xs" style="color:var(--muted);">Belum ada nama tamu di pihak ' + escapeHtml(side) + '. Ketik nama di atas lalu tekan Enter atau + Tambah.</div>';
+                bindGuestGroupDrag(wrap, side);
+            }
+
+            function saveGuestGroupDomOrder(wrap, side) {
+                const cards = Array.from(wrap.querySelectorAll('.guest-group-card'));
+                const newOrder = cards.map(function (el) { return el.dataset.grp; }).filter(Boolean);
+                if (!state.guestGroupOrder) state.guestGroupOrder = { Shadam: [], Mega: [] };
+                // Keep any groups hidden by active search at the end
+                const prev = getGroupOrder(side);
+                prev.forEach(function (nm) {
+                    if (newOrder.indexOf(nm) < 0) newOrder.push(nm);
+                });
+                state.guestGroupOrder[side] = newOrder;
+                commitChange();
+                showToast('Urutan grup disimpan');
+            }
+
+            function bindGuestGroupDrag(wrap, side) {
+                if (!wrap) return;
+                const handles = wrap.querySelectorAll('.group-drag-handle');
+                handles.forEach(function (handle) {
+                    handle.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    });
+                    handle.addEventListener('pointerdown', function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const draggingCard = handle.closest('.guest-group-card');
+                        if (!draggingCard) return;
+                        draggingCard.classList.add('is-dragging');
+                        let moved = false;
+
+                        function onMove(ev) {
+                            moved = true;
+                            const targetEl = document.elementFromPoint(ev.clientX, ev.clientY);
+                            const overCard = targetEl && targetEl.closest ? targetEl.closest('.guest-group-card') : null;
+                            wrap.querySelectorAll('.guest-group-card.drag-over').forEach(function (el) {
+                                el.classList.remove('drag-over');
+                            });
+                            if (!overCard || overCard === draggingCard || overCard.parentNode !== wrap) return;
+                            const rect = overCard.getBoundingClientRect();
+                            const after = ev.clientY > rect.top + rect.height / 2;
+                            if (after) {
+                                wrap.insertBefore(draggingCard, overCard.nextSibling);
+                            } else {
+                                wrap.insertBefore(draggingCard, overCard);
+                            }
+                            overCard.classList.add('drag-over');
+                        }
+
+                        function onUp() {
+                            document.removeEventListener('pointermove', onMove);
+                            document.removeEventListener('pointerup', onUp);
+                            document.removeEventListener('pointercancel', onUp);
+                            draggingCard.classList.remove('is-dragging');
+                            wrap.querySelectorAll('.guest-group-card.drag-over').forEach(function (el) {
+                                el.classList.remove('drag-over');
+                            });
+                            if (moved) saveGuestGroupDomOrder(wrap, side);
+                        }
+
+                        document.addEventListener('pointermove', onMove);
+                        document.addEventListener('pointerup', onUp);
+                        document.addEventListener('pointercancel', onUp);
+                    });
+                });
             }
 
             function renderDashboard() {
