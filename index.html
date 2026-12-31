@@ -791,7 +791,7 @@
                     <i class="ph-duotone ph-user-plus text-lg" style="color:var(--primary);"></i>
                     <span>Tambah Nama (<span id="guest-form-side">Shadam</span>)</span>
                 </h2>
-                <input id="guest-input-name" type="text" placeholder="Ketik 1 nama tamu lalu tekan Enter..." onkeydown="if(event.key==='Enter'){event.preventDefault();window.addGuest();}" class="field !text-sm">
+                <textarea id="guest-input-name" rows="2" placeholder="Ketik 1 nama atau kopas banyak nama dari spreadsheet (pisahkan baris baru / koma)..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();window.addGuest();}" class="field !text-sm resize-y"></textarea>
                 <div class="flex gap-2">
                     <input id="guest-input-group" type="text" list="guest-group-list" placeholder="Grup (mis. Keluarga)" onkeydown="if(event.key==='Enter'){event.preventDefault();window.addGuest();}" class="field !text-sm flex-1">
                     <datalist id="guest-group-list">
@@ -1004,6 +1004,39 @@
             <div class="grid grid-cols-2 gap-2 pt-1">
                 <button type="button" onclick="window.closeEditGuestModal()" class="py-2.5 rounded-xl text-xs font-semibold bg-white border" style="border-color: var(--border);">Batal</button>
                 <button type="button" onclick="window.saveEditGuest()" class="py-2.5 rounded-xl text-xs font-semibold btn-primary">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL EDIT NAMA GRUP TAMU ==================== -->
+    <div id="guest-group-edit-modal" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-[2px] items-center justify-center p-5">
+        <div class="glass-strong w-full max-w-xs rounded-3xl p-5 space-y-3.5 shadow-xl animate-fadeUp">
+            <div>
+                <h3 class="font-serif text-lg font-bold">Edit Nama Grup</h3>
+                <p id="edit-guest-group-meta" class="text-[11px] mt-0.5" style="color: var(--muted);">Mengubah nama grup untuk semua tamu di dalamnya.</p>
+            </div>
+            <input id="edit-guest-group-name" type="text" placeholder="Nama grup baru" onkeydown="if(event.key==='Enter'){event.preventDefault();window.saveEditGuestGroup();}" class="field !text-sm !py-2.5">
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="window.closeEditGuestGroupModal()" class="py-2.5 rounded-xl text-xs font-semibold bg-white border" style="border-color: var(--border);">Batal</button>
+                <button type="button" onclick="window.saveEditGuestGroup()" class="py-2.5 rounded-xl text-xs font-semibold btn-primary">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL CEK DUPLIKAT NAMA TAMU ==================== -->
+    <div id="guest-dup-modal" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-[2px] items-center justify-center p-5">
+        <div class="glass-strong w-full max-w-xs rounded-3xl p-5 text-center space-y-4 shadow-xl animate-fadeUp">
+            <div class="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center mx-auto">
+                <i class="ph-duotone ph-warning-circle text-2xl"></i>
+            </div>
+            <div>
+                <h3 class="font-serif text-lg font-bold">Nama Sudah Ada</h3>
+                <p id="guest-dup-text" class="text-xs mt-1.5 leading-relaxed" style="color: var(--muted);"></p>
+                <p id="guest-dup-progress" class="text-[10px] font-bold mt-2 hidden" style="color: var(--primary);"></p>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="window.resolveGuestDup(false)" class="py-2.5 rounded-xl text-xs font-semibold bg-white border" style="border-color: var(--border);">Sama (Lewati)</button>
+                <button type="button" onclick="window.resolveGuestDup(true)" class="py-2.5 rounded-xl text-xs font-semibold btn-primary">Beda Orang (OKE)</button>
             </div>
         </div>
     </div>
@@ -1604,28 +1637,137 @@
                 else openGuestGroups.delete(key);
             };
 
+            let guestDupState = null;
+
+            function makeGuestId(idx) {
+                return 'g-' + Date.now() + '-' + idx + '-' + Math.random().toString(36).slice(2, 5);
+            }
+
+            function findGuestDuplicates(name, list) {
+                const norm = String(name || '').trim().toLowerCase();
+                return list.filter(function (g) {
+                    return String(g.name || '').trim().toLowerCase() === norm;
+                });
+            }
+
+            function finishGuestAddSession() {
+                if (!guestDupState) return;
+                const st = guestDupState;
+                guestDupState = null;
+                const m = document.getElementById('guest-dup-modal');
+                if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+                if (st.added > 0) {
+                    openGuestGroups.add(st.side + '|' + st.group);
+                    commitChange();
+                }
+                const nameEl = document.getElementById('guest-input-name');
+                if (nameEl) { nameEl.value = ''; nameEl.focus(); }
+                if (st.added > 0 && st.skipped > 0) {
+                    showToast(st.added + ' nama ditambahkan • ' + st.skipped + ' dilewati');
+                } else if (st.added > 0) {
+                    showToast(st.added === 1 && st.lastAdded ? st.lastAdded + ' ditambahkan' : st.added + ' nama ditambahkan ke ' + st.group);
+                } else if (st.skipped > 0) {
+                    showToast(st.skipped === 1 ? 'Nama sama, dilewati' : st.skipped + ' nama dilewati');
+                }
+            }
+
+            function showNextGuestDup() {
+                if (!guestDupState || guestDupState.queue.length === 0) {
+                    finishGuestAddSession();
+                    return;
+                }
+                const item = guestDupState.queue[0];
+                const locs = item.matches.map(function (g) {
+                    const grp = (g.group || 'Umum').trim() || 'Umum';
+                    return 'grup ' + grp + (g.side !== guestDupState.side ? ' (' + g.side + ')' : '');
+                });
+                const uniqueLocs = Array.from(new Set(locs)).join(', ');
+                document.getElementById('guest-dup-text').textContent =
+                    '"' + item.name + '" sudah ada di ' + uniqueLocs + '. Apa orang yang sama?';
+                const prog = document.getElementById('guest-dup-progress');
+                if (guestDupState.totalDup > 1) {
+                    const current = guestDupState.totalDup - guestDupState.queue.length + 1;
+                    prog.textContent = 'Duplikat ' + current + ' dari ' + guestDupState.totalDup;
+                    prog.classList.remove('hidden');
+                } else {
+                    prog.classList.add('hidden');
+                }
+                const m = document.getElementById('guest-dup-modal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+            }
+
+            window.resolveGuestDup = function (allowAdd) {
+                if (!guestDupState || guestDupState.queue.length === 0) {
+                    finishGuestAddSession();
+                    return;
+                }
+                const item = guestDupState.queue.shift();
+                if (allowAdd) {
+                    state.guests.push({
+                        id: makeGuestId(guestDupState.added),
+                        side: guestDupState.side,
+                        group: guestDupState.group,
+                        name: item.name
+                    });
+                    guestDupState.added += 1;
+                    guestDupState.lastAdded = item.name;
+                } else {
+                    guestDupState.skipped += 1;
+                }
+                showNextGuestDup();
+            };
+
             window.addGuest = function () {
                 const side = state.guestSide || 'Shadam';
                 const nameEl = document.getElementById('guest-input-name');
                 const grpEl = document.getElementById('guest-input-group');
-                const name = (nameEl.value || '').trim();
+                const raw = String(nameEl.value || '');
                 const group = (grpEl.value || '').trim() || 'Umum';
-                if (!name) {
+                const names = raw
+                    .split(/[\r\n\t,;]+/)
+                    .map(function (item) {
+                        return item.replace(/^\s*(?:[-•*]|\d+[.)])\s*/, '').trim();
+                    })
+                    .filter(Boolean);
+                if (names.length === 0) {
                     showToast('Isi nama tamu dulu ya');
                     return;
                 }
                 if (!Array.isArray(state.guests)) state.guests = [];
-                state.guests.push({
-                    id: 'g-' + Date.now(),
+
+                guestDupState = {
                     side: side,
                     group: group,
-                    name: name
+                    added: 0,
+                    skipped: 0,
+                    lastAdded: '',
+                    queue: [],
+                    totalDup: 0
+                };
+
+                names.forEach(function (nm) {
+                    const matches = findGuestDuplicates(nm, state.guests);
+                    if (matches.length > 0) {
+                        guestDupState.queue.push({ name: nm, matches: matches });
+                    } else {
+                        state.guests.push({
+                            id: makeGuestId(guestDupState.added),
+                            side: side,
+                            group: group,
+                            name: nm
+                        });
+                        guestDupState.added += 1;
+                        guestDupState.lastAdded = nm;
+                    }
                 });
-                openGuestGroups.add(side + '|' + group);
-                nameEl.value = '';
-                nameEl.focus();
-                commitChange();
-                showToast(name + ' ditambahkan');
+
+                guestDupState.totalDup = guestDupState.queue.length;
+                if (guestDupState.queue.length > 0) {
+                    showNextGuestDup();
+                } else {
+                    finishGuestAddSession();
+                }
             };
 
             window.deleteGuest = function (id) {
@@ -1675,6 +1817,69 @@
                 showToast('Data tamu diperbarui');
             };
 
+            let editingGuestGroupCtx = null;
+
+            window.openEditGuestGroup = function (side, groupName) {
+                editingGuestGroupCtx = { side: side, oldGroup: groupName };
+                const count = getGuests().filter(function (g) {
+                    return g.side === side && ((g.group || 'Umum').trim() || 'Umum') === groupName;
+                }).length;
+                document.getElementById('edit-guest-group-name').value = groupName;
+                document.getElementById('edit-guest-group-meta').textContent = 'Pihak ' + side + ' • ' + count + ' orang di grup ini.';
+                const m = document.getElementById('guest-group-edit-modal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+                setTimeout(function () {
+                    const inp = document.getElementById('edit-guest-group-name');
+                    if (inp) { inp.focus(); inp.select(); }
+                }, 40);
+            };
+
+            window.closeEditGuestGroupModal = function () {
+                editingGuestGroupCtx = null;
+                const m = document.getElementById('guest-group-edit-modal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            };
+
+            window.saveEditGuestGroup = function () {
+                if (!editingGuestGroupCtx) return;
+                const newName = (document.getElementById('edit-guest-group-name').value || '').trim();
+                if (!newName) {
+                    showToast('Nama grup tidak boleh kosong');
+                    return;
+                }
+                const side = editingGuestGroupCtx.side;
+                const oldName = editingGuestGroupCtx.oldGroup;
+                let updated = 0;
+                state.guests = getGuests().map(function (g) {
+                    if (g.side === side && ((g.group || 'Umum').trim() || 'Umum') === oldName) {
+                        updated += 1;
+                        return Object.assign({}, g, { group: newName });
+                    }
+                    return g;
+                });
+                openGuestGroups.delete(side + '|' + oldName);
+                openGuestGroups.add(side + '|' + newName);
+                window.closeEditGuestGroupModal();
+                commitChange();
+                showToast(updated ? 'Grup diubah jadi "' + newName + '"' : 'Tidak ada perubahan');
+            };
+
+            window.deleteGuestGroup = function (side, groupName) {
+                const count = getGuests().filter(function (g) {
+                    return g.side === side && ((g.group || 'Umum').trim() || 'Umum') === groupName;
+                }).length;
+                openConfirm('Hapus grup "' + groupName + '" beserta ' + count + ' nama tamu di dalamnya?', function () {
+                    state.guests = getGuests().filter(function (g) {
+                        return !(g.side === side && ((g.group || 'Umum').trim() || 'Umum') === groupName);
+                    });
+                    openGuestGroups.delete(side + '|' + groupName);
+                    commitChange();
+                    showToast('Grup "' + groupName + '" dihapus');
+                });
+            };
+
             function renderGuests() {
                 const side = state.guestSide || 'Shadam';
                 ['Shadam', 'Mega'].forEach(function (nm) {
@@ -1718,13 +1923,17 @@
                     }).join('');
 
                     return '<details class="card" ' + (isOpen ? 'open' : '') + ' ontoggle="window.toggleGuestGroup(this.dataset.gkey, this.open)" data-gkey="' + escapeHtml(key) + '">' +
-                        '<summary class="p-3.5 flex items-center gap-3 cursor-pointer list-none">' +
+                        '<summary class="p-3.5 flex items-center gap-2.5 cursor-pointer list-none">' +
                             '<span class="cat-ico" style="background:var(--soft); color:var(--primary-dark);"><i class="ph-duotone ph-users"></i></span>' +
                             '<span class="min-w-0 flex-1">' +
                                 '<span class="block font-extrabold text-sm truncate">' + escapeHtml(gr.group) + '</span>' +
                                 '<span class="block text-xs tabular-nums" style="color:var(--muted);">' + gr.count + ' orang</span>' +
                             '</span>' +
-                            '<i class="ph ph-caret-down"></i>' +
+                            '<span class="flex items-center gap-1 shrink-0">' +
+                                '<button type="button" onclick="event.preventDefault();event.stopPropagation();window.openEditGuestGroup(\'' + escapeHtml(side) + '\',this.dataset.grp)" data-grp="' + escapeHtml(gr.group) + '" class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-black/5" style="color:var(--primary-dark);" aria-label="Edit nama grup" title="Edit nama grup"><i class="ph ph-pencil-simple text-base"></i></button>' +
+                                '<button type="button" onclick="event.preventDefault();event.stopPropagation();window.deleteGuestGroup(\'' + escapeHtml(side) + '\',this.dataset.grp)" data-grp="' + escapeHtml(gr.group) + '" class="w-8 h-8 rounded-lg flex items-center justify-center text-rose-600 hover:bg-rose-50" aria-label="Hapus grup" title="Hapus grup"><i class="ph ph-trash text-base"></i></button>' +
+                            '</span>' +
+                            '<i class="ph ph-caret-down shrink-0"></i>' +
                         '</summary>' +
                         '<div class="px-3.5 pb-2">' + rows + '</div>' +
                     '</details>';
